@@ -13,15 +13,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem("sh_promo_closed"))document.documentElement.classList.add("no-promo")}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="promo"><div class="wrap"><span><b>Founding builder offer:</b> ₹1,499 per user, locked for 2 years, for the first 10 builders</span><a href="pricing.html">See plans →</a></div></div>
+<div class="promo" id="promo"><div class="wrap"><span><b>Founding builder offer:</b> ₹1,499 per user, locked for 2 years, for the first 10 builders</span><a href="pricing.html">See plans →</a><button class="promo-x" type="button" aria-label="Close the offer bar">✕</button></div></div>
 
 <header class="top"><div class="wrap">
   <a class="logo" href="index.html">saleshaus</a>
   <nav class="nav" id="mainNav" aria-label="Main">
-    <a href="close.html">Close</a><a href="keys.html">Keys</a><a href="hausi-ai.html">Hausi AI</a><a href="pricing.html">Pricing</a><a href="brokers.html">For partners</a><a href="help.html">Help</a>
+    <a href="close.html">Close</a><a href="keys.html">Keys</a><a href="hausi-ai.html">Hausi AI</a><a href="pricing.html">Pricing</a><a href="brokers.html">For partners</a><div class="dd" data-dd><button type="button" aria-expanded="false" aria-controls="dd-res">Resources <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-menu" id="dd-res"><a href="blog.html"><img src="img/i3d-doc.webp" alt="" width="40" height="40"><span><b>Blog</b><small>Ideas for selling and handing over homes</small></span></a><a href="customers.html"><img src="img/i3d-chart.webp" alt="" width="40" height="40"><span><b>Customer stories</b><small>How builders use Saleshaus</small></span></a><a href="company-profile.html"><img src="img/i3d-house.webp" alt="" width="40" height="40"><span><b>Company profile</b><small>Saleshaus at a glance</small></span></a><a href="help.html"><img src="img/i3d-calendar.webp" alt="" width="40" height="40"><span><b>Help and FAQ</b><small>Answers to common questions</small></span></a><a href="security.html"><img src="img/i3d-shield.webp" alt="" width="40" height="40"><span><b>Security</b><small>How we protect your data</small></span></a><div class="dd-social"><span>Follow Saleshaus</span><div><a href="#linkedin" rel="noopener">LinkedIn</a><a href="#instagram" rel="noopener">Instagram</a><a href="#youtube" rel="noopener">YouTube</a><a href="#facebook" rel="noopener">Facebook</a><a href="#x" rel="noopener">X</a></div></div></div></div>
   </nav>
   <div class="hdr-cta">
     <a class="ask-pill" href="help.html"><img src="img/i3d-chat.webp" alt="" width="22" height="22">Ask Hausi</a>
@@ -49,10 +50,11 @@
 <footer><div class="wrap">
   <div><b style="font-size:22px;letter-spacing:-.04em">saleshaus</b>The CRM for Indian real estate builders.<br><br><span>Bengaluru, India</span><br><span>[YOUR EMAIL]</span><br><span>[YOUR PHONE]</span></div>
   <div><b>Products</b><a href="close.html">Saleshaus Close</a><a href="keys.html">Saleshaus Keys</a><a href="hausi-ai.html">Hausi AI</a><a href="channel-partners.html">Channel partners</a><a href="customer-portal.html">Customer portal</a><a href="brokers.html">For brokers</a><a href="pricing.html">Pricing</a></div>
-  <div><b>Company</b><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a href="blog.html">Blog</a><a href="customers.html">Customer stories</a><a href="help.html">Help and FAQ</a></div>
+  <div><b>Company</b><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a href="blog.html">Blog</a><a href="customers.html">Customer stories</a><a href="company-profile.html">Company profile</a><a href="help.html">Help and FAQ</a></div>
   <div><b>Trust</b><a href="security.html">Security</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="refunds.html">Refunds and cancellation</a><a href="cookies.html">Cookie policy</a></div>
-  <div class="legal"><span>© 2026 Saleshaus Private Limited</span><span>All prices in Indian rupees.</span></div>
+  <div class="legal"><span>© 2026 Saleshaus Private Limited</span><span class="social-row"><a href="#linkedin">LinkedIn</a><a href="#instagram">Instagram</a><a href="#youtube">YouTube</a><a href="#facebook">Facebook</a><a href="#x">X</a></span><span>All prices in Indian rupees.</span></div>
 </div></footer>
+<script src="assets/nav.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>
