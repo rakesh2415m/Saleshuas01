@@ -59,9 +59,9 @@
   var css = document.createElement("style");
   css.textContent = [
     ".hz-mk{display:inline-block;width:20px;height:20px;flex:none}.hz-mk svg{width:100%;height:100%;display:block}",
-    ".hz{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;width:400px;height:min(680px,calc(100dvh - 104px));display:flex;flex-direction:column;background:#fff;color:var(--ink,#14122B);border-radius:24px;box-shadow:0 24px 70px rgba(11,9,32,.35),0 0 0 1px rgba(11,9,32,.06);overflow:hidden;font-size:15px;line-height:1.5;transform-origin:bottom right;animation:hzIn .28s cubic-bezier(.2,.9,.2,1)}",
+    ".hz-agent{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;width:400px;height:min(680px,calc(100dvh - 104px));display:flex;flex-direction:column;background:#fff;color:var(--ink,#14122B);border-radius:24px;box-shadow:0 24px 70px rgba(11,9,32,.35),0 0 0 1px rgba(11,9,32,.06);overflow:hidden;font-size:15px;line-height:1.5;transform-origin:bottom right;animation:hzIn .28s cubic-bezier(.2,.9,.2,1)}",
     "@keyframes hzIn{from{opacity:0;transform:translateY(16px) scale(.97)}}",
-    ".hz[hidden],.hz [hidden]{display:none!important}",
+    ".hz-agent[hidden],.hz-agent [hidden]{display:none!important}",
     ".hz-hd{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 18px;border-bottom:1px solid var(--line,#E7E5F5)}",
     ".hz-hd .hz-mk{width:22px;height:22px;color:var(--vio,#5B4FE9)}",
     ".hz-hd b{font-size:15px}.hz-hd small{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--vio,#5B4FE9);background:var(--vio-xl,#EEEDFD);border-radius:999px;padding:2px 8px}",
@@ -110,12 +110,14 @@
     ".hz-cf{position:absolute;inset:0;background:rgba(11,9,32,.45);display:grid;place-items:center;padding:20px;z-index:2}.hz-cf[hidden]{display:none}",
     ".hz-cf div{background:#fff;border-radius:22px;padding:22px;text-align:center;max-width:320px}.hz-cf h3{margin:0 0 6px;font-size:18px}.hz-cf p{margin:0 0 16px;font-size:14px;color:var(--ink-2,#4E4B6B)}",
     ".hz-cf .r{display:flex;gap:8px}.hz-cf button{flex:1;min-height:42px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--line,#E7E5F5);background:#fff;color:var(--ink,#14122B)}.hz-cf button.k{background:var(--night,#0B0920);color:#fff;border-color:var(--night,#0B0920)}",
-    ".hz-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:80;display:none;align-items:center;gap:8px;height:52px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--night,#0B0920);color:#fff;font:inherit;font-weight:700;font-size:15px;box-shadow:0 14px 34px rgba(11,9,32,.35);cursor:pointer}",
-    ".hz-fab .hz-mk{width:24px;height:24px}",
-    "@media (max-width:760px){.hz-fab{display:grid;place-items:center;width:58px;height:58px;padding:0;background:#fff;color:var(--vio,#5B4FE9);font-size:0;gap:0;box-shadow:0 12px 30px rgba(20,18,43,.3)}.hz-fab .hz-mk{width:30px;height:30px}}",
-    "body.hz-open .hz-fab,body.hz-open .askbar,body.hz-open .ask-fab{visibility:hidden}",
-    "@media (max-width:600px){.hz{inset:0;width:auto;height:auto;border-radius:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.hz-hd{padding-left:max(18px,env(safe-area-inset-left,0px))}body.hz-open{overflow:hidden}}",
-    "@media (prefers-reduced-motion:reduce){.hz,.hz-hello .big,.hz-dots i{animation:none}}"
+                ".hz-dock{display:none}",
+    "@media (max-width:760px){.hz-dock{display:flex;position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;align-items:center;gap:6px;padding:5px 5px 5px 14px;border-radius:999px;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#7B6FFF,#F06BA8,#4FA3F7) border-box;box-shadow:0 12px 30px rgba(11,9,32,.28);transform:translateY(0);transition:transform .3s}.hz-dock.away{transform:translateY(140%)}.askbar,.ask-fab{display:none!important}main,footer{scroll-margin-bottom:80px}footer{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}}",
+    ".hz-dock-q{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;font-size:14px;color:var(--ink-2,#4E4B6B);cursor:pointer;text-align:left;padding:0}",
+    ".hz-dock-q .hz-mk{width:20px;height:20px;color:var(--vio,#5B4FE9)}.hz-dock-q .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    ".hz-dock-go{flex:none;border:0;border-radius:999px;background:var(--vio,#5B4FE9);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:0 16px;height:38px;cursor:pointer}",
+    "body.hz-open .hz-dock,body.hz-open .askbar,body.hz-open .ask-fab{visibility:hidden}",
+    "@media (max-width:600px){.hz-agent{inset:0;width:auto;height:auto;border-radius:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.hz-hd{padding-left:max(18px,env(safe-area-inset-left,0px))}body.hz-open{overflow:hidden}}",
+    "@media (prefers-reduced-motion:reduce){.hz-agent,.hz-hello .big,.hz-dots i{animation:none}}"
   ].join("\n");
   document.head.appendChild(css);
 
@@ -126,7 +128,7 @@
   };
 
   var el = document.createElement("div");
-  el.className = "hz"; el.hidden = true;
+  el.className = "hz-agent"; el.hidden = true;
   el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Hausi, the Saleshaus assistant");
   el.innerHTML =
     '<div class="hz-hd"><span class="hz-mk">' + MARK + '</span><b>Hausi</b><small>Agent</small><span class="sp"></span>' +
@@ -150,13 +152,20 @@
   var body = el.querySelector(".hz-body"), log = el.querySelector(".hz-log"), hello = el.querySelector(".hz-hello"),
       form = el.querySelector(".hz-in"), ta = form.querySelector("textarea"), send = form.querySelector(".hz-send"), cf = el.querySelector(".hz-cf");
 
-  var fab = null;
-  if (!document.getElementById("askFab")) {
-    fab = document.createElement("button");
-    fab.type = "button"; fab.className = "hz-fab"; fab.setAttribute("data-open-ask", "");
-    fab.setAttribute("aria-label", "Ask Hausi"); fab.innerHTML = '<span class="hz-mk">' + MARK + "</span>Ask Hausi";
-    document.body.appendChild(fab);
-  }
+  /* phone launcher: a bar at the bottom of the screen, like hostinger.com */
+  var path = location.pathname.split("/").pop() || "index.html";
+  var BAR = {
+    "pricing.html": ["Not sure which plan?", "Help me pick a plan", "Find my plan"],
+    "demo.html": ["Questions before your demo?", "", "Ask Hausi"],
+    "brokers.html": ["Which broker plan fits you?", "Help me pick a plan", "Ask"],
+    "channel-partners.html": ["How do partner portals work?", "What does the channel partner portal do?", "Ask"],
+    "security.html": ["Is our data safe?", "Where is our data stored?", "Ask"]
+  }[path] || ["Not sure which plan?", "Help me pick a plan", "Ask Hausi"];
+  var bar = document.createElement("div");
+  bar.className = "hz-dock";
+  bar.innerHTML = '<button type="button" class="hz-dock-q"><span class="hz-mk">' + MARK + '</span><span class="t">' + BAR[0] + '</span></button><button type="button" class="hz-dock-go">' + BAR[2] + "</button>";
+  document.body.appendChild(bar);
+  bar.addEventListener("click", function (e) { var go = e.target.closest(".hz-dock-go"); open(go && BAR[1] ? BAR[1] : ""); });
 
   /* ---------- state ---------- */
   var hist = store.get("hz_log") || [];
@@ -338,8 +347,7 @@
 
   /* ---------- open / close ---------- */
   function open(q) {
-    var nav = document.getElementById("mainNav"), mb = document.getElementById("menuBtn");
-    if (nav && nav.classList.contains("open") && mb) mb.click();
+    if (window.SH_closeMenu) window.SH_closeMenu();
     if (el.hidden) { el.hidden = false; document.body.classList.add("hz-open"); restore(); store.set("hz_open", 1); }
     document.querySelectorAll("[data-open-ask]").forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
     if (q) ask(q); else setTimeout(function () { if (matchMedia("(hover:hover)").matches) ta.focus(); }, 50);

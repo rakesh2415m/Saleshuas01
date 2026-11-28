@@ -493,6 +493,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
 
 
 
+
+
 /* ==== shared header ==== */
 /* header with dropdowns */
 
@@ -538,12 +540,81 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
   .seg button small{display:block;margin:2px 0 0;font-size:11px;white-space:nowrap}
 }
 .nav-m{display:none}
+header.top:has(.dd.open){z-index:100}
+@media (min-width:761px) and (max-width:1100px){
+  .hdr-cta .login{display:none}
+  .ask-pill{font-size:0;gap:0;padding:0;width:40px;justify-content:center}
+  .ask-pill .hz-mk{width:20px;height:20px}
+  header.top .wrap{gap:14px}
+}
+@media (min-width:761px) and (max-width:900px){
+  .nav{gap:2px 14px!important;font-size:14px!important;flex-wrap:nowrap!important}
+  .nav .dd>button,.nav>a{font-size:14px}
+  .hdr-cta .btn{padding:0 14px;font-size:14px}
+  .logo{font-size:22px}
+}
 @media (max-width:760px){
   .nav-m{display:grid;gap:10px;margin-top:18px}
   .nav-ask{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;width:100%;border:1px solid rgba(160,150,255,.35);background:rgba(91,79,233,.16);color:#fff;border-radius:16px;padding:14px 16px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
   .nav-ask .hz-mk{grid-row:span 2;width:30px;height:30px;color:#C9C4FA}
   .nav-ask small{font-weight:500;font-size:13px;color:#A6A2CF}
   .nav .nav-login{display:block;text-align:center;border:1px solid var(--night-line);border-radius:14px;padding:13px 0!important;color:#fff;font-weight:700}
+}
+/* ---- phone layout, modelled on hostinger.com's mobile site ---- */
+.promo-tk,.mnav{display:none}
+@media (max-width:760px){
+  /* thin scrolling offer strip */
+  .promo{font-size:13px}
+  .promo .wrap{padding:0!important;min-height:30px;position:relative;display:block}
+  .promo .wrap>span,.promo .wrap>a:not(.promo-tk){display:none!important}
+  .promo-tk{display:block;overflow:hidden;color:#fff;text-decoration:none;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 88%,transparent)}
+  .promo-row{display:inline-flex;align-items:center;gap:18px;white-space:nowrap;padding:7px 0;animation:promoTk 38s linear infinite;font-weight:700}
+  .promo-row i{font-style:normal;opacity:.7}
+  @keyframes promoTk{to{transform:translateX(-50%)}}
+  .promo .promo-x{position:absolute;right:max(6px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:24px;height:24px;min-height:0;font-size:11px}
+  /* header: logo, Ask Hausi pill, menu */
+  .nav{display:none!important}
+  .hdr-cta .btn,.hdr-cta .login{display:none!important}
+  .hdr-cta{gap:8px}
+  .ask-pill{display:inline-flex!important;min-height:38px;padding:0 14px 0 11px;gap:7px;font-size:14px;border:1.5px solid transparent;background:linear-gradient(#16132F,#16132F) padding-box,linear-gradient(90deg,#7B6FFF,#F06BA8,#4FA3F7) border-box}
+  .ask-pill .hz-mk{width:18px;height:18px;color:#fff}
+  .menu-btn{border:0!important;background:none!important;font-size:24px;width:40px}
+  /* menu sheet */
+  .mnav:not([hidden]){display:flex;flex-direction:column;position:fixed;inset:0;z-index:120;background:#fff;color:var(--ink);padding-top:env(safe-area-inset-top,0px);animation:mnIn .22s ease-out}
+  @keyframes mnIn{from{opacity:0;transform:translateY(-8px)}}
+  html.menu-open body{overflow:hidden}
+  html.menu-open .hz-bar,html.menu-open .hz-fab,html.menu-open .ask-fab{visibility:hidden!important}
+  .mn-hd{display:flex;align-items:center;justify-content:space-between;padding:12px var(--gutter-r) 12px var(--gutter-l);border-bottom:1px solid var(--line)}
+  .mn-logo{font-weight:800;font-size:22px;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+  .mn-x{width:40px;height:40px;border:0;background:none;font-size:22px;color:var(--ink);cursor:pointer}
+  .mn-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px var(--gutter-r) calc(24px + env(safe-area-inset-bottom,0px)) var(--gutter-l)}
+  .mn-pane{display:flex;flex-direction:column}
+  .mn-pane[hidden]{display:none}
+  .mn-pane.slide{animation:mnSlide .22s ease-out}
+  @keyframes mnSlide{from{opacity:0;transform:translateX(24px)}}
+  .mn-row{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 4px;border:0;background:none;font:inherit;font-size:17px;color:var(--ink);text-decoration:none;text-align:left;cursor:pointer}
+  .mn-row img{width:26px;height:26px}
+  .mn-row svg{margin-left:auto;color:var(--ink-3)}
+  .mn-row:active,.mn-it:active{background:var(--mist);border-radius:12px}
+  .mn-lb{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding:16px 4px 4px}
+  .mn-hr{height:1px;background:var(--line);margin:10px 0}
+  .mn-back{border:0;background:none;font:inherit;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:12px 4px;cursor:pointer}
+  .mn-it{display:block;padding:12px 10px;border-radius:12px;text-decoration:none;color:var(--ink)}
+  .mn-it b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+  .mn-it small{display:block;font-size:14px;color:var(--ink-3);margin-top:2px;line-height:1.4}
+  .mn-it .bdg{font-style:normal;font-size:11px;font-weight:700;background:var(--vio-xl);color:var(--vio-d);border-radius:999px;padding:2px 8px}
+  .mn-soc{display:flex;flex-wrap:wrap;gap:8px;padding:4px}
+  .mn-soc a{padding:8px 14px;border-radius:999px;background:var(--vio-xl);color:var(--vio-d);font-weight:700;font-size:14px;text-decoration:none}
+  .mn-cta{display:grid;gap:10px;margin-top:20px}
+  .mn-ask{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#7B6FFF,#F06BA8,#4FA3F7) border-box;border-radius:16px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer}
+  .mn-ask .hz-mk{width:28px;height:28px;color:var(--vio)}
+  .mn-ask b{display:block;font-size:16px}.mn-ask small{font-size:13px;color:var(--ink-3)}
+  .mn-cta .btn{width:100%;justify-content:center;min-height:50px;font-size:16px}
+  .mn-login{display:block;text-align:center;padding:12px;border:1px solid var(--line);border-radius:14px;color:var(--ink);font-weight:700;text-decoration:none}
+  /* plans stacked, not a sideways carousel */
+  .plans{display:grid!important;grid-template-columns:minmax(0,1fr)!important;overflow:visible!important;scroll-snap-type:none!important;gap:16px!important;padding:0!important;margin-inline:0!important}
+  .plans>*{width:auto!important;min-width:0!important;flex:none!important;scroll-snap-align:none!important}
+  #planDots,.plan-dots{display:none!important}
 }
 /* Hausi mark */
 .hz-mk{display:inline-block;width:20px;height:20px;flex:none}.hz-mk svg{width:100%;height:100%;display:block}
@@ -1022,6 +1093,62 @@ header.top:has(.dd.open){z-index:100}
   .nav-ask .hz-mk{grid-row:span 2;width:30px;height:30px;color:#C9C4FA}
   .nav-ask small{font-weight:500;font-size:13px;color:#A6A2CF}
   .nav .nav-login{display:block;text-align:center;border:1px solid var(--night-line);border-radius:14px;padding:13px 0!important;color:#fff;font-weight:700}
+}
+/* ---- phone layout, modelled on hostinger.com's mobile site ---- */
+.promo-tk,.mnav{display:none}
+@media (max-width:760px){
+  /* thin scrolling offer strip */
+  .promo{font-size:13px}
+  .promo .wrap{padding:0!important;min-height:30px;position:relative;display:block}
+  .promo .wrap>span,.promo .wrap>a:not(.promo-tk){display:none!important}
+  .promo-tk{display:block;overflow:hidden;color:#fff;text-decoration:none;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 88%,transparent)}
+  .promo-row{display:inline-flex;align-items:center;gap:18px;white-space:nowrap;padding:7px 0;animation:promoTk 38s linear infinite;font-weight:700}
+  .promo-row i{font-style:normal;opacity:.7}
+  @keyframes promoTk{to{transform:translateX(-50%)}}
+  .promo .promo-x{position:absolute;right:max(6px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:24px;height:24px;min-height:0;font-size:11px}
+  /* header: logo, Ask Hausi pill, menu */
+  .nav{display:none!important}
+  .hdr-cta .btn,.hdr-cta .login{display:none!important}
+  .hdr-cta{gap:8px}
+  .ask-pill{display:inline-flex!important;min-height:38px;padding:0 14px 0 11px;gap:7px;font-size:14px;border:1.5px solid transparent;background:linear-gradient(#16132F,#16132F) padding-box,linear-gradient(90deg,#7B6FFF,#F06BA8,#4FA3F7) border-box}
+  .ask-pill .hz-mk{width:18px;height:18px;color:#fff}
+  .menu-btn{border:0!important;background:none!important;font-size:24px;width:40px}
+  /* menu sheet */
+  .mnav:not([hidden]){display:flex;flex-direction:column;position:fixed;inset:0;z-index:120;background:#fff;color:var(--ink);padding-top:env(safe-area-inset-top,0px);animation:mnIn .22s ease-out}
+  @keyframes mnIn{from{opacity:0;transform:translateY(-8px)}}
+  html.menu-open body{overflow:hidden}
+  html.menu-open .hz-dock,html.menu-open .hz-fab,html.menu-open .ask-fab{visibility:hidden!important}
+  .mn-hd{display:flex;align-items:center;justify-content:space-between;padding:12px var(--gutter-r) 12px var(--gutter-l);border-bottom:1px solid var(--line)}
+  .mn-logo{font-weight:800;font-size:22px;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+  .mn-x{width:40px;height:40px;border:0;background:none;font-size:22px;color:var(--ink);cursor:pointer}
+  .mn-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px var(--gutter-r) calc(24px + env(safe-area-inset-bottom,0px)) var(--gutter-l)}
+  .mn-pane{display:flex;flex-direction:column}
+  .mn-pane[hidden]{display:none}
+  .mn-pane.slide{animation:mnSlide .22s ease-out}
+  @keyframes mnSlide{from{opacity:0;transform:translateX(24px)}}
+  .mn-row{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 4px;border:0;background:none;font:inherit;font-size:17px;color:var(--ink);text-decoration:none;text-align:left;cursor:pointer}
+  .mn-row img{width:26px;height:26px}
+  .mn-row svg{margin-left:auto;color:var(--ink-3)}
+  .mn-row:active,.mn-it:active{background:var(--mist);border-radius:12px}
+  .mn-lb{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding:16px 4px 4px}
+  .mn-hr{height:1px;background:var(--line);margin:10px 0}
+  .mn-back{border:0;background:none;font:inherit;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:12px 4px;cursor:pointer}
+  .mn-it{display:block;padding:12px 10px;border-radius:12px;text-decoration:none;color:var(--ink)}
+  .mn-it b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+  .mn-it small{display:block;font-size:14px;color:var(--ink-3);margin-top:2px;line-height:1.4}
+  .mn-it .bdg{font-style:normal;font-size:11px;font-weight:700;background:var(--vio-xl);color:var(--vio-d);border-radius:999px;padding:2px 8px}
+  .mn-soc{display:flex;flex-wrap:wrap;gap:8px;padding:4px}
+  .mn-soc a{padding:8px 14px;border-radius:999px;background:var(--vio-xl);color:var(--vio-d);font-weight:700;font-size:14px;text-decoration:none}
+  .mn-cta{display:grid;gap:10px;margin-top:20px}
+  .mn-ask{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#7B6FFF,#F06BA8,#4FA3F7) border-box;border-radius:16px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer}
+  .mn-ask .hz-mk{width:28px;height:28px;color:var(--vio)}
+  .mn-ask b{display:block;font-size:16px}.mn-ask small{font-size:13px;color:var(--ink-3)}
+  .mn-cta .btn{width:100%;justify-content:center;min-height:50px;font-size:16px}
+  .mn-login{display:block;text-align:center;padding:12px;border:1px solid var(--line);border-radius:14px;color:var(--ink);font-weight:700;text-decoration:none}
+  /* plans stacked, not a sideways carousel */
+  .plans{display:grid!important;grid-template-columns:minmax(0,1fr)!important;overflow:visible!important;scroll-snap-type:none!important;gap:16px!important;padding:0!important;margin-inline:0!important}
+  .plans>*{width:auto!important;min-width:0!important;flex:none!important;scroll-snap-align:none!important}
+  #planDots,.plan-dots{display:none!important}
 }
 /* Hausi mark */
 .hz-mk{display:inline-block;width:20px;height:20px;flex:none}.hz-mk svg{width:100%;height:100%;display:block}

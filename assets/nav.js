@@ -36,15 +36,28 @@
   // close an open menu once the page scrolls away (desktop)
   var lastY = scrollY;
   addEventListener("scroll", function () { if (hover.matches && Math.abs(scrollY - lastY) > 60) { closeAll(); lastY = scrollY; } else if (!dds.some(function (d) { return d.classList.contains("open"); })) lastY = scrollY; }, { passive: true });
-  // phone menu: fill the screen below the header and stop the page scrolling behind it
-  var navEl = document.getElementById("mainNav"), hdr = document.querySelector("header.top");
-  if (navEl && hdr) {
-    var sync = function () {
-      var o = navEl.classList.contains("open");
-      if (o) document.documentElement.style.setProperty("--hdr-b", Math.round(hdr.getBoundingClientRect().bottom) + "px");
-      document.documentElement.classList.toggle("menu-open", o && innerWidth <= 760);
+  // phone menu: a full-screen sheet with drill-down sections (like hostinger.com on phones)
+  var sheet = document.getElementById("mNav"), mbtn = document.getElementById("menuBtn");
+  if (sheet && mbtn) {
+    var lastFocus = null;
+    var show = function (id) {
+      Array.prototype.forEach.call(sheet.querySelectorAll(".mn-pane"), function (p) {
+        var on = p.getAttribute("data-pane") === id; p.hidden = !on; p.classList.toggle("slide", on && id !== "root");
+      });
+      sheet.querySelector(".mn-body").scrollTop = 0;
     };
-    new MutationObserver(sync).observe(navEl, { attributes: true, attributeFilter: ["class"] });
-    addEventListener("resize", sync);
+    var openSheet = function () { lastFocus = document.activeElement; show("root"); sheet.hidden = false; document.documentElement.classList.add("menu-open"); mbtn.setAttribute("aria-expanded", "true"); sheet.querySelector(".mn-x").focus(); };
+    var closeSheet = function () { if (sheet.hidden) return; sheet.hidden = true; document.documentElement.classList.remove("menu-open"); mbtn.setAttribute("aria-expanded", "false"); if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+    window.SH_closeMenu = closeSheet;
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("#menuBtn") && innerWidth <= 760) { e.preventDefault(); e.stopPropagation(); openSheet(); }
+    }, true);
+    sheet.addEventListener("click", function (e) {
+      var g = e.target.closest("[data-go]");
+      if (g) { show(g.getAttribute("data-go")); return; }
+      if (e.target.closest(".mn-x") || e.target.closest("a")) closeSheet();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+    addEventListener("resize", function () { if (innerWidth > 760) closeSheet(); });
   }
 })();
