@@ -498,6 +498,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
 
 
 
+
+
 /* ==== shared header ==== */
 /* header with dropdowns */
 
@@ -663,6 +665,17 @@ header.top .wrap{position:relative}
 .dd-sel-l li:hover,.dd-sel-l li:focus{background:var(--vio-xl);color:var(--vio-d)}
 .dd-sel-l li.on{font-weight:700;color:var(--vio-d)}
 .dd-sel-l li.on::after{content:"";width:14px;height:14px;flex:none;background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%235B4FE9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* balanced card grids: no half-empty last rows */
+.igrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.igrid:has(>:nth-child(4):last-child),.igrid:has(>:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+.plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pt-plan ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1000px){.igrid,.igrid:has(>:nth-child(4):last-child),.igrid:has(>:nth-child(8):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.igrid:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.igrid:has(>:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:761px) and (max-width:900px){.plans .plan{padding:20px}}
+@media (max-width:560px){.pt-plan ul{grid-template-columns:minmax(0,1fr)}}
 footer .social-row{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer .social-row a{display:inline;padding:0}
 .nav{align-items:center}
