@@ -7,12 +7,13 @@ import { PriceToggles, usePricing } from "./PricingState";
 const LABEL = { close: "Close", both: "Close + Keys", keys: "Keys" } as const;
 
 export default function Calculator() {
-  const { p, founding, yearly } = usePricing();
+  const { p, founding, yearly, quarterly } = usePricing();
   const [plan, setPlan] = useState<"close" | "keys" | "both">("close");
   const [users, setUsers] = useState(15);
   const [cp, setCp] = useState(true);
   const q = quote(p, { plan, users, channelPartners: cp, founding, yearly });
-  const m = yearly ? p.yearlyMonthsCharged : 1;
+  const m = yearly ? p.yearlyMonthsCharged : quarterly ? 3 * (1 - (p.quarterlyDiscount ?? 5) / 100) : 1;
+  const total = yearly ? q.yearly : quarterly ? q.quarterly : q.monthly;
   const min = plan === "keys" ? p.minUsers.keys : p.minUsers.close;
   return (
     <div className="calc rv">
@@ -47,14 +48,14 @@ export default function Calculator() {
       </div>
       <div className="out" aria-live="polite">
         <span className="mono" style={{ fontSize: 13, color: "#B7B0FF", textTransform: "uppercase", letterSpacing: ".08em" }}>
-          {yearly ? "Your yearly bill" : "Your monthly bill"} · {LABEL[plan]}
+          {yearly ? "Your yearly bill" : quarterly ? "Your quarterly bill" : "Your monthly bill"} · {LABEL[plan]}
         </span>
-        <div className="total">{inr(yearly ? q.yearly : q.monthly)}<small> {yearly ? "/year" : "/month"}</small></div>
+        <div className="total">{inr(total)}<small> {yearly ? "/year" : quarterly ? "/quarter" : "/month"}</small></div>
         <p style={{ color: "#A6A2CF", fontSize: 14, margin: 0 }}>
-          {yearly ? `That is ${inr(q.yearly / 12)} a month, with 2 months free.` : "Billed every month. Pay yearly and get 2 months free."}
+          {yearly ? `That is ${inr(q.yearly / 12)} a month, with 2 months free.` : quarterly ? `That is ${inr(q.quarterly / 3)} a month, ${p.quarterlyDiscount ?? 5}% off monthly billing.` : "Billed every month. Quarterly saves 5%, yearly gets 2 months free."}
         </p>
         <div style={{ borderTop: "1px solid rgba(255,255,255,.1)", marginTop: 6 }}>
-          <div className="line"><span>{q.billedUsers} users × {inr(q.perUser)}{yearly ? ` × ${m} months` : ""}</span><b>{inr(q.seats * m)}</b></div>
+          <div className="line"><span>{q.billedUsers} users × {inr(q.perUser)}{yearly ? ` × ${p.yearlyMonthsCharged} months` : quarterly ? " × 3 months, less 5%" : ""}</span><b>{inr(q.seats * m)}</b></div>
           <div className="line"><span>Channel partners</span><b>{cp ? inr(q.cp * m) : "Not added"}</b></div>
           <div className="line"><span>Onboarding and data import (one time)</span><b>{q.onboarding ? inr(q.onboarding) : "Free"}</b></div>
           <div className="line"><span>Hausi AI and email</span><b>Prepaid credits, as used</b></div>

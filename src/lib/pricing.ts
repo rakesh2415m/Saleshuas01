@@ -20,6 +20,7 @@ export type Pricing = {
   freeLeads: number;
   onboarding: number;
   yearlyMonthsCharged: number;
+  quarterlyDiscount: number; // percent off for quarterly billing
   broker: { firmPerUser: number; firmMinUsers: number; agent: number };
   credits: { packs: { price: number; credits: number }[]; trialBuilder: number; trialBroker: number; emailsPerCredit: number };
 };
@@ -38,6 +39,7 @@ export const defaultPricing: Pricing = {
   freeLeads: 100000,
   onboarding: 24999,
   yearlyMonthsCharged: 10,
+  quarterlyDiscount: 5,
   broker: { firmPerUser: 999, firmMinUsers: 3, agent: 799 },
   credits: {
     packs: [
@@ -81,6 +83,7 @@ export type Quote = {
   seats: number;
   cp: number;
   monthly: number;
+  quarterly: number;
   yearly: number;
   onboarding: number;
   tierLabel: string;
@@ -88,7 +91,7 @@ export type Quote = {
 
 export function quote(
   p: Pricing,
-  opts: { plan: "close" | "keys" | "both"; users: number; channelPartners: boolean; founding: boolean; yearly: boolean },
+  opts: { plan: "close" | "keys" | "both"; users: number; channelPartners: boolean; founding: boolean; yearly: boolean; quarterly?: boolean },
 ): Quote {
   const min = opts.plan === "keys" ? p.minUsers.keys : p.minUsers.close;
   const billedUsers = Math.max(opts.users, min);
@@ -98,7 +101,8 @@ export function quote(
   const cp = opts.channelPartners ? (opts.founding && p.founding.enabled ? p.founding.channelPartners : p.channelPartners) : 0;
   const monthly = seats + cp;
   const yearly = monthly * p.yearlyMonthsCharged;
+  const quarterly = monthly * 3 * (1 - (p.quarterlyDiscount ?? 5) / 100);
   const onboarding = opts.founding || opts.yearly ? 0 : p.onboarding;
   const tierLabel = opts.founding && p.founding.enabled ? "Founding price" : `${tier.min}${tier.max ? "–" + tier.max : "+"} users`;
-  return { perUser, users: opts.users, billedUsers, seats, cp, monthly, yearly, onboarding, tierLabel };
+  return { perUser, users: opts.users, billedUsers, seats, cp, monthly, quarterly, yearly, onboarding, tierLabel };
 }

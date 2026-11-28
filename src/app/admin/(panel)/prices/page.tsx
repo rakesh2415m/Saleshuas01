@@ -46,6 +46,7 @@ export default async function PricesPage() {
             <N name="minClose" label="Minimum users, Close" v={p.minUsers.close} />
             <N name="minKeys" label="Minimum users, Keys" v={p.minUsers.keys} />
             <N name="yearlyMonths" label="Yearly plan charges (months)" v={p.yearlyMonthsCharged} hint="10 = 2 months free" />
+            <N name="quarterlyOff" label="Quarterly discount (%)" v={p.quarterlyDiscount ?? 5} />
           </div>
           <label className="inline"><input type="checkbox" name="keysOnSale" defaultChecked={p.keysOnSale} />Keys is on sale (turns off &quot;Coming soon&quot;)</label>
         </fieldset>

@@ -5,7 +5,8 @@ import { PLAN_COPY } from "@/lib/plans";
 import { usePricing } from "./PricingState";
 
 export default function PlanCards({ compact }: { compact?: boolean }) {
-  const { p, founding, yearly } = usePricing();
+  const { p, founding, yearly, quarterly } = usePricing();
+  const qf = 1 - (p.quarterlyDiscount ?? 5) / 100;
   const t1 = p.tiers[0];
   const order = ["close", "both", "keys"] as const;
   const months = p.yearlyMonthsCharged;
@@ -14,12 +15,12 @@ export default function PlanCards({ compact }: { compact?: boolean }) {
       {order.map((k) => {
         const c = PLAN_COPY[k];
         const base = founding ? p.founding[k] : t1[k];
-        const shown = yearly ? (base * months) / 12 : base;
+        const shown = yearly ? (base * months) / 12 : quarterly ? base * qf : base;
         const min = k === "keys" ? p.minUsers.keys : p.minUsers.close;
         const pct = Math.round((1 - p.founding[k] / t1[k]) * 100);
         const soon = (k === "keys" || k === "both") && !p.keysOnSale;
         const bill =
-          (yearly ? `Billed ${inr(base * months)} per user a year.` : "Billed monthly.") +
+          (yearly ? `Billed ${inr(base * months)} per user a year.` : quarterly ? `Billed ${inr(base * qf * 3)} per user every 3 months.` : "Billed monthly.") +
           (founding ? ` Founding price, locked for ${p.founding.lockYears} years.` : ` For ${t1.min}–${t1.max} users; less for bigger teams.`);
         return (
           <article key={k} className={`plan rv${k === "both" ? " pop" : ""}`}>

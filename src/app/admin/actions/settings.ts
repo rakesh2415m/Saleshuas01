@@ -41,6 +41,7 @@ export async function savePricing(_p: Res | undefined, fd: FormData): Promise<Re
     freeLeads: num(fd, "freeLeads"),
     onboarding: num(fd, "onboarding"),
     yearlyMonthsCharged: num(fd, "yearlyMonths"),
+    quarterlyDiscount: num(fd, "quarterlyOff"),
     broker: { firmPerUser: num(fd, "bFirm"), firmMinUsers: num(fd, "bMin"), agent: num(fd, "bAgent") },
     credits: {
       packs: [0, 1, 2, 3].map((i) => ({ price: num(fd, `pk${i}p`), credits: num(fd, `pk${i}c`) })).filter((x) => x.price > 0 && x.credits > 0),
