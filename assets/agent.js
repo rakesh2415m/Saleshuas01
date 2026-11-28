@@ -112,7 +112,7 @@
     ".hz-cf .r{display:flex;gap:8px}.hz-cf button{flex:1;min-height:42px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--line,#E7E5F5);background:#fff;color:var(--ink,#14122B)}.hz-cf button.k{background:var(--night,#0B0920);color:#fff;border-color:var(--night,#0B0920)}",
     ".hz-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:80;display:none;align-items:center;gap:8px;height:52px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--night,#0B0920);color:#fff;font:inherit;font-weight:700;font-size:15px;box-shadow:0 14px 34px rgba(11,9,32,.35);cursor:pointer}",
     ".hz-fab .hz-mk{width:24px;height:24px}",
-    "@media (max-width:760px){.hz-fab{display:inline-flex}}",
+    "@media (max-width:760px){.hz-fab{display:grid;place-items:center;width:58px;height:58px;padding:0;background:#fff;color:var(--vio,#5B4FE9);font-size:0;gap:0;box-shadow:0 12px 30px rgba(20,18,43,.3)}.hz-fab .hz-mk{width:30px;height:30px}}",
     "body.hz-open .hz-fab,body.hz-open .askbar,body.hz-open .ask-fab{visibility:hidden}",
     "@media (max-width:600px){.hz{inset:0;width:auto;height:auto;border-radius:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.hz-hd{padding-left:max(18px,env(safe-area-inset-left,0px))}body.hz-open{overflow:hidden}}",
     "@media (prefers-reduced-motion:reduce){.hz,.hz-hello .big,.hz-dots i{animation:none}}"
@@ -154,7 +154,7 @@
   if (!document.getElementById("askFab")) {
     fab = document.createElement("button");
     fab.type = "button"; fab.className = "hz-fab"; fab.setAttribute("data-open-ask", "");
-    fab.innerHTML = '<span class="hz-mk">' + MARK + "</span>Ask Hausi";
+    fab.setAttribute("aria-label", "Ask Hausi"); fab.innerHTML = '<span class="hz-mk">' + MARK + "</span>Ask Hausi";
     document.body.appendChild(fab);
   }
 
@@ -338,6 +338,8 @@
 
   /* ---------- open / close ---------- */
   function open(q) {
+    var nav = document.getElementById("mainNav"), mb = document.getElementById("menuBtn");
+    if (nav && nav.classList.contains("open") && mb) mb.click();
     if (el.hidden) { el.hidden = false; document.body.classList.add("hz-open"); restore(); store.set("hz_open", 1); }
     document.querySelectorAll("[data-open-ask]").forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
     if (q) ask(q); else setTimeout(function () { if (matchMedia("(hover:hover)").matches) ta.focus(); }, 50);

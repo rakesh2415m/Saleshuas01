@@ -488,6 +488,11 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
 
 
 
+
+
+
+
+
 /* ==== shared header ==== */
 /* header with dropdowns */
 
@@ -519,6 +524,27 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
 }
 
 
+/* ---- phone fixes ---- */
+@media (max-width:760px){
+  .nav{height:calc(100dvh - var(--hdr-b,64px));max-height:none;overflow-y:auto;overscroll-behavior:contain;background:#0B0920!important;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))!important;justify-content:flex-start;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  html.menu-open body{overflow:hidden}
+  html.menu-open .hz-fab,html.menu-open .ask-fab,html.menu-open .askbar{visibility:hidden!important}
+  .tick-pause{width:34px;height:34px;font-size:12px;box-shadow:-26px 0 18px 8px #fff}
+  .steps .pause{width:38px}
+}
+@media (max-width:600px){
+  .seg{display:flex!important;width:100%;max-width:100%;border-radius:18px;padding:4px}
+  .seg button{flex:1 1 0;min-width:0;padding:8px 6px;border-radius:14px;font-size:14px;line-height:1.2;min-height:48px}
+  .seg button small{display:block;margin:2px 0 0;font-size:11px;white-space:nowrap}
+}
+.nav-m{display:none}
+@media (max-width:760px){
+  .nav-m{display:grid;gap:10px;margin-top:18px}
+  .nav-ask{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;width:100%;border:1px solid rgba(160,150,255,.35);background:rgba(91,79,233,.16);color:#fff;border-radius:16px;padding:14px 16px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+  .nav-ask .hz-mk{grid-row:span 2;width:30px;height:30px;color:#C9C4FA}
+  .nav-ask small{font-weight:500;font-size:13px;color:#A6A2CF}
+  .nav .nav-login{display:block;text-align:center;border:1px solid var(--night-line);border-radius:14px;padding:13px 0!important;color:#fff;font-weight:700}
+}
 /* Hausi mark */
 .hz-mk{display:inline-block;width:20px;height:20px;flex:none}.hz-mk svg{width:100%;height:100%;display:block}
 .ask-pill .hz-mk{width:18px;height:18px;color:#C9C4FA}
@@ -963,6 +989,40 @@ input[type=range]{width:100%;accent-color:var(--vio);height:28px}
 
 a.ask-pill{text-decoration:none}
 
+/* ---- phone fixes ---- */
+@media (max-width:760px){
+  .nav{height:calc(100dvh - var(--hdr-b,64px));max-height:none;overflow-y:auto;overscroll-behavior:contain;background:#0B0920!important;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))!important;justify-content:flex-start;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  html.menu-open body{overflow:hidden}
+  html.menu-open .hz-fab,html.menu-open .ask-fab,html.menu-open .askbar{visibility:hidden!important}
+  .tick-pause{width:34px;height:34px;font-size:12px;box-shadow:-26px 0 18px 8px #fff}
+  .steps .pause{width:38px}
+}
+@media (max-width:600px){
+  .seg{display:flex!important;width:100%;max-width:100%;border-radius:18px;padding:4px}
+  .seg button{flex:1 1 0;min-width:0;padding:8px 6px;border-radius:14px;font-size:14px;line-height:1.2;min-height:48px}
+  .seg button small{display:block;margin:2px 0 0;font-size:11px;white-space:nowrap}
+}
+.nav-m{display:none}
+header.top:has(.dd.open){z-index:100}
+@media (min-width:761px) and (max-width:1100px){
+  .hdr-cta .login{display:none}
+  .ask-pill{font-size:0;gap:0;padding:0;width:40px;justify-content:center}
+  .ask-pill .hz-mk{width:20px;height:20px}
+  header.top .wrap{gap:14px}
+}
+@media (min-width:761px) and (max-width:900px){
+  .nav{gap:2px 14px!important;font-size:14px!important;flex-wrap:nowrap!important}
+  .nav .dd>button,.nav>a{font-size:14px}
+  .hdr-cta .btn{padding:0 14px;font-size:14px}
+  .logo{font-size:22px}
+}
+@media (max-width:760px){
+  .nav-m{display:grid;gap:10px;margin-top:18px}
+  .nav-ask{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;width:100%;border:1px solid rgba(160,150,255,.35);background:rgba(91,79,233,.16);color:#fff;border-radius:16px;padding:14px 16px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+  .nav-ask .hz-mk{grid-row:span 2;width:30px;height:30px;color:#C9C4FA}
+  .nav-ask small{font-weight:500;font-size:13px;color:#A6A2CF}
+  .nav .nav-login{display:block;text-align:center;border:1px solid var(--night-line);border-radius:14px;padding:13px 0!important;color:#fff;font-weight:700}
+}
 /* Hausi mark */
 .hz-mk{display:inline-block;width:20px;height:20px;flex:none}.hz-mk svg{width:100%;height:100%;display:block}
 .ask-pill .hz-mk{width:18px;height:18px;color:#C9C4FA}

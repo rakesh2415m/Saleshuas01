@@ -36,4 +36,15 @@
   // close an open menu once the page scrolls away (desktop)
   var lastY = scrollY;
   addEventListener("scroll", function () { if (hover.matches && Math.abs(scrollY - lastY) > 60) { closeAll(); lastY = scrollY; } else if (!dds.some(function (d) { return d.classList.contains("open"); })) lastY = scrollY; }, { passive: true });
+  // phone menu: fill the screen below the header and stop the page scrolling behind it
+  var navEl = document.getElementById("mainNav"), hdr = document.querySelector("header.top");
+  if (navEl && hdr) {
+    var sync = function () {
+      var o = navEl.classList.contains("open");
+      if (o) document.documentElement.style.setProperty("--hdr-b", Math.round(hdr.getBoundingClientRect().bottom) + "px");
+      document.documentElement.classList.toggle("menu-open", o && innerWidth <= 760);
+    };
+    new MutationObserver(sync).observe(navEl, { attributes: true, attributeFilter: ["class"] });
+    addEventListener("resize", sync);
+  }
 })();
