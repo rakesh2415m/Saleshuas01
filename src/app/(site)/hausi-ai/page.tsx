@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import HausiSpin from "@/components/home/HausiSpin";
-import { HausiAccordion, Typing } from "@/components/home/bits";
-import { CtaBand, SecHead, Split, img } from "@/components/site/ui";
+import { CtaBand, Feature, SecHead, Split, img } from "@/components/site/ui";
 import { getPricing } from "@/lib/content";
-import { creditRates } from "@/lib/pricing";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -27,23 +25,19 @@ export default async function HausiPage() {
             </div>
             <HausiSpin />
           </div>
-          <HausiAccordion />
         </div>
       </section>
 
       <section className="sec">
         <div className="wrap">
           <Split
-            eyebrow="Messages"
-            title="The right words, in the buyer's language"
-            text="Hausi drafts WhatsApp messages, emails and payment reminders, and can make them shorter, more formal or switch to Hindi or Hinglish."
+            eyebrow="Hausi Live"
+            title="Help while the buyer is still on the call"
+            text="Hausi Live listens during the call and shows the right answer on screen: the price of the unit, the possession date, the bank offers, or the next question to ask."
             media={
-              <div className="mock m3" style={{ minHeight: 320 }}>
-                <div className="chat">
-                  <div className="bub me">Rewrite this for WhatsApp in Hinglish: &quot;Your site visit is confirmed for Saturday.&quot;</div>
-                  <div className="bub hz"><img src={img("i3d-house")} alt="" /><Typing /></div>
-                  <div className="chips2"><span>Shorter</span><span>More formal</span><span>Add location</span></div>
-                </div>
+              <div className="panel p3">
+                <div className="card" style={{ background: "rgba(255,255,255,.08)", borderColor: "rgba(255,255,255,.14)", color: "#fff" }}><div className="app-h">Live · 03:41 <span className="tag">Hausi Live</span></div><span>Buyer asked: &quot;When is possession for Tower B?&quot;</span></div>
+                <div className="card" style={{ background: "#fff" }}><b>Suggested answer</b><span>Tower B possession is planned for March 2028, RERA-registered. Offer to share the construction update.</span><small>Example</small></div>
               </div>
             }
           />
@@ -93,13 +87,20 @@ export default async function HausiPage() {
         </div>
       </section>
 
-      <section className="sec">
+      <section className="icons">
         <div className="wrap">
-          <SecHead eyebrow="Credits" title="What each Hausi action costs" lead="1 credit is ₹1. Buy prepaid packs and set a daily limit per person." />
-          <div className="tscroll rv" style={{ maxWidth: 760 }}>
-            <table className="tbl"><thead><tr><th>Use</th><th className="n">Credits</th></tr></thead>
-              <tbody>{creditRates.map((r) => <tr key={r.use}><td>{r.use}</td><td className={`n${r.credits === "0" ? " free" : ""}`}>{r.credits === "0" ? "Free" : r.credits}</td></tr>)}</tbody>
-            </table>
+          <SecHead eyebrow="What Hausi can do" title="Six jobs Hausi takes off your team" />
+          <div className="igrid">
+            <Feature icon="i3d-chat" title="Drafts and rewrites">WhatsApp, email and payment reminders in English, Hindi or Hinglish.</Feature>
+            <Feature icon="i3d-phone" title="Call reviews">Scores each call and notes budget, objections and next step.</Feature>
+            <Feature icon="i3d-people" title="Coaching reports">A weekly report for each salesperson on what to improve.</Feature>
+            <Feature icon="i3d-house" title="Property match">Finds units that fit a buyer&apos;s budget, size and floor.</Feature>
+            <Feature icon="i3d-chart" title="Reports">Bookings, sources and collections from a plain question.</Feature>
+            <Feature icon="i3d-pin" title="Nearby places">Schools, hospitals and metro distances for buyers.</Feature>
+          </div>
+          <div className="inline-cta rv" style={{ marginTop: 28 }}>
+            <span><b>Pay only for what you use</b><br /><span className="muted">1 credit is ₹1. A message draft uses 2 credits. Every builder starts with {p.credits.trialBuilder} free.</span></span>
+            <Link className="btn btn-light" href="/pricing#credits">See credit prices →</Link>
           </div>
         </div>
       </section>

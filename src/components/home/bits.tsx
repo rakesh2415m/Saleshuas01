@@ -103,3 +103,75 @@ export function Floaties() {
     </div>
   );
 }
+
+export function StickyTabs() {
+  const [on, setOn] = useState("close");
+  useEffect(() => {
+    const ids = ["close", "keys", "hausi-f"];
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setOn(e.target.id); }), { rootMargin: "-45% 0px -45% 0px" });
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className="tabs-sticky">
+      <nav className="tabs" aria-label="Products">
+        {[["close", "Close"], ["keys", "Keys"], ["hausi-f", "Hausi"]].map(([id, l]) => <a key={id} href={`#${id}`} className={on === id ? "on" : undefined}>{l}</a>)}
+      </nav>
+    </div>
+  );
+}
+
+export function RunBand() {
+  const pixRef = useRef<HTMLDivElement>(null);
+  const bandRef = useRef<HTMLDivElement>(null);
+  const runRef = useRef<HTMLDivElement>(null);
+  const [cols, setCols] = useState(48);
+  useEffect(() => { setCols(innerWidth < 700 ? 20 : 48); }, []);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const band = bandRef.current!, runner = runRef.current!, cells = [...pixRef.current!.children] as HTMLElement[];
+    const rows = 8, pal = ["#5B4FE9", "#8F86F5", "#C9C4FA", "#E3E0FD"];
+    let t0: number | null = null, running = false, lastCol = -1, raf = 0;
+    const frame = (t: number) => {
+      if (t0 === null) t0 = t;
+      const W = band.clientWidth, p = Math.min(1, (t - t0) / 6500), x = -180 + p * (W + 360);
+      runner.style.transform = `translateX(${x}px)`;
+      const col = Math.floor(((x + 70) / W) * cols);
+      if (col !== lastCol) {
+        lastCol = col;
+        for (let r = 2; r < rows; r++) {
+          const cc = col - 1;
+          if (cc < 0 || cc >= cols || Math.random() >= 0.32) continue;
+          const c = cells[r * cols + cc];
+          if (!c) continue;
+          c.classList.add("lit");
+          c.style.background = pal[(Math.random() * pal.length) | 0];
+          setTimeout(() => { c.classList.remove("lit"); c.style.background = ""; }, 700 + Math.random() * 600);
+        }
+      }
+      if (p < 1) raf = requestAnimationFrame(frame); else { running = false; lastCol = -1; }
+    };
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting && !running) { running = true; t0 = null; raf = requestAnimationFrame(frame); } }, { threshold: 0.6 });
+    io.observe(band);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [cols]);
+  const dims = useRef<boolean[]>([]);
+  if (dims.current.length !== cols * 8) dims.current = Array.from({ length: cols * 8 }, (_, i) => ((i * 7919) % 100) < 12);
+  return (
+    <div className="runband" ref={bandRef} aria-hidden="true">
+      <span className="cap mono">▍from enquiry to keys</span>
+      <div className="clip">
+        <div className="pix" ref={pixRef} style={{ ["--cols" as string]: cols }}>
+          {dims.current.map((d, i) => <i key={i} className={d ? "dim" : undefined} />)}
+        </div>
+        <div className="runner" ref={runRef}><img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/img/hausi-run.webp`} alt="" /></div>
+      </div>
+    </div>
+  );
+}
+
+const ROLES = ["Pre-sales", "Sales", "Channel partners", "Site team", "CRM team", "Accounts", "Legal", "Owners"];
+export function Roles() {
+  const r = [...ROLES, ...ROLES];
+  return <div className="roles" aria-label="Teams that use Saleshaus"><div className="row">{r.map((x, i) => <span key={i} aria-hidden={i >= ROLES.length}>{x}</span>)}</div></div>;
+}

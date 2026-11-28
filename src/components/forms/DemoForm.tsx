@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CUSTOMER_TYPES, INTERESTS, SLOTS, TEAM_SIZES } from "@/lib/options";
 import { Field, inv } from "./Field";
-import { useEnquiry } from "./useEnquiry";
+import { CONTACT_EMAIL, useEnquiry } from "./useEnquiry";
 
 function nextDays(n: number) {
   const out: { v: string; l: string }[] = [];
@@ -19,7 +19,17 @@ function nextDays(n: number) {
 
 export default function DemoForm() {
   const sp = useSearchParams();
-  const { busy, error, fields, done, submit } = useEnquiry();
+  const { busy, error, fields, done, submit, mail } = useEnquiry();
+  if (done && mail)
+    return (
+      <div className="done" role="status">
+        <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/img/hausi-thumbs.webp`} alt="" />
+        <h2 className="h3">One more step: send it to us</h2>
+        <p className="muted" style={{ margin: 0, maxWidth: "46ch" }}>Your email app will open with your details filled in. Press send and we&apos;ll get back within one working day.</p>
+        <a className="btn btn-vio" href={mail}>Open email and send</a>
+        <p className="fine-l" style={{ margin: 0 }}>Or write to <span className="mono" style={{ userSelect: "all" }}>{CONTACT_EMAIL}</span></p>
+      </div>
+    );
   const planQ = sp.get("plan");
   const typeQ = sp.get("type");
   const interest = planQ && ["close", "keys", "both"].includes(planQ) ? planQ : typeQ === "broker_firm" || typeQ === "agent" ? "partner" : "close";

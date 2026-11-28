@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand, FaqList, PageHero } from "@/components/site/ui";
+import { FaqList, PageHero } from "@/components/site/ui";
 import { getFaqs } from "@/lib/content";
 import { FAQ_CATEGORIES } from "@/lib/options";
 
@@ -25,7 +25,6 @@ export default async function HelpPage() {
           </div>
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }

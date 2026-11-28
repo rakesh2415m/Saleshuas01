@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { CtaBand, Feature, PageHero, SecHead, Split, img } from "@/components/site/ui";
 
@@ -18,8 +19,8 @@ export default function KeysPage() {
         artSmall="i3d-shield"
         ctas={
           <div className="ctas rv">
-            <a className="btn btn-vio" href="/demo?plan=keys">Join the Keys waitlist</a>
-            <a className="btn btn-ghost" href="/pricing">See pricing</a>
+            <Link className="btn btn-vio" href="/demo?plan=keys">Join the Keys waitlist</Link>
+            <Link className="btn btn-ghost" href="/pricing">See pricing</Link>
           </div>
         }
       />
@@ -50,13 +51,9 @@ export default function KeysPage() {
             media={
               <div className="panel p2">
                 <img className="float3d" src={img("i3d-shield")} alt="" style={{ left: -6, bottom: 6, animationDelay: "-2s" }} />
-                <div className="kyc" style={{ margin: "0 auto" }}>
-                  <div className="app-h">Unit B-1204 · Meera R. <span className="tag o">Restricted</span></div>
-                  <div className="krow"><span className="box" />PAN card<span className="mask">XXXXX1234X</span></div>
-                  <div className="krow"><span className="box" />Aadhaar<span className="mask">XXXX XXXX 4821</span></div>
-                  <div className="krow"><span className="box" />Agreement for sale</div>
-                  <div className="krow"><span className="box" />Home loan sanction</div>
-                </div>
+                <div className="card"><div className="app-h">KYC link sent <span className="tag g">Secure</span></div><span>To Meera R. · Unit B-1204</span><small>Expires in 7 days · example</small></div>
+                <div className="card"><div className="app-h">Uploaded today <span className="tag">3 of 5</span></div><div className="log"><span>PAN card · masked</span><span>Aadhaar · masked</span><span>Passport photo</span></div></div>
+                <div className="card"><div className="row-b"><b>Viewed by Anita (CRM)</b><small>10:42 am</small></div><small>Every view is logged</small></div>
               </div>
             }
           />

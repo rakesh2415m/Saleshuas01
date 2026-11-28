@@ -278,3 +278,6 @@ input[type=range]{width:100%;accent-color:var(--vio);height:28px}
 .form-card{position:relative;z-index:2}
 .m-only{display:none}
 @media (max-width:760px){.nav>a.m-only{display:block}}
+.cta.plain .wrap{padding-block:80px 88px}
+.inline-cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:20px;padding:24px 28px;background:var(--mist)}
+.inline-cta b{font-size:20px;letter-spacing:-.01em}

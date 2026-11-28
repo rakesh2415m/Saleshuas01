@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CtaBand } from "@/components/site/ui";
 import { getPost, getPosts } from "@/lib/content";
 import { fmtDate, readingMinutes, renderMarkdown } from "@/lib/markdown";
 
@@ -33,6 +32,7 @@ export default async function PostPage({ params }: P) {
           <div style={{ maxWidth: 720, width: "100%" }}>
             {p.coverUrl && <img src={p.coverUrl} alt="" style={{ borderRadius: 18, marginBottom: 32, width: "100%" }} />}
             <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(p.body) }} />
+            <div className="inline-cta" style={{ marginTop: 40 }}><span><b>See it with your own project</b><br /><span className="muted">A free 30-minute Saleshaus demo.</span></span><Link className="btn btn-vio" href="/demo">Book a free demo</Link></div>
           </div>
         </div>
       </article>
@@ -44,7 +44,6 @@ export default async function PostPage({ params }: P) {
           </div>
         </section>
       )}
-      <CtaBand />
     </>
   );
 }

@@ -37,7 +37,7 @@ export async function savePricing(_p: Res | undefined, fd: FormData): Promise<Re
     minUsers: { close: num(fd, "minClose"), keys: num(fd, "minKeys") },
     keysOnSale: fd.get("keysOnSale") === "on",
     channelPartners: num(fd, "cp"),
-    extraLeadsPerLakh: num(fd, "extraLeads"),
+    extraLeadPrice: Number(String(fd.get("extraLeads") ?? "").replace(/[,₹\s]/g, "")) || 0,
     freeLeads: num(fd, "freeLeads"),
     onboarding: num(fd, "onboarding"),
     yearlyMonthsCharged: num(fd, "yearlyMonths"),

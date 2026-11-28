@@ -2,7 +2,7 @@ import Link from "next/link";
 import HeroPeek from "@/components/home/HeroPeek";
 import HausiSpin from "@/components/home/HausiSpin";
 import Walkthrough from "@/components/home/Walkthrough";
-import { Floaties, HausiAccordion, Ticker, Typing } from "@/components/home/bits";
+import { Floaties, HausiAccordion, Roles, RunBand, StickyTabs, Ticker, Typing } from "@/components/home/bits";
 import { PricingProvider, PriceToggles } from "@/components/pricing/PricingState";
 import PlanCards from "@/components/pricing/PlanCards";
 import { CtaBand, FaqList, Feature, img } from "@/components/site/ui";
@@ -48,7 +48,59 @@ export default async function Home() {
         </section>
       )}
 
+      <PricingProvider pricing={pricing}>
+        <section className="pricing" id="pricing" aria-labelledby="price-h">
+          <div className="wrap">
+            <span className="eyebrow rv">{f.enabled ? "Founding prices" : "Pricing"}</span>
+            <h2 id="price-h" className="h2 rv">{f.enabled ? "Secure your founding price" : "Simple prices per user"}</h2>
+            <PriceToggles billing={false} />
+            <div className="assure rv"><span>🔒 Data stored in India</span><span>🎧 Setup support included</span><span>🤝 {f.enabled ? "Free onboarding for founding builders" : "Unlimited partner logins"}</span></div>
+            <PlanCards compact />
+            <p className="fine rv">
+              {f.enabled ? `Founding prices are locked for ${f.lockYears} years for the first ${f.slotsTotal} builders. ` : ""}
+              Standard prices go down as your team grows. Hausi AI and email run on prepaid credits.
+            </p>
+            <div className="addons">
+              <div className="addon rv"><img src={img("i3d-people")} alt="" /><div><h3>Channel partners add-on</h3><div className="p">{inr(pricing.channelPartners)}<small> /month</small></div><p>{f.enabled ? `${inr(f.channelPartners)} a month for founding builders. ` : ""}Unlimited partners and projects; partner logins are always free.</p><ul><li>Partner sign-up and approval</li><li>Lead registration with duplicate check</li><li>Commission tracking and payouts</li><li>Partner portal with your inventory</li></ul></div></div>
+              <div className="addon rv"><img src={img("i3d-chat")} alt="" /><div><h3>Credits for Hausi AI and email</h3><div className="p">₹1<small> = 1 credit, prepaid</small></div><p>No platform fee. Pay only for what your team uses. Credits stay valid for 12 months.</p><ul><li>Packs from {inr(pricing.credits.packs[0]?.price ?? 2000)} to {inr(pricing.credits.packs[pricing.credits.packs.length - 1]?.price ?? 25000)}</li><li>Email: {pricing.credits.emailsPerCredit} emails per credit</li><li>{pricing.credits.trialBuilder} free Hausi credits to start</li><li>E-sign and WhatsApp from the same wallet, later</li></ul></div></div>
+            </div>
+            <Link className="btn btn-white" href="/pricing">See full pricing and calculator</Link>
+          </div>
+        </section>
+      </PricingProvider>
+
+      <section className="partners" id="partners" aria-labelledby="pt-h">
+        <div className="wrap">
+          <div className="pt-head">
+            <div className="txt"><span className="eyebrow rv">For channel partners</span><h2 id="pt-h" className="h2 rv">Saleshaus Partner: the CRM for brokers</h2><p className="lead rv">Everything builders get in Close, plus what brokers need to run their own business: projects from any builder, commission rules, bills and payments.</p></div>
+            <Link className="btn btn-vio rv" href="/brokers">See Saleshaus Partner</Link>
+          </div>
+          <div className="pt-grid">
+            <article className="pt-plan rv">
+              <h3>Partner Free</h3>
+              <div className="price">₹0<small> forever</small></div>
+              <p style={{ margin: 0, color: "var(--ink-2)" }}>For brokers working with builders on Saleshaus.</p>
+              <ul><li>1 user</li><li>Register leads with Saleshaus builders</li><li>See lead status and site visits</li><li>See your commissions and payouts</li></ul>
+            </article>
+            <article className="pt-plan main rv">
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}><h3>Partner</h3><span className="tag">Broker firms</span></div>
+              <div className="price">{inr(pricing.broker.firmPerUser)}<small> /user/month</small></div>
+              <p style={{ margin: 0, color: "var(--ink-2)" }}>Minimum {pricing.broker.firmMinUsers} users. Individual agents: {inr(pricing.broker.agent)} a month. Billed monthly, or yearly with 2 months free.</p>
+              <ul><li>Full CRM: leads, calls, follow-ups, site visits</li><li>Add projects from any builder</li><li>Commission rules per project</li><li>Bills with or without GST</li><li>Payments, pending and TDS tracking</li><li>Team, reports and Hausi AI credits</li></ul>
+              <Link className="btn btn-vio" href="/brokers">Start with Partner</Link>
+            </article>
+          </div>
+          <div className="pt-feats">
+            <Feature icon="i3d-house" title="Any builder's projects">Add projects and price lists yourself. Saleshaus builders sync on their own.</Feature>
+            <Feature icon="i3d-percent" title="Commission rules">Percent of value, slabs, or paid at booking, agreement and registration.</Feature>
+            <Feature icon="i3d-doc" title="Bills in one click">Raised when a milestone is reached, and sent straight to the builder.</Feature>
+            <Feature icon="i3d-coin" title="Get paid faster">Invoiced, received and pending in one view, with TDS worked out.</Feature>
+          </div>
+        </div>
+      </section>
+
       <section className="feat" aria-labelledby="feat-h">
+        <StickyTabs />
         <div className="wrap">
           <div className="feat-head"><span className="eyebrow rv">One platform</span><h2 id="feat-h" className="h2 rv">From first enquiry to the keys</h2><p className="lead rv">Two products that work alone or together, with Hausi AI built into both.</p></div>
 
@@ -113,22 +165,8 @@ export default async function Home() {
         </div>
       </section>
 
-      <PricingProvider pricing={pricing}>
-        <section className="pricing" id="pricing" aria-labelledby="price-h">
-          <div className="wrap">
-            <span className="eyebrow rv">{f.enabled ? "Founding prices" : "Pricing"}</span>
-            <h2 id="price-h" className="h2 rv">{f.enabled ? "Secure your founding price" : "Simple prices per user"}</h2>
-            <PriceToggles billing={false} />
-            <div className="assure rv"><span>Data stored in India</span><span>Setup support included</span><span>Unlimited partner logins</span></div>
-            <PlanCards compact />
-            <p className="fine rv">
-              {f.enabled ? `Founding prices are locked for ${f.lockYears} years for the first ${f.slotsTotal} builders. ` : ""}
-              Standard prices go down as your team grows. Hausi AI and email run on prepaid credits.
-            </p>
-            <Link className="btn btn-white" href="/pricing">See full pricing and calculator</Link>
-          </div>
-        </section>
-      </PricingProvider>
+
+      <RunBand />
 
       <section className="agent" id="hausi" aria-labelledby="hausi-h">
         <div className="wrap">
@@ -145,20 +183,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="partners" id="partners" aria-labelledby="pt-h">
-        <div className="wrap">
-          <div className="pt-head">
-            <div className="txt"><span className="eyebrow rv">For channel partners</span><h2 id="pt-h" className="h2 rv">Saleshaus Partner: the CRM for brokers</h2><p className="lead rv">Everything builders get in Close, plus what brokers need to run their own business: projects from any builder, commission rules, bills and payments.</p></div>
-            <Link className="btn btn-vio rv" href="/brokers">See Saleshaus Partner</Link>
-          </div>
-          <div className="pt-feats">
-            <Feature icon="i3d-house" title="Any builder's projects">Add projects and price lists yourself. Saleshaus builders sync on their own.</Feature>
-            <Feature icon="i3d-percent" title="Commission rules">Percent of value, slabs, or paid at booking, agreement and registration.</Feature>
-            <Feature icon="i3d-doc" title="Bills in one click">Raised when a milestone is reached, and sent straight to the builder.</Feature>
-            <Feature icon="i3d-coin" title="Get paid faster">Invoiced, received and pending in one view, with TDS worked out.</Feature>
-          </div>
-        </div>
-      </section>
+      <Roles />
 
       <section className="icons" aria-labelledby="ic-h">
         <div className="wrap">
@@ -182,7 +207,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand stage />
     </>
   );
 }

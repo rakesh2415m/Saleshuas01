@@ -94,9 +94,9 @@ export default async function PricingPage() {
             <article className="box rv">
               <img src={img("i3d-doc")} alt="" />
               <h3>Extra leads</h3>
-              <div className="big">{inr(p.extraLeadsPerLakh)}<small> /month</small></div>
-              <p className="note">For each extra 1,00,000 stored leads</p>
-              <p>Every account stores up to {p.freeLeads.toLocaleString("en-IN")} leads free. Most builders never need more. If you do, you pay only for the extra blocks, worked out on your bill date.</p>
+              <div className="big">₹{p.extraLeadPrice}<small> per lead /month</small></div>
+              <p className="note">Only for stored leads above the free {p.freeLeads.toLocaleString("en-IN")}</p>
+              <p>Every account stores up to {p.freeLeads.toLocaleString("en-IN")} leads free. Most builders never need more. Above that, each extra lead costs {p.extraLeadPrice * 100} paisa a month, counted on your bill date: 25,000 extra leads cost {inr(25000 * p.extraLeadPrice)} a month.</p>
             </article>
             <article className="box rv">
               <img src={img("i3d-calendar")} alt="" />
@@ -170,15 +170,11 @@ export default async function PricingPage() {
         </div>
       </section>
 
-      <section className="sec" id="brokers">
+      <section className="sec tight" id="brokers">
         <div className="wrap">
-          <SecHead eyebrow="For broker firms and agents" title="Saleshaus Partner, the CRM for brokers" lead="Everything builders get in Close, plus projects from any builder, commission rules, bills with or without GST, and TDS tracking.">
-            <Link className="btn btn-light" href="/brokers">See Saleshaus Partner →</Link>
-          </SecHead>
-          <div className="g3">
-            <div className="box rv"><h3>Partner Free</h3><div className="big">₹0</div><p>A login on any Saleshaus builder&apos;s partner portal. Register leads, follow their status and see your commission.</p></div>
-            <div className="box hl rv"><h3>Broker firm</h3><div className="big">{inr(p.broker.firmPerUser)}<small> /user/mo</small></div><p>The full broker CRM for your team. Minimum {p.broker.firmMinUsers} users. {p.credits.trialBroker} free Hausi credits to start.</p></div>
-            <div className="box rv"><h3>Individual agent</h3><div className="big">{inr(p.broker.agent)}<small> /month</small></div><p>The same CRM for one person working on their own.</p></div>
+          <div className="inline-cta rv">
+            <span><span className="eyebrow">For broker firms and agents</span><br /><b>Saleshaus Partner: {inr(p.broker.firmPerUser)} per user a month, {inr(p.broker.agent)} for individual agents, free on builder portals.</b></span>
+            <Link className="btn btn-light" href="/brokers">See broker plans →</Link>
           </div>
         </div>
       </section>

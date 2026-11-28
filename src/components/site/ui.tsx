@@ -89,9 +89,9 @@ export function Split({ eyebrow, title, text, points, media, rev, link }: {
   );
 }
 
-export function CtaBand({ title = "Your next project, sold out.", sub = "We'll show you Saleshaus with your own projects and inventory.", eyebrow = "Free 30-minute demo" }: { title?: string; sub?: string; eyebrow?: string }) {
+export function CtaBand({ title = "Your next project, sold out.", sub = "We'll show you Saleshaus with your own projects and inventory.", eyebrow = "Free 30-minute demo", stage = false }: { title?: string; sub?: string; eyebrow?: string; stage?: boolean }) {
   return (
-    <section className="cta slim" aria-label="Book a demo">
+    <section className={`cta slim${stage ? "" : " plain"}`} aria-label="Book a demo">
       <div className="wrap">
         <span className="eyebrow" style={{ color: "#B7B0FF" }}>{eyebrow}</span>
         <h2>{title}</h2>
@@ -100,13 +100,13 @@ export function CtaBand({ title = "Your next project, sold out.", sub = "We'll s
           <Link className="btn btn-vio" href="/demo">Book a free demo</Link>
           <Link className="btn btn-ghost" href="/contact">Talk to sales</Link>
         </div>
-        <div className="cta-stage" aria-hidden="true">
+        {stage && <div className="cta-stage" aria-hidden="true">
           <div className="o" style={{ left: "6%", top: "30%" }}><img src={img("i3d-key")} alt="" /></div>
           <div className="o" style={{ left: "22%", top: 0 }}><img src={img("i3d-calendar")} alt="" style={{ animationDelay: "-1s" }} /></div>
           <div className="o" style={{ right: "22%", top: "2%" }}><img src={img("i3d-doc")} alt="" style={{ animationDelay: "-2s" }} /></div>
           <div className="o" style={{ right: "6%", top: "34%" }}><img src={img("i3d-coin")} alt="" style={{ animationDelay: "-3s" }} /></div>
           <img className="m" src={img("hausi-celebrate")} alt="" />
-        </div>
+        </div>}
       </div>
     </section>
   );

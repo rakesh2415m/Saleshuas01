@@ -54,7 +54,7 @@ export default async function PricesPage() {
           <div className="row">
             <N name="cp" label="Channel partners" v={p.channelPartners} />
             <N name="freeLeads" label="Free stored leads" v={p.freeLeads} />
-            <N name="extraLeads" label="Per extra 1,00,000 leads" v={p.extraLeadsPerLakh} />
+            <N name="extraLeads" label="Per extra lead a month (₹)" v={p.extraLeadPrice} hint="0.01 = 1 paisa" />
             <N name="onboarding" label="Onboarding (one time)" v={p.onboarding} />
           </div>
         </fieldset>

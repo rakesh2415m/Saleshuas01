@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand, PageHero, img } from "@/components/site/ui";
+import { PageHero, img } from "@/components/site/ui";
 import { getLogos, getPosts } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Customer stories", description: "How builders and brokers use Saleshaus." };
@@ -35,7 +35,6 @@ export default async function CustomersPage() {
           )}
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }
