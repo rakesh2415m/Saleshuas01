@@ -18,16 +18,22 @@
     b.addEventListener("click", function (e) { e.stopPropagation(); var o = !d.classList.contains("open"); closeAll(d); setOpen(d, o); });
     // open on hover on desktop, like hostinger.com
     d.addEventListener("mouseenter", function () { if (!hover.matches) return; clearTimeout(timer); closeAll(d); setOpen(d, true); });
-    d.addEventListener("mouseleave", function () { if (!hover.matches) return; timer = setTimeout(function () { setOpen(d, false); }, 180); });
+    d.addEventListener("mouseleave", function () { if (!hover.matches) return; timer = setTimeout(function () { setOpen(d, false); }, 300); });
     // sidebar categories: hover or click switches the content
     var tabs = Array.prototype.slice.call(d.querySelectorAll(".mm-tab"));
     var panes = Array.prototype.slice.call(d.querySelectorAll(".mm-pane"));
     tabs.forEach(function (t, i) {
       function show() { tabs.forEach(function (x, j) { x.classList.toggle("on", j === i); }); panes.forEach(function (p, j) { p.classList.toggle("on", j === i); }); }
-      t.addEventListener("mouseenter", show);
+      // switch only when the pointer rests on a category, so moving across to the items doesn't flip it
+      var dwell;
+      t.addEventListener("mouseenter", function () { clearTimeout(dwell); dwell = setTimeout(show, 140); });
+      t.addEventListener("mouseleave", function () { clearTimeout(dwell); });
       t.addEventListener("click", function (e) { e.stopPropagation(); show(); });
     });
   });
   document.addEventListener("click", function (e) { if (!e.target.closest("[data-dd]")) closeAll(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+  // close an open menu once the page scrolls away (desktop)
+  var lastY = scrollY;
+  addEventListener("scroll", function () { if (hover.matches && Math.abs(scrollY - lastY) > 60) { closeAll(); lastY = scrollY; } else if (!dds.some(function (d) { return d.classList.contains("open"); })) lastY = scrollY; }, { passive: true });
 })();

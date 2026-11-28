@@ -473,6 +473,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
 
 
 
+
 /* ==== shared header ==== */
 /* header with dropdowns */
 
@@ -524,9 +525,9 @@ header.top .wrap{position:relative}
 .dd.open .mm-panel{display:block}
 .mm-wrap{display:grid;gap:0;align-items:stretch;min-height:300px}
 .mm-wrap.side{grid-template-columns:220px minmax(0,1fr)}
-.mm-wrap.side.card{grid-template-columns:220px minmax(0,1fr) 260px}
+.mm-wrap.side.has-card{grid-template-columns:220px minmax(0,1fr) 260px}
 .mm-wrap.cols{grid-template-columns:repeat(3,minmax(0,1fr))}
-.mm-wrap.cols.card{grid-template-columns:repeat(3,minmax(0,1fr)) 260px}
+.mm-wrap.cols.has-card{grid-template-columns:repeat(3,minmax(0,1fr)) 260px}
 .mm-side{padding:16px;border-right:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:4px}
 .mm-tab{font:inherit;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 12px;border-radius:10px;border:0;background:none;color:#D9D6F2;cursor:pointer}
 .mm-tab img{width:26px;height:26px;flex:none}
@@ -557,7 +558,7 @@ header.top .wrap{position:relative}
 .mm-soc{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .dd-menu .mm-soc a{display:inline-flex;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:12px;text-decoration:none}
 .dd-menu .mm-soc a:hover{background:#fff;color:#4335D6}
-@media (max-width:1100px){.mm-wrap.side.card{grid-template-columns:200px minmax(0,1fr)}.mm-wrap.cols.card{grid-template-columns:repeat(3,minmax(0,1fr))}.mm-card{display:none!important}}
+@media (max-width:1100px){.mm-wrap.side.has-card{grid-template-columns:200px minmax(0,1fr)}.mm-wrap.cols.has-card{grid-template-columns:repeat(3,minmax(0,1fr))}.mm-card{display:none!important}}
 @media (max-width:760px){
   .dd-menu.mm-panel{background:transparent;border:0;box-shadow:none;border-radius:0}
   .mm-wrap,.mm-wrap.side,.mm-wrap.cols{display:block;min-height:0}
@@ -882,6 +883,8 @@ header.top .wrap{position:relative}
 .dd.mm{position:static}
 .dd-menu.mm-panel{left:var(--gutter-l);right:var(--gutter-r);top:calc(100% - 2px);min-width:0;padding:0;background:#0B0920;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:0 40px 80px rgba(0,0,0,.5);overflow:hidden}
 .dd.open .mm-panel{display:block}
+.dd.mm.open::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 22px);height:24px}
+@media (max-width:760px){.dd.mm.open::after{display:none}}
 .mm-wrap{display:grid;gap:0;align-items:stretch;min-height:300px}
 .mm-wrap.side{grid-template-columns:220px minmax(0,1fr)}
 .mm-wrap.side.has-card{grid-template-columns:220px minmax(0,1fr) 260px}
