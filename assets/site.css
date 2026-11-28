@@ -477,6 +477,9 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
 
 
 
+
+
+
 /* ==== shared header ==== */
 /* header with dropdowns */
 
@@ -578,6 +581,28 @@ header.top .wrap{position:relative}
   .dd-menu a.mm-it{padding:8px 4px}
 }
 .calc .toggles{justify-content:flex-start}
+/* compact forms */
+.form{gap:14px 16px}
+.field{gap:5px}
+.field label,.field legend{font-size:14px;font-weight:700;color:var(--ink)}
+.field input:not([type=radio]):not([type=checkbox]),.field select,.field textarea{font-size:15px;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid #D9D6EE;background:#fff}
+.field textarea{min-height:96px}
+.field input::placeholder,.field textarea::placeholder{color:#9A97B5}
+.field select{appearance:none;-webkit-appearance:none;padding-right:38px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%234E4B6B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center}
+.field select:hover,.field input:not([type=radio]):not([type=checkbox]):hover,.field textarea:hover{border-color:#B9B4E6}
+.field input[type=radio],.field input[type=checkbox]{min-height:0;padding:0;width:16px;height:16px;border:0;box-shadow:none;margin:0;flex:none}
+.radios{gap:8px}
+.radios label{min-height:38px;padding:7px 14px;gap:8px;font-size:14px;font-weight:600;border:1px solid #D9D6EE;border-radius:999px;background:#fff;line-height:1.2}
+.radios label:has(input:checked){border-color:var(--vio);background:var(--vio-xl);color:var(--vio-d)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5}
+.consent input{width:18px;height:18px;margin-top:1px}
+.consent>span a{display:inline}
+.form-card{padding:28px}
+.form-card .btn{min-height:46px;padding:0 22px;font-size:15px}
+.form .alert{font-size:14px;padding:10px 14px}
+.field .err{font-size:12px}
+@media (max-width:900px){.split-form>aside{order:2;padding-top:0!important}.split-form>.form-card{order:1}}
+@media (max-width:640px){.form-card{padding:18px}.radios label{font-size:13px;padding:6px 12px}}
 footer .social-row{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer .social-row a{display:inline;padding:0}
 .nav{align-items:center}
@@ -941,5 +966,27 @@ header.top .wrap{position:relative}
   .dd-menu a.mm-it{padding:8px 4px}
 }
 .calc .toggles{justify-content:flex-start}
+/* compact forms */
+.form{gap:14px 16px}
+.field{gap:5px}
+.field label,.field legend{font-size:14px;font-weight:700;color:var(--ink)}
+.field input:not([type=radio]):not([type=checkbox]),.field select,.field textarea{font-size:15px;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid #D9D6EE;background:#fff}
+.field textarea{min-height:96px}
+.field input::placeholder,.field textarea::placeholder{color:#9A97B5}
+.field select{appearance:none;-webkit-appearance:none;padding-right:38px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%234E4B6B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center}
+.field select:hover,.field input:not([type=radio]):not([type=checkbox]):hover,.field textarea:hover{border-color:#B9B4E6}
+.field input[type=radio],.field input[type=checkbox]{min-height:0;padding:0;width:16px;height:16px;border:0;box-shadow:none;margin:0;flex:none}
+.radios{gap:8px}
+.radios label{min-height:38px;padding:7px 14px;gap:8px;font-size:14px;font-weight:600;border:1px solid #D9D6EE;border-radius:999px;background:#fff;line-height:1.2}
+.radios label:has(input:checked){border-color:var(--vio);background:var(--vio-xl);color:var(--vio-d)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5}
+.consent input{width:18px;height:18px;margin-top:1px}
+.consent>span a{display:inline}
+.form-card{padding:28px}
+.form-card .btn{min-height:46px;padding:0 22px;font-size:15px}
+.form .alert{font-size:14px;padding:10px 14px}
+.field .err{font-size:12px}
+@media (max-width:900px){.split-form>aside{order:2;padding-top:0!important}.split-form>.form-card{order:1}}
+@media (max-width:640px){.form-card{padding:18px}.radios label{font-size:13px;padding:6px 12px}}
 footer .social-row{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer .social-row a{display:inline;padding:0}
