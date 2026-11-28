@@ -94,9 +94,9 @@ export default async function PricingPage() {
             <article className="box rv">
               <img src={img("i3d-doc")} alt="" />
               <h3>Extra leads</h3>
-              <div className="big">₹{p.extraLeadPrice}<small> per lead /month</small></div>
-              <p className="note">Only for stored leads above the free {p.freeLeads.toLocaleString("en-IN")}</p>
-              <p>Every account stores up to {p.freeLeads.toLocaleString("en-IN")} leads free. Most builders never need more. Above that, each extra lead costs {p.extraLeadPrice * 100} paisa a month, counted on your bill date: 25,000 extra leads cost {inr(25000 * p.extraLeadPrice)} a month.</p>
+              <div className="big">₹{p.extraLeadPrice}<small> per lead, one time</small></div>
+              <p className="note">Only for leads above the free {p.freeLeads.toLocaleString("en-IN")}</p>
+              <p>Every account stores up to {p.freeLeads.toLocaleString("en-IN")} leads free. Most builders never need more. Above that, each new lead costs {Math.round(p.extraLeadPrice * 100)} paise once, on the bill for the month it was added. No monthly storage charge: 10,000 extra leads cost {inr(10000 * p.extraLeadPrice)}, once.</p>
             </article>
             <article className="box rv">
               <img src={img("i3d-calendar")} alt="" />

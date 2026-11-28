@@ -16,7 +16,7 @@ export type Pricing = {
   minUsers: { close: number; keys: number };
   keysOnSale: boolean;
   channelPartners: number;
-  extraLeadPrice: number; // ₹ per stored lead per month above freeLeads
+  extraLeadPrice: number; // ₹ per lead, charged once, for leads above freeLeads
   freeLeads: number;
   onboarding: number;
   yearlyMonthsCharged: number;
@@ -34,7 +34,7 @@ export const defaultPricing: Pricing = {
   minUsers: { close: 5, keys: 3 },
   keysOnSale: false,
   channelPartners: 4999,
-  extraLeadPrice: 0.01,
+  extraLeadPrice: 0.25,
   freeLeads: 100000,
   onboarding: 24999,
   yearlyMonthsCharged: 10,
