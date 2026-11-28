@@ -474,6 +474,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
 
 
 
+
+
 /* ==== shared header ==== */
 /* header with dropdowns */
 
@@ -523,6 +525,8 @@ header.top .wrap{position:relative}
 .dd.mm{position:static}
 .dd-menu.mm-panel{left:var(--gutter-l);right:var(--gutter-r);top:calc(100% - 2px);min-width:0;padding:0;background:#0B0920;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:0 40px 80px rgba(0,0,0,.5);overflow:hidden}
 .dd.open .mm-panel{display:block}
+.dd.mm.open::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 22px);height:24px}
+@media (max-width:760px){.dd.mm.open::after{display:none}}
 .mm-wrap{display:grid;gap:0;align-items:stretch;min-height:300px}
 .mm-wrap.side{grid-template-columns:220px minmax(0,1fr)}
 .mm-wrap.side.has-card{grid-template-columns:220px minmax(0,1fr) 260px}
@@ -934,5 +938,6 @@ header.top .wrap{position:relative}
   .mm-col+.mm-col{border:0}
   .dd-menu a.mm-it{padding:8px 4px}
 }
+.calc .toggles{justify-content:flex-start}
 footer .social-row{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer .social-row a{display:inline;padding:0}

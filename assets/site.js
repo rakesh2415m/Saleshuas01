@@ -11,7 +11,7 @@
       { min: 20, max: 49, close: 1799, keys: 1799, both: 2699 },
       { min: 50, max: 1e9, close: 1599, keys: 1599, both: 2399 }
     ],
-    cp: 4999, onboarding: 24999, yearlyMonths: 10, min: { close: 5, keys: 3, both: 5 }
+    cp: 4999, onboarding: 24999, yearlyMonths: 10, quarterOff: 0.05, min: { close: 5, keys: 3, both: 5 }
   };
 
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -54,14 +54,17 @@
   if (acs.length) openAc(0);
 
   /* ---- pricing: switches, plan cards and calculator ---- */
-  var state = { founding: true, yearly: false, plan: "close", users: 15, cp: true };
+  var state = { founding: true, cycle: "m", plan: "close", users: 15, cp: true };
+  // price per user-month after the billing discount, and months on one bill
+  function eff(n) { return state.cycle === "y" ? n * PRICES.yearlyMonths / 12 : state.cycle === "q" ? n * (1 - PRICES.quarterOff) : n; }
+  function months() { return state.cycle === "y" ? 12 : state.cycle === "q" ? 3 : 1; }
   var cards = $$(".plans.full .plan"), ORDER = ["close", "both", "keys"];
   function tierFor(u) { for (var i = 0; i < PRICES.tiers.length; i++) { var t = PRICES.tiers[i]; if (u >= t.min && u <= t.max) return t; } return PRICES.tiers[0]; }
   function segs() {
     $$(".seg").forEach(function (g) {
       $$("button", g).forEach(function (b) {
         var t = b.textContent;
-        var on = /Founding/.test(t) ? state.founding : /Standard/.test(t) ? !state.founding : /Monthly/.test(t) ? !state.yearly : /Yearly/.test(t) ? state.yearly : false;
+        var on = /Founding/.test(t) ? state.founding : /Standard/.test(t) ? !state.founding : /Monthly/.test(t) ? state.cycle === "m" : /Quarterly/.test(t) ? state.cycle === "q" : /Yearly/.test(t) ? state.cycle === "y" : false;
         b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
       });
     });
@@ -70,12 +73,12 @@
     cards.forEach(function (c, i) {
       var k = ORDER[i]; if (!k) return;
       var base = state.founding ? PRICES.founding[k] : PRICES.tiers[0][k];
-      var shown = state.yearly ? base * PRICES.yearlyMonths / 12 : base;
+      var shown = eff(base);
       var price = $(".price", c); if (price) price.firstChild.nodeValue = inr(shown);
       var was = $(".was", c); if (was) was.style.visibility = state.founding ? "visible" : "hidden";
       var off = $(".off", c); if (off) off.style.visibility = state.founding ? "visible" : "hidden";
       var bill = $(".bill", c);
-      if (bill) bill.textContent = (state.yearly ? "Billed " + inr(base * PRICES.yearlyMonths) + " per user a year." : "Billed monthly.") +
+      if (bill) bill.textContent = (state.cycle === "y" ? "Billed " + inr(base * PRICES.yearlyMonths) + " per user a year." : state.cycle === "q" ? "Billed " + inr(eff(base) * 3) + " per user every 3 months." : "Billed monthly.") +
         (state.founding ? " Founding price, locked for 2 years." : " For 5–19 users; less for bigger teams.") + " Min " + PRICES.min[k] + " users.";
     });
   }
@@ -85,18 +88,20 @@
     if (!calc) return;
     var min = PRICES.min[state.plan], billed = Math.max(state.users, min), t = tierFor(billed);
     var per = state.founding ? PRICES.founding[state.plan] : t[state.plan];
-    var seats = billed * per, cp = state.cp ? (state.founding ? PRICES.founding.cp : PRICES.cp) : 0, monthly = seats + cp, m = state.yearly ? PRICES.yearlyMonths : 1;
-    var onb = state.founding || state.yearly ? 0 : PRICES.onboarding;
+    var seats = billed * per, cp = state.cp ? (state.founding ? PRICES.founding.cp : PRICES.cp) : 0, monthly = seats + cp, mo = months();
+    var bill = eff(monthly) * mo, seatsBill = eff(seats) * mo, cpBill = eff(cp) * mo;
+    var onb = state.founding || state.cycle === "y" ? 0 : PRICES.onboarding;
+    var NAME = { m: "monthly", q: "quarterly", y: "yearly" }, PER = { m: "/month", q: "/quarter", y: "/year" };
     $$(".chips .chipbtn", calc).forEach(function (b, i) { var on = ["close", "both", "keys"][i] === state.plan; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     var lab = $('label[for="calc-users"] .mono', calc); if (lab) lab.textContent = state.users + " users";
     var out = $(".out", calc);
-    $("span.mono", out).textContent = (state.yearly ? "Your yearly bill" : "Your monthly bill") + " · " + LABEL[state.plan];
-    $(".total", out).innerHTML = inr(monthly * m) + "<small> " + (state.yearly ? "/year" : "/month") + "</small>";
-    $(".total + p", out).textContent = state.yearly ? "That is " + inr(monthly * m / 12) + " a month, with 2 months free." : "Billed every month. Pay yearly and get 2 months free.";
+    $("span.mono", out).textContent = "Your " + NAME[state.cycle] + " bill · " + LABEL[state.plan];
+    $(".total", out).innerHTML = inr(bill) + "<small> " + PER[state.cycle] + "</small>";
+    $(".total + p", out).textContent = state.cycle === "y" ? "That is " + inr(bill / 12) + " a month, with 2 months free." : state.cycle === "q" ? "That is " + inr(bill / 3) + " a month, 5% off monthly billing." : "Billed every month. Quarterly saves 5%, yearly gets 2 months free.";
     var lines = $$(".line", out);
-    lines[0].children[0].textContent = billed + " users × " + inr(per) + (state.yearly ? " × " + m + " months" : "");
-    lines[0].children[1].textContent = inr(seats * m);
-    lines[1].children[1].textContent = state.cp ? inr(cp * m) : "Not added";
+    lines[0].children[0].textContent = billed + " users × " + inr(per) + (state.cycle === "y" ? " × 10 months" : state.cycle === "q" ? " × 3 months, less 5%" : "");
+    lines[0].children[1].textContent = inr(seatsBill);
+    lines[1].children[1].textContent = state.cp ? inr(cpBill) : "Not added";
     lines[2].children[1].textContent = onb ? inr(onb) : "Free";
     var a = $("a.btn", out); if (a) a.setAttribute("href", "demo.html?plan=" + state.plan + "&users=" + state.users);
     var note = $$("p", out).pop();
@@ -107,7 +112,7 @@
     b.addEventListener("click", function () {
       var t = b.textContent;
       if (/Founding/.test(t)) state.founding = true; else if (/Standard/.test(t)) state.founding = false;
-      else if (/Monthly/.test(t)) state.yearly = false; else if (/Yearly/.test(t)) state.yearly = true;
+      else if (/Monthly/.test(t)) state.cycle = "m"; else if (/Quarterly/.test(t)) state.cycle = "q"; else if (/Yearly/.test(t)) state.cycle = "y";
       renderAll();
     });
   });
