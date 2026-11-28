@@ -476,6 +476,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
 
 
 
+
 /* ==== shared header ==== */
 /* header with dropdowns */
 
@@ -576,6 +577,7 @@ header.top .wrap{position:relative}
   .mm-col+.mm-col{border:0}
   .dd-menu a.mm-it{padding:8px 4px}
 }
+.calc .toggles{justify-content:flex-start}
 footer .social-row{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer .social-row a{display:inline;padding:0}
 .nav{align-items:center}
