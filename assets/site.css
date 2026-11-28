@@ -480,6 +480,9 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
 
 
 
+
+
+
 /* ==== shared header ==== */
 /* header with dropdowns */
 
@@ -603,6 +606,48 @@ header.top .wrap{position:relative}
 .field .err{font-size:12px}
 @media (max-width:900px){.split-form>aside{order:2;padding-top:0!important}.split-form>.form-card{order:1}}
 @media (max-width:640px){.form-card{padding:18px}.radios label{font-size:13px;padding:6px 12px}}
+/* demo booking picker */
+.sched{gap:8px}
+.sched-l{font-size:14px;font-weight:700}
+.sched-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:1px solid #D9D6EE;border-radius:14px;overflow:hidden;background:#fff}
+.cal{padding:14px;border-right:1px solid var(--line)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-h b{font-size:15px}
+.cal-nav{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
+.cal-nav:hover:not(:disabled){border-color:var(--vio-l);background:var(--vio-xl)}
+.cal-nav:disabled{opacity:.35;cursor:default}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal-w span{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-3);padding:4px 0}
+.cal-g button{font:inherit;font-size:14px;font-weight:600;aspect-ratio:1;max-width:100%;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer;position:relative}
+.cal-g button:hover:not(:disabled){background:var(--vio-xl);color:var(--vio-d)}
+.cal-g button:disabled{color:#C9C6DB;cursor:default;font-weight:400}
+.cal-g button.today::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--vio);transform:translateX(-50%)}
+.cal-g button.on{background:var(--vio);color:#fff}
+.slots{padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;background:#FBFBFF}
+.slots-h{font-weight:700;font-size:15px;color:var(--ink);min-height:34px;display:flex;align-items:center}
+.slots-b{display:flex;flex-direction:column;gap:10px}
+.slot-p{display:block;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.slot-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.slot-r button{font:inherit;font-size:13px;font-weight:600;padding:8px 4px;border-radius:9px;border:1px solid #D9D6EE;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.slot-r button:hover{border-color:var(--vio);color:var(--vio-d)}
+.slot-r button.on{background:var(--vio);border-color:var(--vio);color:#fff}
+.slots-b:empty::before{content:"Available Monday to Saturday, 10 am to 7 pm.";font-size:13px;color:var(--ink-3)}
+.sched-sum{font-size:13px;color:var(--ink-2);padding:2px 2px 0}
+.sched-sum.ok{color:var(--vio-d)}
+@media (max-width:700px){.sched-box{grid-template-columns:minmax(0,1fr)}.cal{border-right:0;border-bottom:1px solid var(--line)}}
+/* custom dropdowns */
+.dd-sel{position:relative}
+.dd-sel-native{position:absolute!important;opacity:0;pointer-events:none;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important}
+.dd-sel-b{font:inherit;font-size:15px;width:100%;min-height:44px;padding:10px 40px 10px 12px;border:1px solid #D9D6EE;border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%234E4B6B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);text-align:left;cursor:pointer;display:flex;align-items:center}
+.dd-sel-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-sel-b:hover{border-color:#B9B4E6}
+.dd-sel.open .dd-sel-b,.dd-sel-b:focus-visible{outline:none;border-color:var(--vio);box-shadow:0 0 0 4px rgba(91,79,233,.15)}
+.dd-sel.open .dd-sel-b{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 7.5 6 4l3.5 3.5' fill='none' stroke='%235B4FE9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.dd-sel-l{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;list-style:none;margin:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(20,18,43,.16);max-height:280px;overflow:auto}
+.dd-sel-l li{padding:9px 12px;border-radius:8px;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;outline:none}
+.dd-sel-l li:hover,.dd-sel-l li:focus{background:var(--vio-xl);color:var(--vio-d)}
+.dd-sel-l li.on{font-weight:700;color:var(--vio-d)}
+.dd-sel-l li.on::after{content:"";width:14px;height:14px;flex:none;background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%235B4FE9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 footer .social-row{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer .social-row a{display:inline;padding:0}
 .nav{align-items:center}
@@ -988,5 +1033,47 @@ header.top .wrap{position:relative}
 .field .err{font-size:12px}
 @media (max-width:900px){.split-form>aside{order:2;padding-top:0!important}.split-form>.form-card{order:1}}
 @media (max-width:640px){.form-card{padding:18px}.radios label{font-size:13px;padding:6px 12px}}
+/* demo booking picker */
+.sched{gap:8px}
+.sched-l{font-size:14px;font-weight:700}
+.sched-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:1px solid #D9D6EE;border-radius:14px;overflow:hidden;background:#fff}
+.cal{padding:14px;border-right:1px solid var(--line)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-h b{font-size:15px}
+.cal-nav{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
+.cal-nav:hover:not(:disabled){border-color:var(--vio-l);background:var(--vio-xl)}
+.cal-nav:disabled{opacity:.35;cursor:default}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal-w span{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-3);padding:4px 0}
+.cal-g button{font:inherit;font-size:14px;font-weight:600;aspect-ratio:1;max-width:100%;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer;position:relative}
+.cal-g button:hover:not(:disabled){background:var(--vio-xl);color:var(--vio-d)}
+.cal-g button:disabled{color:#C9C6DB;cursor:default;font-weight:400}
+.cal-g button.today::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--vio);transform:translateX(-50%)}
+.cal-g button.on{background:var(--vio);color:#fff}
+.slots{padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;background:#FBFBFF}
+.slots-h{font-weight:700;font-size:15px;color:var(--ink);min-height:34px;display:flex;align-items:center}
+.slots-b{display:flex;flex-direction:column;gap:10px}
+.slot-p{display:block;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.slot-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.slot-r button{font:inherit;font-size:13px;font-weight:600;padding:8px 4px;border-radius:9px;border:1px solid #D9D6EE;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.slot-r button:hover{border-color:var(--vio);color:var(--vio-d)}
+.slot-r button.on{background:var(--vio);border-color:var(--vio);color:#fff}
+.slots-b:empty::before{content:"Available Monday to Saturday, 10 am to 7 pm.";font-size:13px;color:var(--ink-3)}
+.sched-sum{font-size:13px;color:var(--ink-2);padding:2px 2px 0}
+.sched-sum.ok{color:var(--vio-d)}
+@media (max-width:700px){.sched-box{grid-template-columns:minmax(0,1fr)}.cal{border-right:0;border-bottom:1px solid var(--line)}}
+/* custom dropdowns */
+.dd-sel{position:relative}
+.dd-sel-native{position:absolute!important;opacity:0;pointer-events:none;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important}
+.dd-sel-b{font:inherit;font-size:15px;width:100%;min-height:44px;padding:10px 40px 10px 12px;border:1px solid #D9D6EE;border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%234E4B6B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);text-align:left;cursor:pointer;display:flex;align-items:center}
+.dd-sel-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-sel-b:hover{border-color:#B9B4E6}
+.dd-sel.open .dd-sel-b,.dd-sel-b:focus-visible{outline:none;border-color:var(--vio);box-shadow:0 0 0 4px rgba(91,79,233,.15)}
+.dd-sel.open .dd-sel-b{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 7.5 6 4l3.5 3.5' fill='none' stroke='%235B4FE9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.dd-sel-l{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;list-style:none;margin:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(20,18,43,.16);max-height:280px;overflow:auto}
+.dd-sel-l li{padding:9px 12px;border-radius:8px;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;outline:none}
+.dd-sel-l li:hover,.dd-sel-l li:focus{background:var(--vio-xl);color:var(--vio-d)}
+.dd-sel-l li.on{font-weight:700;color:var(--vio-d)}
+.dd-sel-l li.on::after{content:"";width:14px;height:14px;flex:none;background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%235B4FE9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 footer .social-row{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer .social-row a{display:inline;padding:0}

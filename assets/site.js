@@ -200,3 +200,147 @@
     });
   });
 })();
+
+/* ---- demo booking picker: calendar + time slots (replaces the two dropdowns) ---- */
+(function () {
+  var dateSel = document.getElementById("preferredDate"), slotSel = document.getElementById("preferredSlot");
+  if (!dateSel || !slotSel) return;
+  var dField = dateSel.closest(".field"), sField = slotSel.closest(".field");
+  var DAYS_AHEAD = 30, CLOSED = [0]; // Sundays closed
+  var SLOTS = {
+    Morning: ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30"],
+    Afternoon: ["13:00", "13:30", "14:00", "14:30", "15:00", "15:30"],
+    Evening: ["16:00", "16:30", "17:00", "17:30", "18:00", "18:30"]
+  };
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var pad = function (n) { return String(n).padStart(2, "0"); };
+  var iso = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+  var label12 = function (t) { var h = +t.slice(0, 2), m = t.slice(3); return (h % 12 || 12) + ":" + m + (h < 12 ? " am" : " pm"); };
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var first = new Date(today); first.setDate(first.getDate() + 1);
+  var last = new Date(today); last.setDate(last.getDate() + DAYS_AHEAD);
+  var view = new Date(first.getFullYear(), first.getMonth(), 1);
+  var picked = null, time = "";
+  // near the end of a month, open on the next one so there are days to choose from
+  (function () { var n = 0, d = new Date(first); while (d.getMonth() === first.getMonth()) { if (CLOSED.indexOf(d.getDay()) < 0) n++; d.setDate(d.getDate() + 1); } if (n < 6) view = new Date(first.getFullYear(), first.getMonth() + 1, 1); })();
+
+  var box = document.createElement("div");
+  box.className = "field full sched";
+  box.innerHTML =
+    '<span class="sched-l">Pick a time for your demo <span class="opt">(optional, India time)</span></span>' +
+    '<input type="hidden" name="preferredDate"><input type="hidden" name="preferredSlot">' +
+    '<div class="sched-box">' +
+      '<div class="cal" aria-label="Choose a day">' +
+        '<div class="cal-h"><button type="button" class="cal-nav" data-d="-1" aria-label="Previous month">‹</button><b class="cal-m"></b><button type="button" class="cal-nav" data-d="1" aria-label="Next month">›</button></div>' +
+        '<div class="cal-w"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>' +
+        '<div class="cal-g" role="grid"></div>' +
+      '</div>' +
+      '<div class="slots"><div class="slots-h">Choose a day first</div><div class="slots-b"></div></div>' +
+    '</div>' +
+    '<div class="sched-sum" aria-live="polite">No time chosen. We\'ll call to fix one.</div>';
+  dField.parentNode.insertBefore(box, dField);
+  dField.remove(); sField.remove();
+
+  var grid = box.querySelector(".cal-g"), mlabel = box.querySelector(".cal-m");
+  var slotsH = box.querySelector(".slots-h"), slotsB = box.querySelector(".slots-b"), sum = box.querySelector(".sched-sum");
+  var hidD = box.querySelector('input[name="preferredDate"]'), hidS = box.querySelector('input[name="preferredSlot"]');
+
+  function renderCal() {
+    mlabel.textContent = MONTHS[view.getMonth()] + " " + view.getFullYear();
+    var prev = box.querySelector('[data-d="-1"]'), next = box.querySelector('[data-d="1"]');
+    prev.disabled = view <= new Date(first.getFullYear(), first.getMonth(), 1);
+    prev.style.visibility = "visible";
+    next.disabled = new Date(view.getFullYear(), view.getMonth() + 1, 1) > last;
+    grid.innerHTML = "";
+    var lead = (view.getDay() + 6) % 7, days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    for (var i = 0; i < lead; i++) grid.appendChild(document.createElement("span"));
+    for (var d = 1; d <= days; d++) {
+      var dt = new Date(view.getFullYear(), view.getMonth(), d);
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = d; b.dataset.iso = iso(dt);
+      var off = dt < first || dt > last || CLOSED.indexOf(dt.getDay()) >= 0;
+      b.disabled = off;
+      if (+dt === +today) b.classList.add("today");
+      if (picked && +dt === +picked) { b.classList.add("on"); b.setAttribute("aria-pressed", "true"); }
+      b.setAttribute("aria-label", dt.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }) + (off ? ", not available" : ""));
+      b.addEventListener("click", (function (x) { return function () { picked = x; time = ""; renderCal(); renderSlots(); update(); }; })(dt));
+      grid.appendChild(b);
+    }
+  }
+  function renderSlots() {
+    slotsB.innerHTML = "";
+    if (!picked) { slotsH.textContent = "Choose a day first"; return; }
+    slotsH.textContent = picked.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+    Object.keys(SLOTS).forEach(function (part) {
+      var g = document.createElement("div"); g.className = "slot-g";
+      g.innerHTML = '<span class="slot-p">' + part + "</span>";
+      var row = document.createElement("div"); row.className = "slot-r";
+      SLOTS[part].forEach(function (t) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = label12(t);
+        if (t === time) { b.classList.add("on"); b.setAttribute("aria-pressed", "true"); }
+        b.addEventListener("click", function () { time = t; renderSlots(); update(); });
+        row.appendChild(b);
+      });
+      g.appendChild(row); slotsB.appendChild(g);
+    });
+  }
+  function update() {
+    hidD.value = picked ? iso(picked) : "";
+    hidS.value = time ? label12(time) + " IST" : "";
+    if (picked && time) sum.innerHTML = "<b>" + picked.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }) + " at " + label12(time) + "</b> India time · 30 minutes";
+    else if (picked) sum.textContent = "Now pick a time on " + picked.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }) + ".";
+    else sum.textContent = "No time chosen. We'll call to fix one.";
+    sum.classList.toggle("ok", !!(picked && time));
+  }
+  box.querySelectorAll(".cal-nav").forEach(function (b) {
+    b.addEventListener("click", function () { view = new Date(view.getFullYear(), view.getMonth() + (+b.dataset.d), 1); renderCal(); });
+  });
+  renderCal(); renderSlots(); update();
+})();
+
+/* ---- custom dropdowns: a styled list instead of the browser's own (the real <select> stays for the form) ---- */
+(function () {
+  var all = [];
+  Array.prototype.slice.call(document.querySelectorAll(".field select")).forEach(function (sel) {
+    var wrap = document.createElement("div"); wrap.className = "dd-sel";
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "dd-sel-b";
+    btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+    var lab = document.querySelector('label[for="' + sel.id + '"]');
+    if (lab) { btn.id = sel.id + "-btn"; lab.setAttribute("for", btn.id); }
+    var list = document.createElement("ul"); list.className = "dd-sel-l"; list.setAttribute("role", "listbox"); list.hidden = true;
+    var opts = Array.prototype.slice.call(sel.options);
+    opts.forEach(function (o, i) {
+      var li = document.createElement("li"); li.setAttribute("role", "option"); li.dataset.i = i; li.textContent = o.text; li.tabIndex = -1;
+      li.addEventListener("click", function () { choose(i); close(); btn.focus(); });
+      list.appendChild(li);
+    });
+    sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel); wrap.appendChild(btn); wrap.appendChild(list);
+    sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true"); sel.classList.add("dd-sel-native");
+    var cur = sel.selectedIndex < 0 ? 0 : sel.selectedIndex;
+    function paint() {
+      btn.innerHTML = "<span></span>";
+      btn.firstChild.textContent = opts[cur] ? opts[cur].text : "";
+      Array.prototype.forEach.call(list.children, function (li, i) { li.classList.toggle("on", i === cur); li.setAttribute("aria-selected", i === cur); });
+    }
+    function choose(i) { cur = i; sel.selectedIndex = i; sel.dispatchEvent(new Event("change", { bubbles: true })); paint(); }
+    function open() { all.forEach(function (c) { if (c !== api) c.close(); }); list.hidden = false; wrap.classList.add("open"); btn.setAttribute("aria-expanded", "true"); var li = list.children[cur]; if (li) { li.focus(); } }
+    function close() { list.hidden = true; wrap.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); list.hidden ? open() : close(); });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    });
+    list.addEventListener("keydown", function (e) {
+      var i = +(document.activeElement.dataset.i || cur);
+      if (e.key === "ArrowDown") { e.preventDefault(); (list.children[Math.min(i + 1, opts.length - 1)]).focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); (list.children[Math.max(i - 1, 0)]).focus(); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(i); close(); btn.focus(); }
+      else if (e.key === "Escape" || e.key === "Tab") { close(); btn.focus(); }
+    });
+    // keep in step if code changes the real select (e.g. presets from the link)
+    sel.addEventListener("change", function () { if (sel.selectedIndex !== cur) { cur = sel.selectedIndex; paint(); } });
+    var api = { close: close, sync: function () { cur = sel.selectedIndex; paint(); } };
+    all.push(api); paint();
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".dd-sel")) all.forEach(function (c) { c.close(); }); });
+  window.__ddSync = function () { all.forEach(function (c) { c.sync(); }); };
+})();
