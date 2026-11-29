@@ -7,9 +7,9 @@
   var CONTACT_EMAIL = "[YOUR EMAIL]";      // same as assets/site.js
   var FORM_ENDPOINT = "";                  // same as assets/site.js
 
-  var MARK = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"><path d="M22.1 7.6a3 3 0 0 1 3.8 0l13 11a3 3 0 0 1 1.1 2.3V33.5a4 4 0 0 1-4 4H19.2l-6.3 4.9V37.5h-.9a4 4 0 0 1-4-4V20.9a3 3 0 0 1 1.1-2.3z"/><path d="M24 18.5c.8 4.6 2.3 6.1 6.9 6.9-4.6.8-6.1 2.3-6.9 6.9-.8-4.6-2.3-6.1-6.9-6.9 4.6-.8 6.1-2.3 6.9-6.9z" fill="currentColor" stroke-width="1.2"/></svg>';
-  var BIG = '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="hzG" x1="6" y1="6" x2="42" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7B6FFF"/><stop offset=".55" stop-color="#5B4FE9"/><stop offset="1" stop-color="#F06BA8"/></linearGradient><linearGradient id="hzH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M21.4 6.2a4 4 0 0 1 5.2 0l13.8 11.6a4 4 0 0 1 1.4 3.1V34a5 5 0 0 1-5 5H19.5l-6.6 5.1c-.8.6-1.9 0-1.9-1V39h-.2a5 5 0 0 1-5-5V20.9a4 4 0 0 1 1.4-3.1z" fill="url(#hzG)"/><path d="M22.2 8.6a2.8 2.8 0 0 1 3.6 0l12 10.1c.5.4.4 1.2-.2 1.4-4.2 1.4-9 2.2-13.6 2.2s-9.4-.8-13.6-2.2c-.6-.2-.7-1-.2-1.4z" fill="url(#hzH)"/><path d="M24 17.5c.9 5.2 2.6 6.9 7.8 7.8-5.2.9-6.9 2.6-7.8 7.8-.9-5.2-2.6-6.9-7.8-7.8 5.2-.9 6.9-2.6 7.8-7.8z" fill="#fff"/></svg>';
-  window.HAUSI_MARK = MARK;
+  var MARK = '<svg aria-hidden="true" viewBox="0 -1 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22.4 6.3a2.4 2.4 0 0 1 3.2 0L42 21H6z" fill="currentColor"/><rect x="10.5" y="21" width="27" height="21" rx="4"/><rect x="5.2" y="27" width="4.6" height="8" rx="2" fill="currentColor" stroke="none"/><rect x="38.2" y="27" width="4.6" height="8" rx="2" fill="currentColor" stroke="none"/><rect x="16.5" y="27" width="4.6" height="6" rx="1.5" fill="currentColor" stroke="none"/><rect x="26.9" y="27" width="4.6" height="6" rx="1.5" fill="currentColor" stroke="none"/><path d="M21.2 36.6c1.6 1.4 4 1.4 5.6 0" stroke-width="2.4"/></svg>';
+  var BIG = '<svg aria-hidden="true" viewBox="0 -1 48 48"><rect x="10" y="20" width="28" height="23" rx="4.5" fill="#FBF6EE"/><rect x="9" y="40" width="30" height="4" rx="2" fill="#4335D6"/><path d="M22.2 5.6a2.6 2.6 0 0 1 3.6 0l17.4 15.3c1 .9.4 2.6-1 2.6H5.8c-1.4 0-2-1.7-1-2.6z" fill="#5B4FE9"/><path d="M7.5 29C7.5 -4.5 40.5 -4.5 40.5 29" fill="none" stroke="#1E1B3A" stroke-width="2" stroke-linecap="round"/><path d="M23 7.6 8 20.6h7.5L24 8.2z" fill="#7B6FFF"/><rect x="5" y="27" width="5" height="8" rx="2.2" fill="#1E1B3A"/><rect x="38" y="27" width="5" height="8" rx="2.2" fill="#1E1B3A"/><path d="M40.5 34.5c0 3.5-2.5 5-7 5" fill="none" stroke="#1E1B3A" stroke-width="1.8" stroke-linecap="round"/><circle cx="32.6" cy="39.5" r="1.6" fill="#1E1B3A"/><path d="M16 25.6h4.6M27.4 25.6H32" stroke="#5B4FE9" stroke-width="1.6" stroke-linecap="round"/><rect x="15.6" y="27.3" width="5.4" height="6.4" rx="1.6" fill="#5B4FE9"/><rect x="16.7" y="28.4" width="3.2" height="4.2" rx="1" fill="#14122B"/><rect x="27" y="27.3" width="5.4" height="6.4" rx="1.6" fill="#5B4FE9"/><rect x="28.1" y="28.4" width="3.2" height="4.2" rx="1" fill="#14122B"/><circle cx="19.2" cy="29.3" r=".8" fill="#fff"/><circle cx="30.6" cy="29.3" r=".8" fill="#fff"/><circle cx="14.6" cy="35.4" r="1.7" fill="#F4A3A8" opacity=".8"/><circle cx="33.4" cy="35.4" r="1.7" fill="#F4A3A8" opacity=".8"/><path d="M21.6 35.6c1.4 1.4 3.4 1.4 4.8 0" fill="none" stroke="#14122B" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  window.HAUSI_MARK = MARK; window.HAUSI_FACE = BIG;
 
   var P = {
     tiers: [[5, 19, 1999, 2999], [20, 49, 1799, 2699], [50, 1e9, 1599, 2399]],
@@ -63,13 +63,13 @@
     "@keyframes hzIn{from{opacity:0;transform:translateY(16px) scale(.97)}}",
     ".hz-agent[hidden],.hz-agent [hidden]{display:none!important}",
     ".hz-hd{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 18px;border-bottom:1px solid var(--line,#E7E5F5)}",
-    ".hz-hd .hz-mk{width:22px;height:22px;color:var(--vio,#5B4FE9)}",
+    ".hz-hd .hz-mk{width:28px;height:28px}",
     ".hz-hd b{font-size:15px}.hz-hd small{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--vio,#5B4FE9);background:var(--vio-xl,#EEEDFD);border-radius:999px;padding:2px 8px}",
     ".hz-hd .sp{flex:1}",
     ".hz-ib{width:36px;height:36px;border-radius:10px;border:0;background:none;color:var(--ink-2,#4E4B6B);display:grid;place-items:center;cursor:pointer}.hz-ib:hover{background:var(--mist,#F5F4FF)}.hz-ib svg{width:20px;height:20px}",
     ".hz-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 8px;scroll-behavior:smooth}",
     ".hz-hello{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 4px 4px}",
-    ".hz-hello .big{width:92px;height:92px;filter:drop-shadow(0 14px 18px rgba(91,79,233,.35));animation:hzFloat 4s ease-in-out infinite}",
+    ".hz-hello .big{width:104px;height:104px;filter:drop-shadow(0 14px 18px rgba(91,79,233,.35));animation:hzFloat 4s ease-in-out infinite}",
     "@keyframes hzFloat{50%{transform:translateY(-6px) rotate(-3deg)}}",
     ".hz-hello h2{font-size:28px;line-height:1.2;font-weight:600;margin:14px 0 18px;letter-spacing:-.01em;text-wrap:balance}",
     ".hz-feat{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;border:0;border-radius:18px;padding:16px;background:var(--vio,#5B4FE9);color:#fff;cursor:pointer;font:inherit;transition:background .2s,transform .2s}.hz-feat:hover{background:var(--vio-d,#4335D6);transform:translateY(-1px)}",
@@ -113,7 +113,7 @@
                 ".hz-dock{display:none}",
     "@media (max-width:760px){.hz-dock{display:flex;position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;align-items:center;gap:6px;padding:5px 5px 5px 14px;border-radius:999px;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#7B6FFF,#F06BA8,#4FA3F7) border-box;box-shadow:0 12px 30px rgba(11,9,32,.28);transform:translateY(0);transition:transform .3s}.hz-dock.away{transform:translateY(140%)}.askbar,.ask-fab{display:none!important}main,footer{scroll-margin-bottom:80px}footer{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}}",
     ".hz-dock-q{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;font-size:14px;color:var(--ink-2,#4E4B6B);cursor:pointer;text-align:left;padding:0}",
-    ".hz-dock-q .hz-mk{width:20px;height:20px;color:var(--vio,#5B4FE9)}.hz-dock-q .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    ".hz-dock-q .hz-mk{width:30px;height:30px}.hz-dock-q .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
     ".hz-dock-go{flex:none;border:0;border-radius:999px;background:var(--vio,#5B4FE9);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:0 16px;height:38px;cursor:pointer}",
     "body.hz-open .hz-dock,body.hz-open .askbar,body.hz-open .ask-fab{visibility:hidden}",
     "@media (max-width:600px){.hz-agent{inset:0;width:auto;height:auto;border-radius:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.hz-hd{padding-left:max(18px,env(safe-area-inset-left,0px))}body.hz-open{overflow:hidden}}",
@@ -131,7 +131,7 @@
   el.className = "hz-agent"; el.hidden = true;
   el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Hausi, the Saleshaus assistant");
   el.innerHTML =
-    '<div class="hz-hd"><span class="hz-mk">' + MARK + '</span><b>Hausi</b><small>Agent</small><span class="sp"></span>' +
+    '<div class="hz-hd"><span class="hz-mk hz-face">' + BIG + '</span><b>Hausi</b><small>Agent</small><span class="sp"></span>' +
     '<button class="hz-ib" type="button" data-hz="new" aria-label="Start a new chat" title="New chat">' + ICON.nw + '</button>' +
     '<button class="hz-ib" type="button" data-hz="min" aria-label="Close Hausi" title="Close">' + ICON.dn + '</button></div>' +
     '<div class="hz-body"><div class="hz-hello"><div class="big">' + BIG + '</div><h2>Hi! How can I help you today?</h2>' +
@@ -163,7 +163,7 @@
   }[path] || ["Not sure which plan?", "Help me pick a plan", "Ask Hausi"];
   var bar = document.createElement("div");
   bar.className = "hz-dock";
-  bar.innerHTML = '<button type="button" class="hz-dock-q"><span class="hz-mk">' + MARK + '</span><span class="t">' + BAR[0] + '</span></button><button type="button" class="hz-dock-go">' + BAR[2] + "</button>";
+  bar.innerHTML = '<button type="button" class="hz-dock-q"><span class="hz-mk hz-face">' + BIG + '</span><span class="t">' + BAR[0] + '</span></button><button type="button" class="hz-dock-go">' + BAR[2] + "</button>";
   document.body.appendChild(bar);
   bar.addEventListener("click", function (e) { var go = e.target.closest(".hz-dock-go"); open(go && BAR[1] ? BAR[1] : ""); });
 

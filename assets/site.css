@@ -495,6 +495,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
 
 
 
+
+
 /* ==== shared header ==== */
 /* header with dropdowns */
 
@@ -583,7 +585,7 @@ header.top:has(.dd.open){z-index:100}
   .mnav:not([hidden]){display:flex;flex-direction:column;position:fixed;inset:0;z-index:120;background:#fff;color:var(--ink);padding-top:env(safe-area-inset-top,0px);animation:mnIn .22s ease-out}
   @keyframes mnIn{from{opacity:0;transform:translateY(-8px)}}
   html.menu-open body{overflow:hidden}
-  html.menu-open .hz-bar,html.menu-open .hz-fab,html.menu-open .ask-fab{visibility:hidden!important}
+  html.menu-open .hz-dock,html.menu-open .hz-fab,html.menu-open .ask-fab{visibility:hidden!important}
   .mn-hd{display:flex;align-items:center;justify-content:space-between;padding:12px var(--gutter-r) 12px var(--gutter-l);border-bottom:1px solid var(--line)}
   .mn-logo{font-weight:800;font-size:22px;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
   .mn-x{width:40px;height:40px;border:0;background:none;font-size:22px;color:var(--ink);cursor:pointer}
@@ -607,7 +609,7 @@ header.top:has(.dd.open){z-index:100}
   .mn-soc a{padding:8px 14px;border-radius:999px;background:var(--vio-xl);color:var(--vio-d);font-weight:700;font-size:14px;text-decoration:none}
   .mn-cta{display:grid;gap:10px;margin-top:20px}
   .mn-ask{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#7B6FFF,#F06BA8,#4FA3F7) border-box;border-radius:16px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer}
-  .mn-ask .hz-mk{width:28px;height:28px;color:var(--vio)}
+  .mn-ask .hz-mk{width:36px;height:36px}
   .mn-ask b{display:block;font-size:16px}.mn-ask small{font-size:13px;color:var(--ink-3)}
   .mn-cta .btn{width:100%;justify-content:center;min-height:50px;font-size:16px}
   .mn-login{display:block;text-align:center;padding:12px;border:1px solid var(--line);border-radius:14px;color:var(--ink);font-weight:700;text-decoration:none}
@@ -619,8 +621,8 @@ header.top:has(.dd.open){z-index:100}
 /* Hausi mark */
 .hz-mk{display:inline-block;width:20px;height:20px;flex:none}.hz-mk svg{width:100%;height:100%;display:block}
 .ask-pill .hz-mk{width:18px;height:18px;color:#C9C4FA}
-.askbar .bar .hz-mk{width:30px;height:30px;color:var(--vio);margin-left:6px}
-.ask-fab .hz-mk{width:30px;height:30px;color:var(--vio)}
+.askbar .bar .hz-mk{width:34px;height:34px;margin-left:4px}
+.ask-fab .hz-mk{width:34px;height:34px}
 
 /* offer bar close */
 .promo .wrap{position:relative;padding-right:calc(var(--gutter-r) + 40px)}
@@ -1141,7 +1143,7 @@ header.top:has(.dd.open){z-index:100}
   .mn-soc a{padding:8px 14px;border-radius:999px;background:var(--vio-xl);color:var(--vio-d);font-weight:700;font-size:14px;text-decoration:none}
   .mn-cta{display:grid;gap:10px;margin-top:20px}
   .mn-ask{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#7B6FFF,#F06BA8,#4FA3F7) border-box;border-radius:16px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer}
-  .mn-ask .hz-mk{width:28px;height:28px;color:var(--vio)}
+  .mn-ask .hz-mk{width:36px;height:36px}
   .mn-ask b{display:block;font-size:16px}.mn-ask small{font-size:13px;color:var(--ink-3)}
   .mn-cta .btn{width:100%;justify-content:center;min-height:50px;font-size:16px}
   .mn-login{display:block;text-align:center;padding:12px;border:1px solid var(--line);border-radius:14px;color:var(--ink);font-weight:700;text-decoration:none}
@@ -1153,8 +1155,8 @@ header.top:has(.dd.open){z-index:100}
 /* Hausi mark */
 .hz-mk{display:inline-block;width:20px;height:20px;flex:none}.hz-mk svg{width:100%;height:100%;display:block}
 .ask-pill .hz-mk{width:18px;height:18px;color:#C9C4FA}
-.askbar .bar .hz-mk{width:30px;height:30px;color:var(--vio);margin-left:6px}
-.ask-fab .hz-mk{width:30px;height:30px;color:var(--vio)}
+.askbar .bar .hz-mk{width:34px;height:34px;margin-left:4px}
+.ask-fab .hz-mk{width:34px;height:34px}
 
 /* offer bar close */
 .promo .wrap{position:relative;padding-right:calc(var(--gutter-r) + 40px)}
