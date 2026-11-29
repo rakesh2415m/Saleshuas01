@@ -9,6 +9,7 @@
 
   var MARK = '<svg aria-hidden="true" viewBox="0 -1 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22.4 6.3a2.4 2.4 0 0 1 3.2 0L42 21H6z" fill="currentColor"/><rect x="10.5" y="21" width="27" height="21" rx="4"/><rect x="5.2" y="27" width="4.6" height="8" rx="2" fill="currentColor" stroke="none"/><rect x="38.2" y="27" width="4.6" height="8" rx="2" fill="currentColor" stroke="none"/><rect x="16.5" y="27" width="4.6" height="6" rx="1.5" fill="currentColor" stroke="none"/><rect x="26.9" y="27" width="4.6" height="6" rx="1.5" fill="currentColor" stroke="none"/><path d="M21.2 36.6c1.6 1.4 4 1.4 5.6 0" stroke-width="2.4"/><path d="M41.5 1.0Q42.54 5.76 47.3 6.8Q42.54 7.84 41.5 12.6Q40.46 7.84 35.7 6.8Q40.46 5.76 41.5 1.0Z" fill="currentColor" stroke="none"/></svg>';
   var BIG = '<svg aria-hidden="true" viewBox="0 -1 48 48"><rect x="10" y="20" width="28" height="23" rx="4.5" fill="#FBF6EE"/><rect x="9" y="40" width="30" height="4" rx="2" fill="#4335D6"/><path d="M22.2 5.6a2.6 2.6 0 0 1 3.6 0l17.4 15.3c1 .9.4 2.6-1 2.6H5.8c-1.4 0-2-1.7-1-2.6z" fill="#5B4FE9"/><path d="M7.5 29C7.5 -4.5 40.5 -4.5 40.5 29" fill="none" stroke="#1E1B3A" stroke-width="2" stroke-linecap="round"/><path d="M23 7.6 8 20.6h7.5L24 8.2z" fill="#7B6FFF"/><rect x="5" y="27" width="5" height="8" rx="2.2" fill="#1E1B3A"/><rect x="38" y="27" width="5" height="8" rx="2.2" fill="#1E1B3A"/><path d="M40.5 34.5c0 3.5-2.5 5-7 5" fill="none" stroke="#1E1B3A" stroke-width="1.8" stroke-linecap="round"/><circle cx="32.6" cy="39.5" r="1.6" fill="#1E1B3A"/><path d="M16 25.6h4.6M27.4 25.6H32" stroke="#5B4FE9" stroke-width="1.6" stroke-linecap="round"/><rect x="15.6" y="27.3" width="5.4" height="6.4" rx="1.6" fill="#5B4FE9"/><rect x="16.7" y="28.4" width="3.2" height="4.2" rx="1" fill="#14122B"/><rect x="27" y="27.3" width="5.4" height="6.4" rx="1.6" fill="#5B4FE9"/><rect x="28.1" y="28.4" width="3.2" height="4.2" rx="1" fill="#14122B"/><circle cx="19.2" cy="29.3" r=".8" fill="#fff"/><circle cx="30.6" cy="29.3" r=".8" fill="#fff"/><circle cx="14.6" cy="35.4" r="1.7" fill="#F4A3A8" opacity=".8"/><circle cx="33.4" cy="35.4" r="1.7" fill="#F4A3A8" opacity=".8"/><path d="M21.6 35.6c1.4 1.4 3.4 1.4 4.8 0" fill="none" stroke="#14122B" stroke-width="1.5" stroke-linecap="round"/><path d="M41.5 0.9000000000000004Q42.51 5.49 47.1 6.5Q42.51 7.51 41.5 12.1Q40.49 7.51 35.9 6.5Q40.49 5.49 41.5 0.9000000000000004Z" fill="#F06BA8"/><path d="M46 11.899999999999999Q46.41 13.79 48.3 14.2Q46.41 14.61 46 16.5Q45.59 14.61 43.7 14.2Q45.59 13.79 46 11.899999999999999Z" fill="#FFC24B"/></svg>';
+  var SPARK = '<svg class="ai-sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4Q11.62 11.38 19 13Q11.62 14.62 10 22Q8.38 14.62 1 13Q8.38 11.38 10 4Z" fill="#F06BA8"/><path d="M20.5 1.0Q21.13 3.87 24.0 4.5Q21.13 5.13 20.5 8.0Q19.87 5.13 17.0 4.5Q19.87 3.87 20.5 1.0Z" fill="#FFC24B"/></svg>', SPARKW = '<svg class="ai-sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4Q11.62 11.38 19 13Q11.62 14.62 10 22Q8.38 14.62 1 13Q8.38 11.38 10 4Z" fill="currentColor"/><path d="M20.5 1.0Q21.13 3.87 24.0 4.5Q21.13 5.13 20.5 8.0Q19.87 5.13 17.0 4.5Q19.87 3.87 20.5 1.0Z" fill="#FFD36B"/></svg>';
   window.HAUSI_MARK = MARK; window.HAUSI_FACE = BIG;
 
   var P = {
@@ -117,9 +118,23 @@
     ".hz-dock-go{flex:none;border:0;border-radius:999px;background:var(--vio,#5B4FE9);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:0 16px;height:38px;cursor:pointer}",
     "body.hz-open .hz-dock,body.hz-open .askbar,body.hz-open .ask-fab{visibility:hidden}",
     "@media (max-width:600px){.hz-agent{inset:0;width:auto;height:auto;border-radius:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.hz-hd{padding-left:max(18px,env(safe-area-inset-left,0px))}body.hz-open{overflow:hidden}}",
+    ".ai-sp{display:inline-block;width:14px;height:14px;flex:none}",
+    ".hz-hd small{display:inline-flex;align-items:center;gap:4px}.hz-hd small .ai-sp{width:12px;height:12px}",
+    ".hz-feat i .ai-sp{width:22px;height:22px;display:block}",
+    ".hz-think{display:inline-flex;align-items:center;gap:8px}.hz-think .ai-sp{width:18px;height:18px}",
+    ".hz-think .ai-sp path,.hz-hello .big svg>path:nth-last-child(-n+2),.hz-dock-q svg>path:nth-last-child(-n+2),.hz-hd .hz-face svg>path:nth-last-child(-n+2){transform-box:fill-box;transform-origin:center;animation:hzTw 2.4s ease-in-out infinite}",
+    ".hz-think .ai-sp path:last-child,.hz-hello .big svg>path:last-child,.hz-dock-q svg>path:last-child,.hz-hd .hz-face svg>path:last-child{animation-delay:.8s}",
+    ".hz-think .ai-sp path{animation-duration:1.2s}",
+    "@keyframes hzTw{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.55) rotate(45deg);opacity:.75}}",
+    ".hz-m.b{position:relative;margin-left:34px;max-width:calc(100% - 34px)}",
+    ".hz-chips{margin-left:34px}.hz-res .pr small{white-space:nowrap}",
+    ".hz-m.b::before{content:'';position:absolute;left:-34px;bottom:0;width:28px;height:28px;background:var(--hz-face) center/contain no-repeat}",
+    ".hz-card{margin-left:34px;align-self:stretch}",
+    "@media (prefers-reduced-motion:reduce){.hz-agent svg path{animation:none!important}}",
     "@media (prefers-reduced-motion:reduce){.hz-agent,.hz-hello .big,.hz-dots i{animation:none}}"
   ].join("\n");
   document.head.appendChild(css);
+  document.documentElement.style.setProperty('--hz-face', 'url("data:image/svg+xml,' + encodeURIComponent(BIG.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')) + '")');
 
   var ICON = {
     nw: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
@@ -131,11 +146,11 @@
   el.className = "hz-agent"; el.hidden = true;
   el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Hausi, the Saleshaus assistant");
   el.innerHTML =
-    '<div class="hz-hd"><span class="hz-mk hz-face">' + BIG + '</span><b>Hausi</b><small>Agent</small><span class="sp"></span>' +
+    '<div class="hz-hd"><span class="hz-mk hz-face">' + BIG + '</span><b>Hausi</b><small>' + SPARK + 'AI agent</small><span class="sp"></span>' +
     '<button class="hz-ib" type="button" data-hz="new" aria-label="Start a new chat" title="New chat">' + ICON.nw + '</button>' +
     '<button class="hz-ib" type="button" data-hz="min" aria-label="Close Hausi" title="Close">' + ICON.dn + '</button></div>' +
     '<div class="hz-body"><div class="hz-hello"><div class="big">' + BIG + '</div><h2>Hi! How can I help you today?</h2>' +
-    '<button class="hz-feat" type="button" data-hz="quiz"><i>↗</i><div><b>Help me find the right plan</b><span>Answer three quick questions and I\'ll show your price.</span></div></button>' +
+    '<button class="hz-feat" type="button" data-hz="quiz"><i>' + SPARKW + '</i><div><b>Help me find the right plan</b><span>Answer three quick questions and I\'ll show your price.</span></div></button>' +
     '<div class="hz-sug">' +
     '<button type="button" data-ask="What is the founding offer?"><span class="hz-ic">%</span>Founding offer: ₹1,499 per user, locked 2 years</button>' +
     '<button type="button" data-hz="demo"><span class="hz-ic">◷</span>Book a demo with my own project</button>' +
@@ -191,7 +206,7 @@
     log.appendChild(d); scroll();
   }
   function botSay(html, chips, done) {
-    var t = addMsg("b", '<span class="hz-dots"><i></i><i></i><i></i></span>', false);
+    var t = addMsg("b", '<span class="hz-think">' + SPARK + '<span class="hz-dots"><i></i><i></i><i></i></span></span>', false);
     setTimeout(function () {
       t.innerHTML = html; hist.push({ r: "b", h: html }); save();
       if (!reduce) { t.style.opacity = 0; t.style.transition = "opacity .25s"; requestAnimationFrame(function () { t.style.opacity = 1; }); }
@@ -246,7 +261,7 @@
     history.push({ role: "user", content: q }); save();
     if (/^(book a demo|help me pick a plan)$/i.test(q)) return local(q);
     if (AGENT_ENDPOINT) {
-      var t = addMsg("b", '<span class="hz-dots"><i></i><i></i><i></i></span>', false);
+      var t = addMsg("b", '<span class="hz-think">' + SPARK + '<span class="hz-dots"><i></i><i></i><i></i></span></span>', false);
       fetch(AGENT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: q, history: history.slice(-10), page: location.pathname }) })
         .then(function (r) { if (!r.ok) throw 0; return r.json(); })
         .then(function (d) {
