@@ -34,7 +34,8 @@ export const demoSchema = z.object({
   teamSize: z.enum(TEAM_SIZES as [string, ...string[]]),
   interest: z.enum(INTERESTS.map((c) => c.id) as [string, ...string[]]),
   preferredDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().or(z.literal("")).default(""),
-  preferredSlot: z.enum(SLOTS as [string, ...string[]]).optional().or(z.literal("")).default(""),
+  // a part of the day (older form) or an exact time from the booking calendar, e.g. "11:30 am IST"
+  preferredSlot: z.union([z.enum(SLOTS as [string, ...string[]]), z.string().regex(/^(1[0-2]|[1-9]):[0-5]\d (am|pm) IST$/), z.literal("")]).optional().default(""),
 });
 
 export const contactSchema = z.object({

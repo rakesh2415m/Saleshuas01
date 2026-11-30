@@ -24,7 +24,11 @@ export const viewport: Viewport = { themeColor: "#0B0920", viewportFit: "cover",
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
+      <head>
+        {/* hide the offer ribbon before the page paints if the visitor closed it earlier */}
+        <script dangerouslySetInnerHTML={{ __html: 'try{if(localStorage.getItem("sh_promo_closed"))document.documentElement.classList.add("no-promo")}catch(e){}' }} />
+      </head>
       <body>{children}</body>
     </html>
   );

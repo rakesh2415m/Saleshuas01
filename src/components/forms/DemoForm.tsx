@@ -1,21 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CUSTOMER_TYPES, INTERESTS, SLOTS, TEAM_SIZES } from "@/lib/options";
+import { CUSTOMER_TYPES, INTERESTS, TEAM_SIZES } from "@/lib/options";
 import { Field, inv } from "./Field";
 import { CONTACT_EMAIL, useEnquiry } from "./useEnquiry";
-
-function nextDays(n: number) {
-  const out: { v: string; l: string }[] = [];
-  const d = new Date();
-  while (out.length < n) {
-    d.setDate(d.getDate() + 1);
-    if (d.getDay() === 0) continue; // no Sundays
-    const v = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    out.push({ v, l: d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }) });
-  }
-  return out;
-}
+import Select from "./Select";
+import Schedule from "./Schedule";
 
 export default function DemoForm() {
   const sp = useSearchParams();
@@ -57,10 +47,10 @@ export default function DemoForm() {
       <Field id="role" label="Your role" optional error={fields.role}><input id="role" name="role" autoComplete="organization-title" placeholder="Owner, sales head, CRM head…" /></Field>
       <Field id="city" label="City" error={fields.city}><input id="city" name="city" autoComplete="address-level2" required {...inv(fields, "city")} /></Field>
       <Field id="customerType" label="You are a" error={fields.customerType}>
-        <select id="customerType" name="customerType" defaultValue={ctype}>{CUSTOMER_TYPES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</select>
+        <Select id="customerType" name="customerType" defaultValue={ctype} options={CUSTOMER_TYPES.map((c) => ({ value: c.id, label: c.label }))} />
       </Field>
       <Field id="teamSize" label="Sales and CRM team size" error={fields.teamSize}>
-        <select id="teamSize" name="teamSize" defaultValue={team}>{TEAM_SIZES.map((t) => <option key={t} value={t}>{t} people</option>)}</select>
+        <Select id="teamSize" name="teamSize" defaultValue={team} options={TEAM_SIZES.map((t) => ({ value: t, label: `${t} people` }))} />
       </Field>
       <fieldset className="field full" style={{ border: 0, padding: 0, margin: 0 }}>
         <legend>What would you like to see?</legend>
@@ -68,18 +58,13 @@ export default function DemoForm() {
           {INTERESTS.map((i) => <label key={i.id}><input type="radio" name="interest" value={i.id} defaultChecked={i.id === interest} />{i.label}</label>)}
         </div>
       </fieldset>
-      <Field id="preferredDate" label="Preferred day" optional>
-        <select id="preferredDate" name="preferredDate" defaultValue=""><option value="">Any day</option>{nextDays(10).map((d) => <option key={d.v} value={d.v}>{d.l}</option>)}</select>
-      </Field>
-      <Field id="preferredSlot" label="Preferred time" optional>
-        <select id="preferredSlot" name="preferredSlot" defaultValue=""><option value="">Any time</option>{SLOTS.map((s) => <option key={s} value={s}>{s}</option>)}</select>
-      </Field>
+      <Schedule />
       <Field id="message" label="Anything we should know?" optional full>
         <textarea id="message" name="message" placeholder="Number of projects, current CRM, what's not working today…" maxLength={2000} />
       </Field>
       <div className="hp" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" name="website" tabIndex={-1} autoComplete="off" /></div>
       <div className="full">
-        <label className="consent"><input type="checkbox" name="consent" {...inv(fields, "consent")} />I agree that Saleshaus may contact me by phone, WhatsApp and email about this request, as described in the <Link href="/legal/privacy">privacy policy</Link>.</label>
+        <label className="consent"><input type="checkbox" name="consent" {...inv(fields, "consent")} /><span>I agree that Saleshaus may contact me by phone, WhatsApp and email about this request, as described in the <Link href="/legal/privacy">privacy policy</Link>.</span></label>
         {fields.consent && <span className="err" id="consent-err" style={{ color: "#B42318", fontSize: 13 }}>{fields.consent}</span>}
       </div>
       <div className="full" style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>

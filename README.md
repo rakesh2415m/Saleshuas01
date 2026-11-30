@@ -34,3 +34,20 @@ With no `DATABASE_URL`, the app uses a built-in Postgres-compatible database sto
 To change the database: edit `schema.ts`, run `npm run db:generate`, commit the new file in `drizzle/`.
 
 See **DEPLOY.md** for putting it on AWS.
+
+## Design shared with the GitHub Pages site
+
+The public pages use the same design as the GitHub Pages version (repo `rakesh2415m/Saleshuas01`, branch `main`):
+
+| What | Where |
+| --- | --- |
+| Header, offer ribbon, Products / Solutions / Resources menus, phone menu, footer | `src/components/site/chrome.ts` (markup), run by `public/assets/nav.js` |
+| Hausi agent (chat panel, plan finder, demo booking) | `public/assets/agent.js`; settings come from `window.SH_CONFIG` in `src/app/(site)/layout.tsx` |
+| Extra styles (menus, phone layout, forms, grids, Hausi) | `src/app/site-extra.css` |
+| Demo booking calendar, styled dropdowns | `src/components/forms/Schedule.tsx`, `Select.tsx` |
+| Solutions page | `src/app/(site)/solutions/` |
+
+- Bookings made in the Hausi chat are saved through `/api/enquiry` and appear in **Admin → Requests**, like the demo form.
+- Hausi's price estimates use **Admin → Prices**. Its written answers (FAQ-style replies) live in the `KB` list in `agent.js`.
+- To give Hausi a real AI model later, set `agentEndpoint` in `SH_CONFIG` to your backend (for example AWS Lambda + Bedrock). It receives `{message, history, page}` and returns `{reply}`. Keep the API key on the server.
+- Old `.html` links (for example `pricing.html`, `blog-<slug>.html`) redirect to the clean routes (see `next.config.ts`).

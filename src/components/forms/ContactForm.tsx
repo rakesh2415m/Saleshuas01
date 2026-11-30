@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { TOPICS } from "@/lib/options";
+import Select from "./Select";
 import { Field, inv } from "./Field";
 import { CONTACT_EMAIL, useEnquiry } from "./useEnquiry";
 
@@ -32,12 +33,12 @@ export default function ContactForm() {
       <Field id="c-phone" label="Mobile number" optional error={fields.phone}><input id="c-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" {...inv(fields, "phone")} /></Field>
       <Field id="c-company" label="Company" optional><input id="c-company" name="company" autoComplete="organization" /></Field>
       <Field id="c-topic" label="Topic" full error={fields.topic}>
-        <select id="c-topic" name="topic" defaultValue="Sales">{TOPICS.map((t) => <option key={t}>{t}</option>)}</select>
+        <Select id="c-topic" name="topic" defaultValue="Sales" options={TOPICS.map((t) => ({ value: t, label: t }))} />
       </Field>
       <Field id="c-message" label="Message" full error={fields.message}><textarea id="c-message" name="message" maxLength={2000} {...inv(fields, "message")} /></Field>
       <div className="hp" aria-hidden="true"><label htmlFor="c-website">Website</label><input id="c-website" name="website" tabIndex={-1} autoComplete="off" /></div>
       <div className="full">
-        <label className="consent"><input type="checkbox" name="consent" />I agree that Saleshaus may reply to me about this message, as described in the <Link href="/legal/privacy">privacy policy</Link>.</label>
+        <label className="consent"><input type="checkbox" name="consent" /><span>I agree that Saleshaus may reply to me about this message, as described in the <Link href="/legal/privacy">privacy policy</Link>.</span></label>
         {fields.consent && <span className="err" style={{ color: "#B42318", fontSize: 13 }}>{fields.consent}</span>}
       </div>
       <div className="full"><button className="btn btn-vio" type="submit" disabled={busy}>{busy ? "Sending…" : "Send message"}</button></div>

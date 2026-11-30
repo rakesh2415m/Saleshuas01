@@ -1,47 +1,18 @@
-import Link from "next/link";
-import { PRODUCTS, COMPANY, RESOURCES, LEGAL } from "@/lib/nav";
+import { FOOTER_HTML } from "./chrome";
 import type { SiteSettings } from "@/lib/site";
 
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Footer shared with the GitHub site (see chrome.ts), filled with Admin → Settings. */
 export default function Footer({ site }: { site: SiteSettings }) {
-  const year = new Date().getFullYear();
-  return (
-    <footer>
-      <div className="wrap">
-        <div>
-          <b style={{ fontSize: 22, letterSpacing: "-.04em" }}>saleshaus</b>
-          The CRM for Indian real estate builders.
-          <br />
-          <br />
-          <span>{site.address}</span>
-          {site.contactEmail && (<><br /><span>{site.contactEmail}</span></>)}
-          {site.salesPhone && (<><br /><span>{site.salesPhone}</span></>)}
-        </div>
-        <div>
-          <b>Products</b>
-          {PRODUCTS.map((p) => <Link key={p.href} href={p.href}>{p.title.replace("Saleshaus ", "")}</Link>)}
-          <Link href="/brokers">For brokers</Link>
-          <Link href="/pricing">Pricing</Link>
-        </div>
-        <div>
-          <b>Company</b>
-          {COMPANY.map((p) => <Link key={p.href} href={p.href}>{p.title}</Link>)}
-          {RESOURCES.slice(0, 3).map((p) => <Link key={p.href} href={p.href}>{p.title}</Link>)}
-        </div>
-        <div>
-          <b>Trust</b>
-          <Link href="/security">Security</Link>
-          {LEGAL.map((p) => <Link key={p.href} href={p.href}>{p.title}</Link>)}
-        </div>
-        <div className="legal">
-          <span>© {year} Saleshaus Private Limited</span>
-          <span style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
-            {site.linkedin && <a href={site.linkedin} style={{ display: "inline" }}>LinkedIn</a>}
-            {site.instagram && <a href={site.instagram} style={{ display: "inline" }}>Instagram</a>}
-            {site.youtube && <a href={site.youtube} style={{ display: "inline" }}>YouTube</a>}
-            <span>All prices in Indian rupees.</span>
-          </span>
-        </div>
-      </div>
-    </footer>
-  );
+  let html = FOOTER_HTML
+    .replace("<span>Bengaluru, India</span>", `<span>${esc(site.address)}</span>`)
+    .replace("<br><span>[YOUR EMAIL]</span>", site.contactEmail ? `<br><span>${esc(site.contactEmail)}</span>` : "")
+    .replace("<br><span>[YOUR PHONE]</span>", site.salesPhone ? `<br><span>${esc(site.salesPhone)}</span>` : "")
+    .replace(/© \d{4}/, `© ${new Date().getFullYear()}`);
+  const social: Record<string, string> = { linkedin: site.linkedin, instagram: site.instagram, youtube: site.youtube, facebook: "", x: "" };
+  html = html.replace(/<a href="#(linkedin|instagram|youtube|facebook|x)">([^<]*)<\/a>/g, (_m, k: string, label: string) =>
+    social[k] ? `<a href="${esc(social[k])}" rel="noopener">${label}</a>` : "");
+  html = html.replace('<span class="social-row"></span>', "");
+  return <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: html }} />;
 }

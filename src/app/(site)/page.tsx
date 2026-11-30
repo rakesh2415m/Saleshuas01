@@ -8,6 +8,7 @@ import PlanCards from "@/components/pricing/PlanCards";
 import { CtaBand, FaqList, Feature, img } from "@/components/site/ui";
 import { getFaqs, getLogos, getPricing } from "@/lib/content";
 import { inr } from "@/lib/pricing";
+import AskHausi from "@/components/site/AskHausi";
 
 export default async function Home() {
   const [pricing, faqs, logos] = await Promise.all([getPricing(), getFaqs(), getLogos("customer")]);
@@ -208,6 +209,7 @@ export default async function Home() {
       </section>
 
       <CtaBand stage />
+      <AskHausi />
     </>
   );
 }
