@@ -6,6 +6,23 @@
   var AGENT_ENDPOINT = "";                 // e.g. "https://xxxx.lambda-url.ap-south-1.on.aws/" (leave empty to answer from the website)
   var CONTACT_EMAIL = "[YOUR EMAIL]";      // same as assets/site.js
   var FORM_ENDPOINT = "";                  // same as assets/site.js
+  /* A page can override these with window.SH_CONFIG = { api, contactEmail, agentEndpoint, cleanUrls, pricing }.
+     The Next.js site sets it so chat bookings go into the admin panel and prices follow Admin → Prices. */
+  var CFG = window.SH_CONFIG || {};
+  if (CFG.contactEmail) CONTACT_EMAIL = CFG.contactEmail;
+  if (CFG.agentEndpoint) AGENT_ENDPOINT = CFG.agentEndpoint;
+  var API = CFG.api || "";
+  /* links work from any page: on GitHub Pages they are relative to the site folder, on the Next.js site they are clean routes */
+  var BASE = ((document.currentScript && document.currentScript.src) || "").replace(/assets\/agent\.js.*$/, "");
+  var LEGAL = { "privacy.html": 1, "terms.html": 1, "refunds.html": 1, "cookies.html": 1 };
+  var U = function (p) {
+    if (!CFG.cleanUrls) return BASE + p;
+    var m = p.match(/^([^#?]*)(.*)$/), f = m[1], rest = m[2];
+    if (/^img\//.test(f)) return "/" + f + rest;
+    if (f === "index.html") return "/" + rest;
+    if (LEGAL[f]) return "/legal/" + f.replace(".html", "") + rest;
+    return "/" + f.replace(/\.html$/, "") + rest;
+  };
 
   var MARK = '<svg aria-hidden="true" viewBox="0 -1 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22.4 6.3a2.4 2.4 0 0 1 3.2 0L42 21H6z" fill="currentColor"/><rect x="10.5" y="21" width="27" height="21" rx="4"/><rect x="5.2" y="27" width="4.6" height="8" rx="2" fill="currentColor" stroke="none"/><rect x="38.2" y="27" width="4.6" height="8" rx="2" fill="currentColor" stroke="none"/><rect x="16.5" y="27" width="4.6" height="6" rx="1.5" fill="currentColor" stroke="none"/><rect x="26.9" y="27" width="4.6" height="6" rx="1.5" fill="currentColor" stroke="none"/><path d="M21.2 36.6c1.6 1.4 4 1.4 5.6 0" stroke-width="2.4"/><path d="M41.5 1.0Q42.54 5.76 47.3 6.8Q42.54 7.84 41.5 12.6Q40.46 7.84 35.7 6.8Q40.46 5.76 41.5 1.0Z" fill="currentColor" stroke="none"/></svg>';
   var BIG = '<svg aria-hidden="true" viewBox="0 -1 48 48"><rect x="10" y="20" width="28" height="23" rx="4.5" fill="#FBF6EE"/><rect x="9" y="40" width="30" height="4" rx="2" fill="#4335D6"/><path d="M22.2 5.6a2.6 2.6 0 0 1 3.6 0l17.4 15.3c1 .9.4 2.6-1 2.6H5.8c-1.4 0-2-1.7-1-2.6z" fill="#5B4FE9"/><path d="M7.5 29C7.5 -4.5 40.5 -4.5 40.5 29" fill="none" stroke="#1E1B3A" stroke-width="2" stroke-linecap="round"/><path d="M23 7.6 8 20.6h7.5L24 8.2z" fill="#7B6FFF"/><rect x="5" y="27" width="5" height="8" rx="2.2" fill="#1E1B3A"/><rect x="38" y="27" width="5" height="8" rx="2.2" fill="#1E1B3A"/><path d="M40.5 34.5c0 3.5-2.5 5-7 5" fill="none" stroke="#1E1B3A" stroke-width="1.8" stroke-linecap="round"/><circle cx="32.6" cy="39.5" r="1.6" fill="#1E1B3A"/><path d="M16 25.6h4.6M27.4 25.6H32" stroke="#5B4FE9" stroke-width="1.6" stroke-linecap="round"/><rect x="15.6" y="27.3" width="5.4" height="6.4" rx="1.6" fill="#5B4FE9"/><rect x="16.7" y="28.4" width="3.2" height="4.2" rx="1" fill="#14122B"/><rect x="27" y="27.3" width="5.4" height="6.4" rx="1.6" fill="#5B4FE9"/><rect x="28.1" y="28.4" width="3.2" height="4.2" rx="1" fill="#14122B"/><circle cx="19.2" cy="29.3" r=".8" fill="#fff"/><circle cx="30.6" cy="29.3" r=".8" fill="#fff"/><circle cx="14.6" cy="35.4" r="1.7" fill="#F4A3A8" opacity=".8"/><circle cx="33.4" cy="35.4" r="1.7" fill="#F4A3A8" opacity=".8"/><path d="M21.6 35.6c1.4 1.4 3.4 1.4 4.8 0" fill="none" stroke="#14122B" stroke-width="1.5" stroke-linecap="round"/><path d="M41.5 0.9000000000000004Q42.51 5.49 47.1 6.5Q42.51 7.51 41.5 12.1Q40.49 7.51 35.9 6.5Q40.49 5.49 41.5 0.9000000000000004Z" fill="#F06BA8"/><path d="M46 11.899999999999999Q46.41 13.79 48.3 14.2Q46.41 14.61 46 16.5Q45.59 14.61 43.7 14.2Q45.59 13.79 46 11.899999999999999Z" fill="#FFC24B"/></svg>';
@@ -14,8 +31,15 @@
 
   var P = {
     tiers: [[5, 19, 1999, 2999], [20, 49, 1799, 2699], [50, 1e9, 1599, 2399]],
-    founding: { one: 1499, both: 2299, cp: 3499 }, cp: 4999, onboarding: 24999, broker: 999, agent: 799
+    founding: { one: 1499, both: 2299, cp: 3499 }, cp: 4999, onboarding: 24999, broker: 999, agent: 799, qOff: 5, yMonths: 10
   };
+  if (CFG.pricing && CFG.pricing.tiers) {
+    var cp_ = CFG.pricing;
+    P.tiers = cp_.tiers.map(function (t) { return [t.min, t.max == null ? 1e9 : t.max, t.close, t.both]; });
+    P.founding = { one: cp_.founding.close, both: cp_.founding.both, cp: cp_.founding.channelPartners };
+    P.cp = cp_.channelPartners; P.onboarding = cp_.onboarding; P.broker = cp_.broker.firmPerUser; P.agent = cp_.broker.agent;
+    P.qOff = cp_.quarterlyDiscount == null ? 5 : cp_.quarterlyDiscount; P.yMonths = cp_.yearlyMonthsCharged || 10;
+  }
   var inr = function (n) { return "₹" + Math.round(n).toLocaleString("en-IN"); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -25,7 +49,7 @@
   };
 
   /* ---------- knowledge from the website ---------- */
-  var L = function (href, t) { return '<a href="' + href + '">' + t + "</a>"; };
+  var L = function (href, t) { return '<a href="' + U(href) + '">' + t + "</a>"; };
   var KB = [
     { k: ["\\bhi\\b", "hello", "\\bhey\\b", "namaste", "good (morning|evening|afternoon)"], a: "Hi! I'm Hausi. I can explain plans and prices, help you pick the right one, or book a demo with your own project.", c: ["Help me pick a plan", "Book a demo", "What is the founding offer?"] },
     { k: ["thank", "\\bok\\b", "okay", "great", "cool", "perfect"], a: "Happy to help. Anything else about Saleshaus?", c: ["Book a demo", "See pricing"] },
@@ -104,6 +128,7 @@
     ".hz-days button.on,.hz-slots button.on{background:var(--vio,#5B4FE9);border-color:var(--vio,#5B4FE9);color:#fff}",
     ".hz-go{min-height:44px;border:0;border-radius:12px;background:var(--vio,#5B4FE9);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:6px}.hz-go:hover{background:var(--vio-d,#4335D6)}",
     ".hz-err{color:#C0264B;font-size:13px;min-height:0}",
+    ".hz-ok{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.4;color:var(--ink-2,#4E4B6B);margin-top:4px}.hz-ok input{width:16px;height:16px;min-height:0;margin-top:1px;accent-color:var(--vio,#5B4FE9);flex:none}",
     ".hz-in{margin:6px 12px 0;display:flex;align-items:flex-end;gap:8px;padding:6px 6px 6px 16px;border-radius:22px;border:2px solid transparent;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,var(--vio,#5B4FE9),var(--pink,#F06BA8),var(--sky,#4FA3F7));background-origin:border-box;background-clip:padding-box,border-box}",
     ".hz-in textarea{flex:1;min-width:0;border:0;outline:0;resize:none;font:inherit;font-size:15px;line-height:1.45;padding:7px 0;max-height:120px;background:none;color:var(--ink,#14122B)}",
     ".hz-send{width:36px;height:36px;border-radius:50%;border:0;background:var(--vio,#5B4FE9);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;transition:opacity .2s}.hz-send:disabled{opacity:.35;cursor:default}.hz-send svg{width:18px;height:18px}",
@@ -199,7 +224,7 @@
     if (!list || !list.length) return;
     var d = document.createElement("div"); d.className = "hz-chips";
     list.forEach(function (c) {
-      if (c === "Open the calculator" || c === "See pricing") { d.insertAdjacentHTML("beforeend", '<a href="pricing.html#calc">' + c + "</a>"); return; }
+      if (c === "Open the calculator" || c === "See pricing") { d.insertAdjacentHTML("beforeend", '<a href="' + U("pricing.html#calculator") + '">' + c + "</a>"); return; }
       var b = document.createElement("button"); b.type = "button"; b.textContent = c;
       b.addEventListener("click", function () { d.remove(); ask(c); }); d.appendChild(b);
     });
@@ -227,7 +252,7 @@
     return '<div class="hz-res"><div class="pr">' + inr(m) + ' <small>a month, before GST</small></div>' +
       "<ul><li>" + billed + " users × " + inr(per) + (both ? " (Sales + Post-Sales)" : " (Sales CRM)") + "</li>" +
       (cp ? "<li>Channel partners add-on " + inr(P.cp) + "</li>" : "") +
-      "<li>Quarterly: " + inr(m * 3 * 0.95) + " (5% off)</li><li>Yearly: " + inr(m * 10) + " (2 months free, onboarding free)</li>" +
+      "<li>Quarterly: " + inr(m * 3 * (1 - P.qOff / 100)) + " (" + P.qOff + "% off)</li><li>Yearly: " + inr(m * P.yMonths) + " (" + (12 - P.yMonths) + " months free, onboarding free)</li>" +
       "<li><b>Founding price: " + inr(fm) + " a month</b>, locked 2 years</li></ul></div>" +
       (users < 5 ? "Sales CRM starts at 5 users, so this is priced for 5." : "");
   }
@@ -253,7 +278,7 @@
     if (e) botSay(e.a, e.c);
     else botSay("I don't have a sure answer for that yet. Our team can answer it on a short call, with your own project on screen.", ["Book a demo", "Show me the prices", "Help me pick a plan"]);
   }
-  var lastUsers = 0;
+  var lastUsers = 0, lastTeam = "", lastType = "", lastInterest = "";
 
   function ask(q) {
     q = String(q).trim(); if (!q) return;
@@ -287,7 +312,7 @@
       var q = Q[step];
       if (ans[0] === "broker" && step === 1) q = { t: "Which fits you?", o: [["firm", "i3d-people", "Broker firm", "3 or more people"], ["solo", "i3d-phone", "Individual agent", "Just me"]] };
       card.innerHTML = '<div class="hz-q"><span>Question ' + (step + 1) + " of " + (ans[0] === "broker" ? 2 : 3) + '</span><button type="button" data-skip>Skip</button></div><h4>' + q.t + '</h4><div class="hz-bar"><i style="width:' + ((step + 1) / (ans[0] === "broker" ? 2 : 3) * 100) + '%"></i></div>' +
-        q.o.map(function (o) { return '<button type="button" class="hz-opt" data-v="' + o[0] + '"><img src="img/' + o[1] + '.webp" alt=""><span>' + o[2] + (o[3] ? "<small>" + o[3] + "</small>" : "") + "</span></button>"; }).join("");
+        q.o.map(function (o) { return '<button type="button" class="hz-opt" data-v="' + o[0] + '"><img src="' + U("img/" + o[1] + ".webp") + '" alt=""><span>' + o[2] + (o[3] ? "<small>" + o[3] + "</small>" : "") + "</span></button>"; }).join("");
       scroll();
     }
     card.addEventListener("click", function (e) {
@@ -303,16 +328,17 @@
     });
     function finish() {
       if (ans[0] === "broker") {
-        var firm = ans[1] === "firm";
+        var firm = ans[1] === "firm"; lastType = firm ? "broker_firm" : "agent"; lastInterest = "partner"; lastTeam = firm ? "5–19" : "1–4";
         addMsg("u", firm ? "I'm a broker firm" : "I'm an individual agent");
         return botSay("<b>Saleshaus Partner</b> fits you." + '<div class="hz-res"><div class="pr">' + (firm ? inr(P.broker) + ' <small>per user a month (min 3)</small>' : inr(P.agent) + ' <small>a month</small>') + '</div><ul><li>Projects from many builders in one place</li><li>Commission rules and TDS tracking</li><li>Bills with or without GST</li></ul></div>' + L("brokers.html", "See Saleshaus Partner"), ["Book a demo"]);
       }
       var users = +ans[1], both = ans[0] === "both", cp = ans[2] === "y";
+      lastTeam = { 8: "5–19", 30: "20–49", 60: "50–99" }[ans[1]]; lastType = "builder"; lastInterest = { sales: "close", post: "keys", both: "both" }[ans[0]];
       var name = ans[0] === "post" ? "Saleshaus Keys (Post-Sales CRM)" : both ? "Close + Keys (Sales and Post-Sales)" : "Saleshaus Close (Sales CRM)";
       addMsg("u", { sales: "Selling units", post: "After the booking", both: "Both" }[ans[0]] + ", " + { 8: "up to 19", 30: "20–49", 60: "50+" }[ans[1]] + " people, " + (cp ? "with" : "no") + " channel partners");
       lastUsers = users;
       botSay("I'd suggest <b>" + name + "</b>" + (cp ? " with the <b>Channel partners</b> add-on" : "") + ". For about " + users + " users:" + quoteHtml(users, both, cp) +
-        (ans[0] === "post" ? "Keys is launching soon; founding builders can lock this price now. " : "") + "Change the numbers in the " + L("pricing.html#calc", "calculator") + ".", ["Book a demo", "What is the founding offer?"]);
+        (ans[0] === "post" ? "Keys is launching soon; founding builders can lock this price now. " : "") + "Change the numbers in the " + L("pricing.html#calculator", "calculator") + ".", ["Book a demo", "What is the founding offer?"]);
     }
     draw();
   }
@@ -322,13 +348,14 @@
     botSay("Let's book your demo. It takes 30 minutes on a video call, with your own project on screen.", null, function () {
       var card = document.createElement("div"); card.className = "hz-card";
       var days = [], d = new Date(); d.setHours(0, 0, 0, 0);
-      while (days.length < 7) { d = new Date(d.getTime() + 864e5); if (d.getDay() !== 0) days.push(new Date(d)); }
+      while (days.length < 7) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) days.push(new Date(d)); }
+      var isoL = function (x) { return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
       var slots = ["10:00", "11:00", "12:00", "14:30", "15:30", "16:30", "17:30"];
       var fmt = function (t) { var h = +t.split(":")[0], m = t.split(":")[1]; return (h > 12 ? h - 12 : h) + ":" + m + (h >= 12 ? " pm" : " am"); };
-      card.innerHTML = '<form class="hz-f" novalidate><input name="name" placeholder="Your name" autocomplete="name"><input name="phone" placeholder="Mobile number" inputmode="tel" autocomplete="tel"><input name="company" placeholder="Company or project name" autocomplete="organization">' +
-        '<div class="lb">Pick a day</div><div class="hz-days">' + days.map(function (x, i) { return '<button type="button" data-d="' + x.toISOString().slice(0, 10) + '"' + (i === 0 ? ' class="on"' : "") + ">" + x.toLocaleDateString("en-IN", { weekday: "short" }) + "<b>" + x.getDate() + "</b>" + x.toLocaleDateString("en-IN", { month: "short" }) + "</button>"; }).join("") + "</div>" +
+      card.innerHTML = '<form class="hz-f" novalidate><input name="name" placeholder="Your name" autocomplete="name"><input name="phone" placeholder="Mobile number" inputmode="tel" autocomplete="tel"><input name="company" placeholder="Company or project name" autocomplete="organization"><input name="email" type="email" placeholder="Work email" autocomplete="email"><input name="city" placeholder="City" autocomplete="address-level2">' +
+        '<div class="lb">Pick a day</div><div class="hz-days">' + days.map(function (x, i) { return '<button type="button" data-d="' + isoL(x) + '"' + (i === 0 ? ' class="on"' : "") + ">" + x.toLocaleDateString("en-IN", { weekday: "short" }) + "<b>" + x.getDate() + "</b>" + x.toLocaleDateString("en-IN", { month: "short" }) + "</button>"; }).join("") + "</div>" +
         '<div class="lb">Pick a time (IST)</div><div class="hz-slots">' + slots.map(function (s, i) { return '<button type="button" data-t="' + s + '"' + (i === 1 ? ' class="on"' : "") + ">" + fmt(s) + "</button>"; }).join("") + "</div>" +
-        '<div class="hz-err" role="alert"></div><button class="hz-go" type="submit">Book my demo</button></form>';
+        '<label class="hz-ok"><input type="checkbox" name="consent"> Saleshaus may contact me by phone, WhatsApp and email about this demo.</label><div class="hz-err" role="alert"></div><button class="hz-go" type="submit">Book my demo</button></form>';
       log.appendChild(card); scroll();
       var f = card.querySelector("form");
       f.addEventListener("click", function (e) {
@@ -337,17 +364,37 @@
       });
       f.addEventListener("submit", function (e) {
         e.preventDefault();
-        var v = { name: f.name.value.trim(), phone: f.phone.value.replace(/[\s-]/g, ""), company: f.company.value.trim() };
-        var err = !v.name ? "Please add your name." : !/^(\+?91)?[6-9]\d{9}$/.test(v.phone) ? "Please add a 10-digit mobile number." : !v.company ? "Please add your company or project name." : "";
+        var v = { name: f.name.value.trim(), phone: f.phone.value.replace(/[\s-]/g, ""), company: f.company.value.trim(), email: f.email.value.trim(), city: f.city.value.trim() };
+        var err = v.name.length < 2 ? "Please add your name." : !/^(\+?91)?[6-9]\d{9}$/.test(v.phone) ? "Please add a 10-digit mobile number." : v.company.length < 2 ? "Please add your company or project name." :
+          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email) ? "Please add a valid email address." : v.city.length < 2 ? "Please add your city." : !f.consent.checked ? "Please tick the box so we can contact you." : "";
         card.querySelector(".hz-err").textContent = err; if (err) return;
         var day = f.querySelector(".hz-days .on").dataset.d, time = f.querySelector(".hz-slots .on").dataset.t;
         var when = new Date(day + "T00:00").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }) + ", " + fmt(time);
-        var data = { name: v.name, phone: v.phone, company: v.company, preferredDate: day, preferredSlot: time, source: "Hausi chat on " + location.pathname };
+        var data = { name: v.name, phone: v.phone, email: v.email, company: v.company, city: v.city, preferredDate: day, preferredSlot: fmt(time) + " IST", source: "Hausi chat on " + location.pathname };
+        var ok = function () { botSay("Done! Your demo request for <b>" + esc(when) + "</b> is in. Our team will call <b>" + esc(v.phone) + "</b> to confirm.", ["What is the founding offer?"]); };
+        if (API) {
+          var go = card.querySelector(".hz-go"); go.disabled = true; go.textContent = "Booking...";
+          fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+            kind: "demo", name: v.name, phone: v.phone, email: v.email, company: v.company, city: v.city,
+            customerType: lastType || "builder", teamSize: lastTeam || "5–19", interest: lastInterest || "unsure",
+            preferredDate: day, preferredSlot: fmt(time) + " IST", consent: true, website: "",
+            message: "Booked in the Hausi chat.", source: { via: "Hausi chat", page: location.pathname }
+          }) })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+              if (res && res.ok) { card.remove(); addMsg("u", "Demo for " + esc(v.company) + " on " + esc(when)); ok(); return; }
+              go.disabled = false; go.textContent = "Book my demo";
+              var fe = res && res.fields ? Object.keys(res.fields).map(function (k) { return res.fields[k]; })[0] : "";
+              card.querySelector(".hz-err").textContent = fe || (res && res.error) || "Something went wrong. Please try again.";
+            })
+            .catch(function () { go.disabled = false; go.textContent = "Book my demo"; card.querySelector(".hz-err").textContent = "We couldn't reach the server. Please try again, or use the demo page."; });
+          return;
+        }
         card.remove();
         addMsg("u", "Demo for " + esc(v.company) + " on " + esc(when));
         if (FORM_ENDPOINT) {
           fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(Object.assign({ _subject: "Demo request (Hausi chat): " + v.company }, data)) })
-            .then(function (r) { if (!r.ok) throw 0; botSay("Done! Your demo request for <b>" + esc(when) + "</b> is in. Our team will call <b>" + esc(v.phone) + "</b> to confirm.", ["What is the founding offer?"]); })
+            .then(function (r) { if (!r.ok) throw 0; ok(); })
             .catch(function () { mailFallback(data, when); });
         } else mailFallback(data, when);
       });
