@@ -818,6 +818,7 @@ footer .social-row a{display:inline;padding:0}
 @media (max-width:900px){.acc .ac .pose{width:88px}}
 @media (max-width:860px){.phero .art{min-height:0}.phero .art img:not(.sm){width:140px}}
 @media (max-width:760px){.hausi3d{flex:none;width:72%}.peek-zone{height:120px}.peek{width:180px}.runner{width:96px;height:96px}.hausi3d{max-width:210px}.cta-stage{height:170px}.cta-stage .m{width:150px}.faq-head img{width:60px;height:60px}}
+.pix{cursor:default;touch-action:pan-y}.pix i.lit{transition:background .08s,opacity .08s}
 </style>
 </head>
 <body>
@@ -1233,6 +1234,14 @@ function runFrame(t){if(!runT0)runT0=t;const W=band.clientWidth,p=Math.min(1,(t-
  const col=Math.floor((x+70)/W*cols);if(col!==lastCol){lastCol=col;for(let r=2;r<rows;r++){const cc=col-1;if(cc<0||cc>=cols)continue;if(Math.random()<.32){const c=cells[r*cols+cc];c.classList.add('lit');c.style.background=pal[(Math.random()*pal.length)|0];setTimeout(()=>{c.classList.remove('lit');c.style.background=''},700+Math.random()*600)}}}
  if(p<1)requestAnimationFrame(runFrame);else{running=false;lastCol=-1}}
 new IntersectionObserver(es=>{if(es[0].isIntersecting&&!running&&!reduce){running=true;runT0=null;requestAnimationFrame(runFrame)}},{threshold:.6}).observe(band);
+/* pixels follow the mouse, like github.com: the cell under the pointer lights up, neighbours flicker, all fade out */
+function lightCell(c,ms,col){if(!c)return;c.classList.add('lit');c.style.background=col||pal[(Math.random()*pal.length)|0];clearTimeout(c._t);c._t=setTimeout(()=>{c.classList.remove('lit');c.style.background=''},ms)}
+let lastCell=-1;
+pix.addEventListener('pointermove',e=>{const b=pix.getBoundingClientRect();const cx=Math.floor((e.clientX-b.left)/b.width*cols),cy=Math.floor((e.clientY-b.top)/b.height*rows);
+ if(cx<0||cy<0||cx>=cols||cy>=rows)return;const id=cy*cols+cx;if(id===lastCell)return;lastCell=id;
+ lightCell(cells[id],900,pal[0]);
+ for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){if(!dx&&!dy)continue;const x=cx+dx,y=cy+dy;if(x<0||y<0||x>=cols||y>=rows)continue;const d=Math.max(Math.abs(dx),Math.abs(dy));if(Math.random()<(d===1?.45:.18))lightCell(cells[y*cols+x],500+Math.random()*700,pal[d===1?1+((Math.random()*2)|0):3])}});
+pix.addEventListener('pointerleave',()=>{lastCell=-1});
 
 /* accordion */
 const acs=[...document.querySelectorAll('.ac')];let ai=0,aTimer;
