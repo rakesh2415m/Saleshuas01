@@ -469,3 +469,18 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .rv{opacity:1;transform:none}
 }
+/* Hausi mascot sizes, about 25% smaller (Dec 2026) */
+.peek-zone{height:clamp(120px,14vw,160px)}
+.peek{width:clamp(170px,20vw,230px)}
+.peek-hint{right:calc(50% - clamp(170px,20vw,230px)/2 - 120px)}
+.runner{width:130px;height:130px;left:-140px}
+.hausi3d{flex:0 1 260px}
+.acc .ac .pose{width:120px}
+.cta-stage{height:220px}
+.cta-stage .m{width:210px}
+.faq-head img{width:88px;height:88px}
+.phero .art img:not(.sm){width:min(220px,100%)}
+.phero .art{min-height:200px}
+@media (max-width:900px){.acc .ac .pose{width:88px}}
+@media (max-width:860px){.phero .art{min-height:0}.phero .art img:not(.sm){width:140px}}
+@media (max-width:760px){.hausi3d{flex:none;width:72%}.peek-zone{height:120px}.peek{width:180px}.runner{width:96px;height:96px}.hausi3d{max-width:210px}.cta-stage{height:170px}.cta-stage .m{width:150px}.faq-head img{width:60px;height:60px}}
