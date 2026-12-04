@@ -253,3 +253,5 @@ header.top .wrap{position:relative}
 @media (max-width:560px){.pt-plan ul{grid-template-columns:minmax(0,1fr)}}
 footer .social-row{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer .social-row a{display:inline;padding:0}
+
+.pix{cursor:default;touch-action:pan-y}.pix i.lit{transition:background .08s,opacity .08s}

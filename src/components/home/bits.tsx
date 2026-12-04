@@ -155,6 +155,39 @@ export function RunBand() {
     io.observe(band);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [cols]);
+  // pixels follow the mouse, like github.com
+  useEffect(() => {
+    const pix = pixRef.current!, cells = [...pix.children] as HTMLElement[];
+    const rows = 8, pal = ["#5B4FE9", "#8F86F5", "#C9C4FA", "#E3E0FD"];
+    const timers = new Map<HTMLElement, number>();
+    let last = -1;
+    const light = (c: HTMLElement | undefined, ms: number, col: string) => {
+      if (!c) return;
+      c.classList.add("lit"); c.style.background = col;
+      clearTimeout(timers.get(c));
+      timers.set(c, window.setTimeout(() => { c.classList.remove("lit"); c.style.background = ""; }, ms));
+    };
+    const move = (e: PointerEvent) => {
+      const b = pix.getBoundingClientRect();
+      const cx = Math.floor(((e.clientX - b.left) / b.width) * cols), cy = Math.floor(((e.clientY - b.top) / b.height) * rows);
+      if (cx < 0 || cy < 0 || cx >= cols || cy >= rows) return;
+      const id = cy * cols + cx;
+      if (id === last) return;
+      last = id;
+      light(cells[id], 900, pal[0]);
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+        if (!dx && !dy) continue;
+        const x = cx + dx, y = cy + dy;
+        if (x < 0 || y < 0 || x >= cols || y >= rows) continue;
+        const d = Math.max(Math.abs(dx), Math.abs(dy));
+        if (Math.random() < (d === 1 ? 0.45 : 0.18)) light(cells[y * cols + x], 500 + Math.random() * 700, pal[d === 1 ? 1 + ((Math.random() * 2) | 0) : 3]);
+      }
+    };
+    const leave = () => { last = -1; };
+    pix.addEventListener("pointermove", move);
+    pix.addEventListener("pointerleave", leave);
+    return () => { pix.removeEventListener("pointermove", move); pix.removeEventListener("pointerleave", leave); timers.forEach((t) => clearTimeout(t)); };
+  }, [cols]);
   const dims = useRef<boolean[]>([]);
   if (dims.current.length !== cols * 8) dims.current = Array.from({ length: cols * 8 }, (_, i) => ((i * 7919) % 100) < 12);
   return (
