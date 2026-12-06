@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: { default: "Saleshaus: Sales and Post-Sales CRM for real estate builders", template: "%s · Saleshaus" },
   description: "The Sales and Post-Sales CRM made for Indian real estate builders. Leads, site visits, bookings, KYC, demands and handover, with Hausi AI built in.",
   openGraph: { type: "website", siteName: "Saleshaus", images: ["/img/hausi-wave.webp"] },
-  icons: { icon: "/icon.png", apple: "/icon.png" },
+  icons: { icon: [{ url: "/img/favicon.ico", sizes: "any" }, { url: "/img/favicon.svg", type: "image/svg+xml" }], apple: "/img/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#0B0920", viewportFit: "cover", width: "device-width", initialScale: 1 };
