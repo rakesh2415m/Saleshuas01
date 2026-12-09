@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN" suppressHydrationWarning>
       <head>
         {/* hide the offer ribbon before the page paints if the visitor closed it earlier */}
-        <script dangerouslySetInnerHTML={{ __html: 'try{if(localStorage.getItem("sh_promo_closed"))document.documentElement.classList.add("no-promo")}catch(e){}' }} />
+        <script dangerouslySetInnerHTML={{ __html: 'try{if(localStorage.getItem("sh_promo_closed"))document.documentElement.classList.add("no-promo")}catch(e){}try{if(sessionStorage.getItem("sh_intro"))document.documentElement.classList.add("no-intro");sessionStorage.setItem("sh_intro","1")}catch(e){}' }} />
       </head>
       <body>{children}</body>
     </html>
