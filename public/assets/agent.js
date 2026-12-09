@@ -24,8 +24,8 @@
     return "/" + f.replace(/\.html$/, "") + rest;
   };
 
-  var MARK = '<svg aria-hidden="true" viewBox="0 -1 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22.3 6.3a2.6 2.6 0 0 1 3.4 0l16.4 14.3c.9.8.3 2.4-.9 2.4H6.8c-1.2 0-1.8-1.6-.9-2.4z" fill="currentColor" stroke="none"/><path d="M11.5 23v15.5a2 2 0 0 0 2 2h21a2 2 0 0 0 2-2V23"/><rect x="16.6" y="26.6" width="4" height="6.4" rx="2" fill="currentColor" stroke="none"/><rect x="27.4" y="26.6" width="4" height="6.4" rx="2" fill="currentColor" stroke="none"/><path d="M41.5 1.5Q42.4 5.6 46.5 6.5Q42.4 7.4 41.5 11.5Q40.6 7.4 36.5 6.5Q40.6 5.6 41.5 1.5Z" fill="currentColor" stroke="none"/></svg>';
-  var BIG = '<svg aria-hidden="true" viewBox="0 -1 48 48"><rect x="10" y="20.5" width="28" height="21" rx="3.5" fill="#F4F1EC"/><rect x="8.5" y="40" width="31" height="3.5" rx="1.75" fill="#4335D6"/><path d="M22.3 6.3a2.6 2.6 0 0 1 3.4 0l16.4 14.3c.9.8.3 2.4-.9 2.4H6.8c-1.2 0-1.8-1.6-.9-2.4z" fill="#5B4FE9"/><path d="M23.1 7.8 8.4 20.9h6.8L24 8.6z" fill="#7B6FFF"/><rect x="16.6" y="26.6" width="4" height="6.4" rx="2" fill="#14122B"/><rect x="27.4" y="26.6" width="4" height="6.4" rx="2" fill="#14122B"/><path d="M21.5 40v-3.5a2.5 2.5 0 0 1 5 0V40z" fill="#5B4FE9"/><path d="M41.5 1.5Q42.4 5.6 46.5 6.5Q42.4 7.4 41.5 11.5Q40.6 7.4 36.5 6.5Q40.6 5.6 41.5 1.5Z" fill="#F06BA8"/><path d="M45.6 11.6Q45.95 13.25 47.6 13.6Q45.95 13.95 45.6 15.6Q45.25 13.95 43.6 13.6Q45.25 13.25 45.6 11.6Z" fill="#FFC24B"/></svg>';
+  var MARK = '<svg aria-hidden="true" viewBox="-10 -10 20 20"><path d="M0 -9C1 -2.5 2.5 -1 9 0C2.5 1 1 2.5 0 9C-1 2.5 -2.5 1 -9 0C-2.5 -1 -1 -2.5 0 -9Z" fill="#F5B53F"/></svg>';
+  var BIG = '<svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#0B0920"/><g transform="translate(24 24) scale(1.45)"><path d="M0 -9C1 -2.5 2.5 -1 9 0C2.5 1 1 2.5 0 9C-1 2.5 -2.5 1 -9 0C-2.5 -1 -1 -2.5 0 -9Z" fill="#F5B53F"/></g></svg>';
   var SPARK = '<svg class="ai-sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4Q11.62 11.38 19 13Q11.62 14.62 10 22Q8.38 14.62 1 13Q8.38 11.38 10 4Z" fill="#F06BA8"/><path d="M20.5 1.0Q21.13 3.87 24.0 4.5Q21.13 5.13 20.5 8.0Q19.87 5.13 17.0 4.5Q19.87 3.87 20.5 1.0Z" fill="#FFC24B"/></svg>', SPARKW = '<svg class="ai-sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4Q11.62 11.38 19 13Q11.62 14.62 10 22Q8.38 14.62 1 13Q8.38 11.38 10 4Z" fill="currentColor"/><path d="M20.5 1.0Q21.13 3.87 24.0 4.5Q21.13 5.13 20.5 8.0Q19.87 5.13 17.0 4.5Q19.87 3.87 20.5 1.0Z" fill="#FFD36B"/></svg>';
   window.HAUSI_MARK = MARK; window.HAUSI_FACE = BIG;
 
@@ -156,9 +156,11 @@
     ".hz-m.b::before{content:'';position:absolute;left:-34px;bottom:0;width:28px;height:28px;background:var(--hz-face) center/contain no-repeat}",
     ".hz-card{margin-left:34px;align-self:stretch}",
     "@media (prefers-reduced-motion:reduce){.hz-agent svg path{animation:none!important}}",
-    "@media (prefers-reduced-motion:reduce){.hz-agent,.hz-hello .big,.hz-dots i{animation:none}}"
+    "@media (prefers-reduced-motion:reduce){.hz-agent,.hz-hello .big,.hz-dots i{animation:none}}",
+    ".ask-pill .hz-nm{font-size:1.5em}.hz-nm{font-family:Damion,cursive;font-weight:400;font-style:normal;letter-spacing:0;line-height:1;font-size:1.32em;white-space:nowrap}.hz-nm i{font-style:normal;color:#5B4FE9}.ask-pill .hz-nm i,.nav-ask .hz-nm i,.hz-dock-go .hz-nm i,.dark .hz-nm i{color:#C9C4FA}.hz-nsp{display:inline-block;width:.32em;height:.32em;vertical-align:top;margin-left:1px}.hz-hd b.hz-nm{font-size:30px;font-weight:400;color:#14122B}@media (max-width:374px){.ask-pill{padding:0 10px 0 9px!important;gap:5px!important}.ask-pill .hz-nm{font-size:1.3em}}.hz-hello .big.hz-nm{width:auto;height:auto;font-size:64px;color:#14122B;filter:none;animation:none}"
   ].join("\n");
   document.head.appendChild(css);
+  if (!document.querySelector('link[href*="family=Damion"]')) { var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Damion&display=swap"; document.head.appendChild(fl); }
   document.documentElement.style.setProperty('--hz-face', 'url("data:image/svg+xml,' + encodeURIComponent(BIG.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')) + '")');
 
   var ICON = {
@@ -171,10 +173,10 @@
   el.className = "hz-agent"; el.hidden = true;
   el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Hausi, the Saleshaus assistant");
   el.innerHTML =
-    '<div class="hz-hd"><span class="hz-mk hz-face">' + BIG + '</span><b>Hausi</b><small>' + SPARK + 'AI agent</small><span class="sp"></span>' +
+    '<div class="hz-hd"><b class="hz-nm">haus<i>i</i><svg class="hz-nsp" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -9C1 -2.5 2.5 -1 9 0C2.5 1 1 2.5 0 9C-1 2.5 -2.5 1 -9 0C-2.5 -1 -1 -2.5 0 -9Z" fill="#F5B53F"/></svg></b><small>' + SPARK + 'AI agent</small><span class="sp"></span>' +
     '<button class="hz-ib" type="button" data-hz="new" aria-label="Start a new chat" title="New chat">' + ICON.nw + '</button>' +
     '<button class="hz-ib" type="button" data-hz="min" aria-label="Close Hausi" title="Close">' + ICON.dn + '</button></div>' +
-    '<div class="hz-body"><div class="hz-hello"><div class="big">' + BIG + '</div><h2>Hi! How can I help you today?</h2>' +
+    '<div class="hz-body"><div class="hz-hello"><div class="big hz-nm" role="img" aria-label="hausi">haus<i>i</i><svg class="hz-nsp" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -9C1 -2.5 2.5 -1 9 0C2.5 1 1 2.5 0 9C-1 2.5 -2.5 1 -9 0C-2.5 -1 -1 -2.5 0 -9Z" fill="#F5B53F"/></svg></div><h2>Hi! How can I help you today?</h2>' +
     '<button class="hz-feat" type="button" data-hz="quiz"><i>' + SPARKW + '</i><div><b>Help me find the right plan</b><span>Answer three quick questions and I\'ll show your price.</span></div></button>' +
     '<div class="hz-sug">' +
     '<button type="button" data-ask="What is the founding offer?"><span class="hz-ic">%</span>Founding offer: ₹1,499 per user, locked 2 years</button>' +
@@ -196,11 +198,11 @@
   var path = location.pathname.split("/").pop() || "index.html";
   var BAR = {
     "pricing.html": ["Not sure which plan?", "Help me pick a plan", "Find my plan"],
-    "demo.html": ["Questions before your demo?", "", "Ask Hausi"],
+    "demo.html": ["Questions before your demo?", "", 'Ask <span class="hz-nm">haus<i>i</i></span>'],
     "brokers.html": ["Which broker plan fits you?", "Help me pick a plan", "Ask"],
     "channel-partners.html": ["How do partner portals work?", "What does the channel partner portal do?", "Ask"],
     "security.html": ["Is our data safe?", "Where is our data stored?", "Ask"]
-  }[path] || ["Not sure which plan?", "Help me pick a plan", "Ask Hausi"];
+  }[path] || ["Not sure which plan?", "Help me pick a plan", 'Ask <span class="hz-nm">haus<i>i</i></span>'];
   var bar = document.createElement("div");
   bar.className = "hz-dock";
   bar.innerHTML = '<button type="button" class="hz-dock-q"><span class="hz-mk hz-face">' + BIG + '</span><span class="t">' + BAR[0] + '</span></button><button type="button" class="hz-dock-go">' + BAR[2] + "</button>";
