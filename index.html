@@ -94,7 +94,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px 28px;padding-block:12p
 
 /* PEEK (GitHub-style) */
 .peek-zone{position:relative;height:clamp(150px,18vw,210px);margin-top:28px;width:100%;display:flex;justify-content:center}
-.peek{position:relative;width:clamp(220px,26vw,300px);height:100%;overflow:hidden;cursor:pointer}
+.peek{position:relative;width:clamp(220px,26vw,300px);height:100%;overflow:hidden}
 .peek canvas,.peek .peek-img{position:absolute;left:0;bottom:0;width:100%;height:100%}
 .peek .peek-img{object-fit:cover;object-position:50% 8%;transform:translateY(32%);transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
 .peek-hint{position:absolute;right:calc(50% - clamp(220px,26vw,300px)/2 - 120px);top:22%;font-size:12px;color:#A6A2CF;transform:rotate(-6deg);pointer-events:none}
@@ -262,7 +262,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px 28px;padding-block:12p
 .agent-top .txt{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:14px}
 .agent-top .txt p{color:#C9C6E6;margin:0;font-size:18px;max-width:52ch}
 .agent .eyebrow{color:#B7B0FF}
-.hausi3d{flex:0 1 340px;min-width:0;aspect-ratio:1;position:relative;cursor:grab}
+.hausi3d{flex:0 1 340px;min-width:0;aspect-ratio:1;position:relative}
 .hausi3d canvas,.hausi3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .hausi3d .tip{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:12px;color:#A6A2CF;white-space:nowrap}
 .acc{display:flex;gap:12px;min-height:400px}
@@ -866,7 +866,6 @@ footer .social-row a{display:inline;padding:0}
       <div class="peek" id="peek" role="img" aria-label="Hausi, the Saleshaus house mascot, peeking up and following your cursor">
         <img class="peek-img" src="img/hausi-wave.webp" alt="">
       </div>
-      <span class="peek-hint mono">psst… click me</span>
     </div>
   </div>
   <div class="rainbow"></div>
@@ -1072,9 +1071,9 @@ footer .social-row a{display:inline;padding:0}
         <p class="rv">Hausi works for your team in your language. You buy credits only for what you use, and every builder starts with 500 free.</p>
         <div class="credits rv"><span><b>500</b> free credits</span><span><b>Credit-based</b>, no surprise bills</span><span><b>No access</b> to customer documents</span></div>
       </div>
-      <div class="hausi3d rv" id="hausi3d" role="img" aria-label="Hausi in 3D. Drag to turn it around.">
+      <div class="hausi3d rv" id="hausi3d" role="img" aria-label="Hausi in 3D, turning to follow your cursor">
         <img src="img/hausi-wave.webp" alt="" id="h3dFallback">
-        <span class="tip mono">drag to spin Hausi</span>
+        <span class="tip mono">move your cursor, Hausi follows</span>
       </div>
     </div>
     <div class="acc" id="acc">
@@ -1296,7 +1295,6 @@ const sparkImgs=['i3d-key','i3d-coin','i3d-chat','i3d-calendar','i3d-house','i3d
 window.burst=(x,y)=>{if(reduce)return;for(let i=0;i<7;i++){const s=document.createElement('img');s.src='img/'+sparkImgs[i%sparkImgs.length]+'.webp';s.className='spark';s.alt='';document.body.appendChild(s);
  const a=-Math.PI/2+(Math.random()-.5)*2.2,d=110+Math.random()*120;s.animate([{transform:`translate(${x-22}px,${y-22}px) scale(.3)`,opacity:1},{transform:`translate(${x-22+Math.cos(a)*d}px,${y-22+Math.sin(a)*d}px) scale(1) rotate(${(Math.random()-.5)*90}deg)`,opacity:1,offset:.7},{transform:`translate(${x-22+Math.cos(a)*d}px,${y+40+Math.sin(a)*d}px) scale(.8)`,opacity:0}],{duration:1300,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove()}};
 const peekEl=document.getElementById('peek');
-peekEl.addEventListener('click',e=>{burst(e.clientX,e.clientY);peekEl.dispatchEvent(new CustomEvent('hop'))});
 /* fallback peek image follows a little */
 const pimg=peekEl.querySelector('.peek-img');
 new IntersectionObserver(es=>{if(es[0].isIntersecting)pimg.style.transform='translateY(20%)'},{threshold:.3}).observe(peekEl);
@@ -1337,18 +1335,16 @@ if(buf){
       const vis=0.98;const dist=(vis/2)/Math.tan(THREE.MathUtils.degToRad(cam.fov/2));cam.position.set(0,0.74,dist);cam.lookAt(0,0.74,0);cam.updateProjectionMatrix()}
     size();addEventListener('resize',size);
     peek.querySelector('.peek-img').remove();
-    let rise=reduce?1:0,riseT=reduce?1:0,tx=0,ty=0,rx=0,ry=0,hop=0,visible=false;
+    let rise=reduce?1:0,riseT=reduce?1:0,tx=0,ty=0,rx=0,ry=0,visible=false;
     new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)riseT=1}).observe(peek);
     addEventListener('pointermove',e=>{const b=peek.getBoundingClientRect();const cx=b.left+b.width/2,cy=b.top+b.height*.4;
       ty=THREE.MathUtils.clamp((e.clientX-cx)/innerWidth*2.2,-0.9,0.9);tx=THREE.MathUtils.clamp((e.clientY-cy)/innerHeight*1.2,-0.35,0.45)},{passive:true});
     let lastMove=-10;addEventListener('pointermove',()=>{lastMove=performance.now()/1000},{passive:true});
-    peek.addEventListener('hop',()=>{hop=1});
     const clock=new THREE.Clock();
     (function loop(){requestAnimationFrame(loop);if(!visible)return;const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
       if(!reduce&&performance.now()/1000-lastMove>2.5){ty=Math.sin(t*0.7)*0.55;tx=Math.sin(t*0.45)*0.12}
-      rise+=(riseT-rise)*Math.min(1,dt*3);ry+=(ty-ry)*Math.min(1,dt*5);rx+=(tx-rx)*Math.min(1,dt*5);hop=Math.max(0,hop-dt*1.6);
-      const hopY=Math.sin((1-hop)*Math.PI)*(hop>0?0.28:0);
-      holder.position.y=-0.9*(1-rise)+(reduce?0:Math.sin(t*1.6)*0.015)+hopY;
+      rise+=(riseT-rise)*Math.min(1,dt*3);ry+=(ty-ry)*Math.min(1,dt*5);rx+=(tx-rx)*Math.min(1,dt*5);
+      holder.position.y=-0.9*(1-rise)+(reduce?0:Math.sin(t*1.6)*0.015);
       pivot.rotation.y=ry;pivot.rotation.x=rx;pivot.rotation.z=(reduce?0:Math.sin(t*1.1)*0.03)-ry*0.06;
       r.render(sc,cam)})();
   }
@@ -1362,15 +1358,15 @@ if(buf){
     const cam=new THREE.PerspectiveCamera(30,1,0.1,50);cam.position.set(0,0.25,4.1);cam.lookAt(0,0,0);
     function size(){const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
     size();addEventListener('resize',size);document.getElementById('h3dFallback').remove();
-    let drag=false,lx=0,vel=reduce?0:0.6,rotY=0.3,visible=false;
+    let ty=0.3,tx=0,ry=0.3,rx=0,visible=false,lastMove=-10;
     new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(box);
-    box.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;box.setPointerCapture(e.pointerId);box.style.cursor='grabbing'});
-    box.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;rotY+=dx*0.012;vel=dx*0.6});
-    const up=()=>{drag=false;box.style.cursor='grab'};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+    addEventListener('pointermove',e=>{const b=box.getBoundingClientRect();const cx=b.left+b.width/2,cy=b.top+b.height/2;
+      ty=THREE.MathUtils.clamp((e.clientX-cx)/innerWidth*2.4,-0.85,0.85);tx=THREE.MathUtils.clamp((e.clientY-cy)/innerHeight*1.2,-0.3,0.35);lastMove=performance.now()/1000},{passive:true});
     const clock=new THREE.Clock();
     (function loop(){requestAnimationFrame(loop);if(!visible)return;const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
-      if(!drag){vel+=((reduce?0:0.6)-vel)*Math.min(1,dt*1.5);rotY+=vel*dt}
-      g.rotation.y=rotY;g.position.y=reduce?0:Math.sin(t*1.8)*0.05;r.render(sc,cam)})();
+      if(!reduce&&performance.now()/1000-lastMove>2.5){ty=Math.sin(t*0.6)*0.5;tx=Math.sin(t*0.4)*0.1}
+      ry+=(ty-ry)*Math.min(1,dt*5);rx+=(tx-rx)*Math.min(1,dt*5);
+      g.rotation.y=ry;g.rotation.x=rx;g.position.y=reduce?0:Math.sin(t*1.8)*0.05;r.render(sc,cam)})();
   }
 }
 </script>
