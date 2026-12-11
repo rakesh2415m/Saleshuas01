@@ -35,36 +35,40 @@ export default function HausiSpin() {
         size();
         addEventListener("resize", size);
         fb.current?.remove();
-        let drag = false, lx = 0, vel = reduce ? 0 : 0.6, rotY = 0.3, visible = false;
+        let ty = 0.3, tx = 0, ry = 0.3, rx = 0, visible = false, lastMove = -10;
         const io = new IntersectionObserver((es) => (visible = es[0].isIntersecting));
         io.observe(box);
-        const down = (e: PointerEvent) => { drag = true; lx = e.clientX; box.setPointerCapture(e.pointerId); box.style.cursor = "grabbing"; };
-        const move = (e: PointerEvent) => { if (!drag) return; const dx = e.clientX - lx; lx = e.clientX; rotY += dx * 0.012; vel = dx * 0.6; };
-        const up = () => { drag = false; box.style.cursor = "grab"; };
-        box.addEventListener("pointerdown", down);
-        box.addEventListener("pointermove", move);
-        box.addEventListener("pointerup", up);
-        box.addEventListener("pointercancel", up);
+        const move = (e: PointerEvent) => {
+          const b = box.getBoundingClientRect();
+          const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+          ty = THREE.MathUtils.clamp(((e.clientX - cx) / innerWidth) * 2.4, -0.85, 0.85);
+          tx = THREE.MathUtils.clamp(((e.clientY - cy) / innerHeight) * 1.2, -0.3, 0.35);
+          lastMove = performance.now() / 1000;
+        };
+        addEventListener("pointermove", move, { passive: true });
         const clock = new THREE.Clock();
         const loop = () => {
           raf = requestAnimationFrame(loop);
           if (!visible) return;
           const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
-          if (!drag) { vel += ((reduce ? 0 : 0.6) - vel) * Math.min(1, dt * 1.5); rotY += vel * dt; }
-          g.rotation.y = rotY;
+          if (!reduce && performance.now() / 1000 - lastMove > 2.5) { ty = Math.sin(t * 0.6) * 0.5; tx = Math.sin(t * 0.4) * 0.1; }
+          ry += (ty - ry) * Math.min(1, dt * 5);
+          rx += (tx - rx) * Math.min(1, dt * 5);
+          g.rotation.y = ry;
+          g.rotation.x = rx;
           g.position.y = reduce ? 0 : Math.sin(t * 1.8) * 0.05;
           r.render(sc, cam);
         };
         loop();
-        cleanup = () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener("resize", size); r.dispose(); r.domElement.remove(); };
+        cleanup = () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener("resize", size); removeEventListener("pointermove", move); r.dispose(); r.domElement.remove(); };
       } catch { /* keep the picture */ }
     })();
     return () => { stop = true; cleanup(); };
   }, []);
   return (
-    <div className="hausi3d rv" ref={ref} role="img" aria-label="Hausi in 3D. Drag to turn it around.">
+    <div className="hausi3d rv" ref={ref} role="img" aria-label="Hausi in 3D, turning to follow your cursor">
       <img ref={fb} src="/img/hausi-wave.webp" alt="" />
-      <span className="tip mono">drag to spin Hausi</span>
+      <span className="tip mono">move your cursor, Hausi follows</span>
     </div>
   );
 }

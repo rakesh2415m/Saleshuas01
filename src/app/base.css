@@ -79,7 +79,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px 28px;padding-block:12p
 
 /* PEEK (GitHub-style) */
 .peek-zone{position:relative;height:clamp(150px,18vw,210px);margin-top:28px;width:100%;display:flex;justify-content:center}
-.peek{position:relative;width:clamp(220px,26vw,300px);height:100%;overflow:hidden;cursor:pointer}
+.peek{position:relative;width:clamp(220px,26vw,300px);height:100%;overflow:hidden}
 .peek canvas,.peek .peek-img{position:absolute;left:0;bottom:0;width:100%;height:100%}
 .peek .peek-img{object-fit:cover;object-position:50% 8%;transform:translateY(32%);transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
 .peek-hint{position:absolute;right:calc(50% - clamp(220px,26vw,300px)/2 - 120px);top:22%;font-size:12px;color:#A6A2CF;transform:rotate(-6deg);pointer-events:none}
@@ -247,7 +247,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px 28px;padding-block:12p
 .agent-top .txt{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:14px}
 .agent-top .txt p{color:#C9C6E6;margin:0;font-size:18px;max-width:52ch}
 .agent .eyebrow{color:#B7B0FF}
-.hausi3d{flex:0 1 340px;min-width:0;aspect-ratio:1;position:relative;cursor:grab}
+.hausi3d{flex:0 1 340px;min-width:0;aspect-ratio:1;position:relative}
 .hausi3d canvas,.hausi3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .hausi3d .tip{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:12px;color:#A6A2CF;white-space:nowrap}
 .acc{display:flex;gap:12px;min-height:400px}
