@@ -819,7 +819,54 @@ footer .social-row a{display:inline;padding:0}
 @media (max-width:860px){.phero .art{min-height:0}.phero .art img:not(.sm){width:140px}}
 @media (max-width:760px){.hausi3d{flex:none;width:72%}.peek-zone{height:120px}.peek{width:180px}.runner{width:96px;height:96px}.hausi3d{max-width:210px}.cta-stage{height:170px}.cta-stage .m{width:150px}.faq-head img{width:60px;height:60px}}
 .pix{cursor:default;touch-action:pan-y}.pix i.lit{transition:background .08s,opacity .08s}
-.logo img.lg{width:auto;height:22px;display:block}@keyframes shkt{0%,10%{opacity:0;transform:translate(-8px,10px)}35%{opacity:1;transform:translate(-8px,4px)}48%{transform:translate(-8px,4px)}72%{transform:translate(1px,-.6px)}82%,100%{opacity:1;transform:translate(0,0)}}@keyframes shkb{0%{opacity:0;transform:translate(-12px,0)}25%,100%{opacity:1;transform:translate(0,0)}}@keyframes shkw{0%,55%{opacity:0;transform:translate(-14px,0)}90%,100%{opacity:1;transform:translate(0,0)}}.logo .shlt{animation:shkt 1.6s cubic-bezier(.2,.8,.2,1) 1 both}.logo .shlb{animation:shkb 1.6s cubic-bezier(.2,.8,.2,1) 1 both}.logo .shlw{animation:shkw 1.6s cubic-bezier(.2,.8,.2,1) 1 both}@media (prefers-reduced-motion: reduce){.logo .shlt,.logo .shlb,.logo .shlw{animation:none;opacity:1;transform:none}}.logo svg.lg{width:auto;height:22px;display:block;overflow:visible}.no-intro .logo .shlt,.no-intro .logo .shlb,.no-intro .logo .shlw{animation:none}.logo .shlt path{transition:transform .24s cubic-bezier(.2,.8,.2,1)}.logo:hover .shlt path{transform:translate(12px,-6px)}.mn-logo img.lg{width:auto;height:22px;display:block}.ft-logo{display:block;height:24px;width:auto;margin-bottom:12px}</style>
+.logo img.lg{width:auto;height:22px;display:block}@keyframes shkt{0%,10%{opacity:0;transform:translate(-8px,10px)}35%{opacity:1;transform:translate(-8px,4px)}48%{transform:translate(-8px,4px)}72%{transform:translate(1px,-.6px)}82%,100%{opacity:1;transform:translate(0,0)}}@keyframes shkb{0%{opacity:0;transform:translate(-12px,0)}25%,100%{opacity:1;transform:translate(0,0)}}@keyframes shkw{0%,55%{opacity:0;transform:translate(-14px,0)}90%,100%{opacity:1;transform:translate(0,0)}}.logo .shlt{animation:shkt 1.6s cubic-bezier(.2,.8,.2,1) 1 both}.logo .shlb{animation:shkb 1.6s cubic-bezier(.2,.8,.2,1) 1 both}.logo .shlw{animation:shkw 1.6s cubic-bezier(.2,.8,.2,1) 1 both}@media (prefers-reduced-motion: reduce){.logo .shlt,.logo .shlb,.logo .shlw{animation:none;opacity:1;transform:none}}.logo svg.lg{width:auto;height:22px;display:block;overflow:visible}.no-intro .logo .shlt,.no-intro .logo .shlb,.no-intro .logo .shlw{animation:none}.logo .shlt path{transition:transform .24s cubic-bezier(.2,.8,.2,1)}.logo:hover .shlt path{transform:translate(12px,-6px)}.mn-logo img.lg{width:auto;height:22px;display:block}.ft-logo{display:block;height:24px;width:auto;margin-bottom:12px}
+/* ===== Corporate look (Dec 2026): light, calm, no glows or gradient text ===== */
+.hero,.walk{background:#F7F7FB;color:var(--ink)}
+.hero::before,.hero::after,.pricing::before,.agent::before,.cta::before{display:none}
+.hero .wrap{padding-block:clamp(56px,7vw,88px) 8px;gap:20px}
+.hero h1{color:var(--ink);font-size:clamp(40px,5.6vw,72px);line-height:1.03;letter-spacing:-.04em;max-width:16ch}
+.hero h1 .hl{color:var(--vio)}
+.hero p.sub{color:var(--ink-2)}
+.chip{background:#fff;border:1px solid var(--line);color:var(--ink);padding:6px 12px 6px 6px;font-weight:600}
+.chip .chip-new{background:var(--vio);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.chip b{background:transparent;color:var(--ink-2)}
+.offer .was{color:var(--ink-3)}.offer .per{color:var(--ink-2)}.offer .now{color:var(--ink)}
+.badge-off{transform:none;box-shadow:none;background:#FDECEF;color:#B4233F;border-radius:6px;padding:5px 10px;font-size:14px}
+.btn-vio{box-shadow:none}
+.hero .btn-ghost,.cta .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero-note{color:var(--ink-2)}.hero-note span::before{color:var(--vio)}
+.walk{background-image:none;border-bottom:1px solid var(--line)}
+.walk .wrap{padding-block:24px 56px}
+.app{box-shadow:0 24px 60px rgba(20,18,43,.10);border-left:1px solid var(--line)}
+.mock .float3d{animation:none}
+.ic,.ic img,.plan .pi{transition:none}
+.ic:hover,.plan:hover{transform:none}
+.partners{background-image:none}
+/* pricing: one calm dark band */
+.plan.pop{background:#1C1745;border:2px solid var(--vio);box-shadow:none}
+/* Hausi section: light */
+.agent{background:#F7F7FB;color:var(--ink)}
+.agent .eyebrow{color:var(--vio)}
+.agent-top .txt p,.credits{color:var(--ink-2)}.credits b{color:var(--ink)}
+.acc .ac{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.acc .ac.on{background:#fff;border:2px solid var(--vio);box-shadow:0 16px 40px rgba(20,18,43,.08)}
+.acc .ac .q{background:var(--mist);border:1px solid var(--line)}
+.acc .ac .a{background:#EEEDFD}
+/* FAQ and closing band */
+.faq-head{display:block}
+.cta{background:var(--night)}
+.cta .wrap{padding-block:96px}
+.cta .eyebrow{color:#B7B0FF}
+.cta h2{font-size:clamp(34px,4.6vw,56px);font-weight:700;max-width:20ch}
+.cta .hero-ctas{margin-top:6px}
+.cta .contact{margin-top:4px}
+.mock.m1,.mock.m2,.mock.m3{background:#F3F2FA;border:1px solid var(--line)}
+.m3 .chips2 span{background:#fff;color:var(--ink-2);border:1px solid var(--line)}
+.m3 .bub.hz{background:#fff;color:var(--ink);border:1px solid var(--line)}.m3 .bub.me{background:#EEEDFD;border:1px solid var(--line)}
+.acc{min-height:320px}
+@media (max-width:760px){.cta .wrap{padding-block:64px}}
+@media (max-width:760px){.hero .wrap{padding-block:40px 4px}.cta .wrap{padding-block:64px}}
+</style>
 <script>try{if(sessionStorage.sh_intro)document.documentElement.classList.add("no-intro");sessionStorage.sh_intro=1}catch(e){}</script>
 </head>
 <body>
@@ -851,29 +898,18 @@ footer .social-row a{display:inline;padding:0}
 <main id="top">
 <!-- HERO -->
 <section class="hero" aria-labelledby="hero-h">
-  <div class="floaty" data-depth="30" style="left:6%;top:16%"><img src="img/i3d-key.webp" alt=""></div>
-  <div class="floaty" data-depth="-24" style="right:7%;top:12%"><img src="img/i3d-coin.webp" alt="" style="animation-delay:-2s"></div>
-  <div class="floaty" data-depth="18" style="left:11%;top:58%;width:clamp(60px,7vw,110px)"><img src="img/i3d-calendar.webp" alt="" style="animation-delay:-1s"></div>
-  <div class="floaty" data-depth="-36" style="right:10%;top:56%"><img src="img/i3d-chat.webp" alt="" style="animation-delay:-3s"></div>
   <div class="wrap">
-    <a class="chip rv" href="#hausi"><img src="img/i3d-chat.webp" alt="">Meet Hausi, our new AI assistant<b>›</b></a>
-    <h1 id="hero-h" class="rv">Sell homes faster. <span class="grad">Hand over keys smoother.</span></h1>
+    <a class="chip rv" href="#hausi"><span class="chip-new">New</span>Hausi, the AI assistant for builder sales teams<b>›</b></a>
+    <h1 id="hero-h" class="rv">Sell homes faster. <span class="hl">Hand over keys smoother.</span></h1>
     <p class="sub rv">The Sales and Post-Sales CRM made for Indian real estate builders. Leads, site visits, bookings, KYC, demands and handover, all in one place.</p>
     <div class="offer rv"><span class="badge-off">−25%</span><span class="was">₹1,999</span><span class="now">₹1,499</span><span class="per">/ user / month</span></div>
     <div class="hero-ctas rv"><a class="btn btn-vio" href="demo.html">Book a free demo</a><a class="btn btn-ghost" href="#pricing">Compare plans</a></div>
     <div class="hero-note rv"><span>500 free Hausi AI credits</span><span>Data stored in India</span><span>Unlimited partner logins</span></div>
-    <div class="peek-zone">
-      <div class="peek" id="peek" role="img" aria-label="Hausi, the Saleshaus house mascot, peeking up and following your cursor">
-        <img class="peek-img" src="img/hausi-wave.webp" alt="">
-      </div>
-    </div>
   </div>
-  <div class="rainbow"></div>
 </section>
 
 <!-- WALKTHROUGH -->
 <section class="walk" aria-label="Product walkthrough">
-  <span class="pixels-corner" style="left:var(--gutter-l)"></span><span class="pixels-corner" style="right:calc(var(--gutter-r) + 10px)"></span>
   <div class="wrap">
     <div class="app" aria-live="polite">
       <aside class="app-side" aria-hidden="true">
@@ -894,11 +930,6 @@ footer .social-row a{display:inline;padding:0}
   </div>
 </section>
 
-<!-- TICKER -->
-<div class="ticker" id="ticker">
-  <div class="ticker-row" id="tickRow"></div>
-  <button class="tick-pause" type="button" id="tickPause" aria-label="Pause the activity strip">❚❚</button>
-</div>
 
 <!-- PRICING -->
 <section class="pricing" id="pricing" aria-labelledby="price-h">
@@ -1054,12 +1085,6 @@ footer .social-row a{display:inline;padding:0}
   </div>
 </section>
 
-<!-- PIXEL RUN -->
-<div class="runband" id="runband" aria-hidden="true">
-  <span class="cap mono">▍from enquiry to keys</span>
-  <div class="clip"><div class="pix" id="pix"></div>
-  <div class="runner" id="runner"><img src="img/hausi-run.webp" alt=""></div></div>
-</div>
 
 <!-- HAUSI AGENT -->
 <section class="agent" id="hausi" aria-labelledby="hausi-h">
@@ -1071,22 +1096,16 @@ footer .social-row a{display:inline;padding:0}
         <p class="rv">Hausi works for your team in your language. You buy credits only for what you use, and every builder starts with 500 free.</p>
         <div class="credits rv"><span><b>500</b> free credits</span><span><b>Credit-based</b>, no surprise bills</span><span><b>No access</b> to customer documents</span></div>
       </div>
-      <div class="hausi3d rv" id="hausi3d" role="img" aria-label="Hausi in 3D, turning to follow your cursor">
-        <img src="img/hausi-wave.webp" alt="" id="h3dFallback">
-        <span class="tip mono">move your cursor, Hausi follows</span>
-      </div>
     </div>
     <div class="acc" id="acc">
-      <div class="ac on" tabindex="0" role="button" aria-expanded="true"><h4>Listens on calls</h4><div class="body"><div class="q">How did my call with Arjun go?</div><div class="a"><img src="img/i3d-house.webp" alt="">Score 82. He liked Tower B but asked about parking twice. Next step: send the parking plan today.</div></div><img class="pose" src="img/hausi-call.webp" alt=""></div>
-      <div class="ac" tabindex="0" role="button" aria-expanded="false"><h4>Drafts messages</h4><div class="body"><div class="q">Write a polite payment reminder for Slab 4.</div><div class="a"><img src="img/i3d-house.webp" alt="">Done, in English and Hindi. Want me to add the due amount and bank details?</div></div><img class="pose" src="img/hausi-thumbs.webp" alt=""></div>
-      <div class="ac" tabindex="0" role="button" aria-expanded="false"><h4>Answers buyers</h4><div class="body"><div class="q">How far is the nearest metro from the project?</div><div class="a"><img src="img/i3d-house.webp" alt="">I'll check the distance and nearby schools and hospitals, then share them with the buyer.</div></div><img class="pose" src="img/hausi-shrug.webp" alt=""></div>
-      <div class="ac" tabindex="0" role="button" aria-expanded="false"><h4>Builds reports</h4><div class="body"><div class="q">Show bookings by source this month.</div><div class="a"><img src="img/i3d-house.webp" alt="">Here's the chart. Channel partners brought the most bookings. Save it to your dashboard?</div></div><img class="pose" src="img/hausi-celebrate.webp" alt=""></div>
+      <div class="ac on" tabindex="0" role="button" aria-expanded="true"><h4>Listens on calls</h4><div class="body"><div class="q">How did my call with Arjun go?</div><div class="a"><img src="img/i3d-house.webp" alt="">Score 82. He liked Tower B but asked about parking twice. Next step: send the parking plan today.</div></div></div>
+      <div class="ac" tabindex="0" role="button" aria-expanded="false"><h4>Drafts messages</h4><div class="body"><div class="q">Write a polite payment reminder for Slab 4.</div><div class="a"><img src="img/i3d-house.webp" alt="">Done, in English and Hindi. Want me to add the due amount and bank details?</div></div></div>
+      <div class="ac" tabindex="0" role="button" aria-expanded="false"><h4>Answers buyers</h4><div class="body"><div class="q">How far is the nearest metro from the project?</div><div class="a"><img src="img/i3d-house.webp" alt="">I'll check the distance and nearby schools and hospitals, then share them with the buyer.</div></div></div>
+      <div class="ac" tabindex="0" role="button" aria-expanded="false"><h4>Builds reports</h4><div class="body"><div class="q">Show bookings by source this month.</div><div class="a"><img src="img/i3d-house.webp" alt="">Here's the chart. Channel partners brought the most bookings. Save it to your dashboard?</div></div></div>
     </div>
   </div>
 </section>
 
-<!-- ROLES MARQUEE -->
-<div class="roles" aria-label="Teams that use Saleshaus"><div class="row" id="roles"></div></div>
 
 <!-- 3D ICON GRID -->
 <section class="icons" aria-labelledby="ic-h">
@@ -1106,7 +1125,7 @@ footer .social-row a{display:inline;padding:0}
 <!-- FAQ -->
 <section class="faq" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
-    <div class="faq-head"><img src="img/hausi-shrug.webp" alt=""><div><span class="eyebrow">Help</span><h2 id="faq-h" class="h2" style="font-size:clamp(30px,4vw,46px)">Questions? Hausi has answers.</h2></div></div>
+    <div class="faq-head"><div><span class="eyebrow">Help</span><h2 id="faq-h" class="h2" style="font-size:clamp(30px,4vw,46px)">Frequently asked questions</h2></div></div>
     <details id="faq-buy"><summary>Can we buy only the Post-Sales CRM?</summary><p>Yes. Close and Keys are sold separately, and you can add the other one any time.</p></details>
     <details id="faq-price"><summary>How long is the founding price locked?</summary><p>For 2 years from your start date, for the first 10 builders.</p></details>
     <details id="faq-data"><summary>Where is our data stored?</summary><p>In India, on AWS in Mumbai, with encrypted backups in Hyderabad.</p></details>
@@ -1119,17 +1138,11 @@ footer .social-row a{display:inline;padding:0}
 <!-- CTA -->
 <section class="cta" id="demo" aria-labelledby="demo-h">
   <div class="wrap">
-    <span class="eyebrow" style="color:#B7B0FF">Free 30-minute demo</span>
-    <h2 id="demo-h">Your next project, sold out.</h2>
-    <p>We'll show you Saleshaus with your own projects and inventory.</p>
+    <span class="eyebrow">Free 30-minute demo</span>
+    <h2 id="demo-h">See Saleshaus with your own projects.</h2>
+    <p>A free 30-minute demo with your inventory, your team and your questions.</p>
+    <div class="hero-ctas"><a class="btn btn-vio" href="demo.html">Book a free demo</a><a class="btn btn-ghost" href="pricing.html">See pricing</a></div>
     <div class="contact"><span class="addr" id="addr">[YOUR EMAIL]</span><button class="btn btn-white" type="button" id="copyBtn">Copy email</button></div>
-    <div class="cta-stage" aria-hidden="true">
-      <div class="o" style="left:6%;top:30%"><img src="img/i3d-key.webp" alt=""></div>
-      <div class="o" style="left:22%;top:0"><img src="img/i3d-calendar.webp" alt="" style="animation-delay:-1s"></div>
-      <div class="o" style="right:22%;top:2%"><img src="img/i3d-doc.webp" alt="" style="animation-delay:-2s"></div>
-      <div class="o" style="right:6%;top:34%"><img src="img/i3d-coin.webp" alt="" style="animation-delay:-3s"></div>
-      <img class="m" src="img/hausi-celebrate.webp" alt="">
-    </div>
   </div>
 </section>
 </main>
@@ -1151,7 +1164,6 @@ footer .social-row a{display:inline;padding:0}
 </div>
 
 <script src="assets/nav.js?v=2214241b"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script>
 document.documentElement.classList.add('js');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1161,10 +1173,6 @@ const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.ta
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
 setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),60);
 
-/* hero parallax */
-const floaties=[...document.querySelectorAll('.floaty')];
-let mx=0,my=0;
-addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(!reduce)floaties.forEach(f=>{const d=+f.dataset.depth;f.style.transform=`translate(${mx*d}px,${my*d}px)`})},{passive:true});
 
 /* walkthrough */
 const steps=[
@@ -1190,19 +1198,7 @@ function setPause(p){paused=p;stepWrap.classList.toggle('paused',p);wp.textConte
 wp.addEventListener('click',()=>setPause(!paused));
 show(0);if(reduce)setPause(true);
 
-/* ticker */
-const tk=[
- ['i3d-calendar','Site visit booked','Tower B · example'],['stat','2-in-1','Sales + Post-Sales CRM'],['i3d-doc','Agreement e-signed','Unit B-1204 · example'],
- ['i3d-coin','Demand letter sent','Slab 4 · example'],['stat','500','free Hausi AI credits'],['i3d-people','New partner lead','Channel partner · example'],
- ['i3d-key','Keys handed over','Unit A-0902 · example'],['stat','25%','founding discount'],['i3d-chat','Follow-up drafted','In Hinglish · example'],['stat','🇮🇳','data stored in India']];
-const tkHTML=tk.map(([i,a,b])=>i==='stat'?`<div class="tk stat"><b>${a}</b><small>${b}</small></div>`:`<div class="tk"><b><img src="img/${i}.webp" alt="">${a}</b><small>${b}</small></div>`).join('');
-document.getElementById('tickRow').innerHTML=tkHTML+tkHTML;
-const tkEl=document.getElementById('ticker'),tp=document.getElementById('tickPause');
-tp.addEventListener('click',()=>{const p=tkEl.classList.toggle('paused');tp.textContent=p?'▶':'❚❚';tp.setAttribute('aria-label',p?'Play the activity strip':'Pause the activity strip')});
 
-/* roles marquee */
-const roles=['Pre-sales','Sales','Channel partners','Site team','CRM team','Accounts','Legal','Owners'];
-const rh=roles.map(r=>`<span>${r}</span>`).join('');document.getElementById('roles').innerHTML=rh+rh;
 
 /* billing toggle */
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
@@ -1224,29 +1220,11 @@ const tEl=document.getElementById('typeOut');let ti=0,typing=false;
 function typeLoop(){if(ti<=typeTxt.length){tEl.textContent=typeTxt.slice(0,ti++);setTimeout(typeLoop,32)}else setTimeout(()=>{ti=0;typeLoop()},3200)}
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!typing){typing=true;if(reduce)tEl.textContent=typeTxt;else typeLoop();o.disconnect()}}).observe(document.getElementById('chatMock'));
 
-/* pixel run */
-const pix=document.getElementById('pix'),band=document.getElementById('runband'),runner=document.getElementById('runner');
-const cols=innerWidth<700?20:48,rows=8;pix.style.setProperty('--cols',cols);
-const cells=[];for(let i=0;i<cols*rows;i++){const c=document.createElement('i');const r=Math.random();if(r<.12)c.classList.add('dim');pix.appendChild(c);cells.push(c)}
-const pal=['#5B4FE9','#8F86F5','#C9C4FA','#E3E0FD'];
-let runT0=null,running=false,lastCol=-1;
-function runFrame(t){if(!runT0)runT0=t;const W=band.clientWidth,p=Math.min(1,(t-runT0)/6500),x=-180+p*(W+360);runner.style.transform=`translateX(${x}px)`;
- const col=Math.floor((x+70)/W*cols);if(col!==lastCol){lastCol=col;for(let r=2;r<rows;r++){const cc=col-1;if(cc<0||cc>=cols)continue;if(Math.random()<.32){const c=cells[r*cols+cc];c.classList.add('lit');c.style.background=pal[(Math.random()*pal.length)|0];setTimeout(()=>{c.classList.remove('lit');c.style.background=''},700+Math.random()*600)}}}
- if(p<1)requestAnimationFrame(runFrame);else{running=false;lastCol=-1}}
-new IntersectionObserver(es=>{if(es[0].isIntersecting&&!running&&!reduce){running=true;runT0=null;requestAnimationFrame(runFrame)}},{threshold:.6}).observe(band);
-/* pixels follow the mouse, like github.com: the cell under the pointer lights up, neighbours flicker, all fade out */
-function lightCell(c,ms,col){if(!c)return;c.classList.add('lit');c.style.background=col||pal[(Math.random()*pal.length)|0];clearTimeout(c._t);c._t=setTimeout(()=>{c.classList.remove('lit');c.style.background=''},ms)}
-let lastCell=-1;
-pix.addEventListener('pointermove',e=>{const b=pix.getBoundingClientRect();const cx=Math.floor((e.clientX-b.left)/b.width*cols),cy=Math.floor((e.clientY-b.top)/b.height*rows);
- if(cx<0||cy<0||cx>=cols||cy>=rows)return;const id=cy*cols+cx;if(id===lastCell)return;lastCell=id;
- lightCell(cells[id],900,pal[0]);
- for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){if(!dx&&!dy)continue;const x=cx+dx,y=cy+dy;if(x<0||y<0||x>=cols||y>=rows)continue;const d=Math.max(Math.abs(dx),Math.abs(dy));if(Math.random()<(d===1?.45:.18))lightCell(cells[y*cols+x],500+Math.random()*700,pal[d===1?1+((Math.random()*2)|0):3])}});
-pix.addEventListener('pointerleave',()=>{lastCell=-1});
 
 /* accordion */
 const acs=[...document.querySelectorAll('.ac')];let ai=0,aTimer;
-function openAc(i){ai=i;acs.forEach((a,j)=>{a.classList.toggle('on',j===i);a.setAttribute('aria-expanded',j===i)});clearTimeout(aTimer);if(!reduce)aTimer=setTimeout(()=>openAc((ai+1)%acs.length),6000)}
-acs.forEach((a,i)=>{a.addEventListener('click',()=>openAc(i));a.addEventListener('mouseenter',()=>openAc(i));a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAc(i)}})});
+function openAc(i){ai=i;acs.forEach((a,j)=>{a.classList.toggle('on',j===i);a.setAttribute('aria-expanded',j===i)});}
+acs.forEach((a,i)=>{a.addEventListener('click',()=>openAc(i));a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAc(i)}})});
 openAc(0);
 
 /* copy */
@@ -1290,86 +1268,8 @@ fab.addEventListener('click',e=>{e.stopPropagation();const o=!askbar.classList.c
 askMenu.addEventListener('click',()=>{askbar.classList.remove('sheet');fab.setAttribute('aria-expanded','false')});
 document.addEventListener('click',e=>{if(!askbar.contains(e.target)&&!fab.contains(e.target)&&askbar.classList.contains('sheet')){askbar.classList.remove('sheet');askMenu.hidden=true}});
 
-/* sparks on peek click (works with or without 3D) */
-const sparkImgs=['i3d-key','i3d-coin','i3d-chat','i3d-calendar','i3d-house','i3d-doc'];
-window.burst=(x,y)=>{if(reduce)return;for(let i=0;i<7;i++){const s=document.createElement('img');s.src='img/'+sparkImgs[i%sparkImgs.length]+'.webp';s.className='spark';s.alt='';document.body.appendChild(s);
- const a=-Math.PI/2+(Math.random()-.5)*2.2,d=110+Math.random()*120;s.animate([{transform:`translate(${x-22}px,${y-22}px) scale(.3)`,opacity:1},{transform:`translate(${x-22+Math.cos(a)*d}px,${y-22+Math.sin(a)*d}px) scale(1) rotate(${(Math.random()-.5)*90}deg)`,opacity:1,offset:.7},{transform:`translate(${x-22+Math.cos(a)*d}px,${y+40+Math.sin(a)*d}px) scale(.8)`,opacity:0}],{duration:1300,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove()}};
-const peekEl=document.getElementById('peek');
-/* fallback peek image follows a little */
-const pimg=peekEl.querySelector('.peek-img');
-new IntersectionObserver(es=>{if(es[0].isIntersecting)pimg.style.transform='translateY(20%)'},{threshold:.3}).observe(peekEl);
 </script>
 
-<script type="module">
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let buf;
-try{
-  const txt=await (await fetch('hausi-model.txt')).text();
-  const bin=atob(txt.trim());const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);buf=u.buffer;
-}catch(e){console.warn('model not loaded',e)}
-if(buf){
-  const gltf=await new Promise((res,rej)=>new GLTFLoader().parse(buf,'',res,rej));
-  const base=gltf.scene;
-  /* no blush cheeks: hide the coral discs */
-  base.traverse(o=>{if(o.isMesh&&o.material&&o.material.color){const c=o.material.color;if(c.r>0.9&&c.g<0.45&&c.b<0.35)o.visible=false}});
-  function makeRenderer(el){
-    const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
-    r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=0.85;
-    el.appendChild(r.domElement);return r;
-  }
-  function makeScene(r){
-    const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
-    const d=new THREE.DirectionalLight('#ffffff',1.4);d.position.set(2,4,3);sc.add(d);sc.add(new THREE.HemisphereLight('#ffffff','#7a70f0',.5));return sc;
-  }
-  /* PEEK */
-  const peek=document.getElementById('peek');
-  {
-    const r=makeRenderer(peek);const sc=makeScene(r);
-    const pivot=new THREE.Group();const m=base.clone(true);m.position.set(0.1,0,0);pivot.add(m);
-    const holder=new THREE.Group();holder.add(pivot);sc.add(holder);
-    const cam=new THREE.PerspectiveCamera(24,1,0.1,50);
-    function size(){const w=peek.clientWidth,h=peek.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;
-      const vis=0.98;const dist=(vis/2)/Math.tan(THREE.MathUtils.degToRad(cam.fov/2));cam.position.set(0,0.74,dist);cam.lookAt(0,0.74,0);cam.updateProjectionMatrix()}
-    size();addEventListener('resize',size);
-    peek.querySelector('.peek-img').remove();
-    let rise=reduce?1:0,riseT=reduce?1:0,tx=0,ty=0,rx=0,ry=0,visible=false;
-    new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)riseT=1}).observe(peek);
-    addEventListener('pointermove',e=>{const b=peek.getBoundingClientRect();const cx=b.left+b.width/2,cy=b.top+b.height*.4;
-      ty=THREE.MathUtils.clamp((e.clientX-cx)/innerWidth*2.2,-0.9,0.9);tx=THREE.MathUtils.clamp((e.clientY-cy)/innerHeight*1.2,-0.35,0.45)},{passive:true});
-    let lastMove=-10;addEventListener('pointermove',()=>{lastMove=performance.now()/1000},{passive:true});
-    const clock=new THREE.Clock();
-    (function loop(){requestAnimationFrame(loop);if(!visible)return;const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
-      if(!reduce&&performance.now()/1000-lastMove>2.5){ty=Math.sin(t*0.7)*0.55;tx=Math.sin(t*0.45)*0.12}
-      rise+=(riseT-rise)*Math.min(1,dt*3);ry+=(ty-ry)*Math.min(1,dt*5);rx+=(tx-rx)*Math.min(1,dt*5);
-      holder.position.y=-0.9*(1-rise)+(reduce?0:Math.sin(t*1.6)*0.015);
-      pivot.rotation.y=ry;pivot.rotation.x=rx;pivot.rotation.z=(reduce?0:Math.sin(t*1.1)*0.03)-ry*0.06;
-      r.render(sc,cam)})();
-  }
-  /* SPIN viewer */
-  const box=document.getElementById('hausi3d');
-  {
-    const r=makeRenderer(box);const sc=makeScene(r);
-    const m=base.clone(true);const bb=new THREE.Box3().setFromObject(m);const c=bb.getCenter(new THREE.Vector3());m.position.sub(c);
-    const g=new THREE.Group();g.add(m);sc.add(g);
-    const sh=new THREE.Mesh(new THREE.CircleGeometry(0.55,48),new THREE.MeshBasicMaterial({color:'#000',transparent:true,opacity:.28}));sh.rotation.x=-Math.PI/2;sh.position.y=bb.min.y-c.y-0.005;sh.scale.set(1,.55,1);sc.add(sh);
-    const cam=new THREE.PerspectiveCamera(30,1,0.1,50);cam.position.set(0,0.25,4.1);cam.lookAt(0,0,0);
-    function size(){const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-    size();addEventListener('resize',size);document.getElementById('h3dFallback').remove();
-    let ty=0.3,tx=0,ry=0.3,rx=0,visible=false,lastMove=-10;
-    new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(box);
-    addEventListener('pointermove',e=>{const b=box.getBoundingClientRect();const cx=b.left+b.width/2,cy=b.top+b.height/2;
-      ty=THREE.MathUtils.clamp((e.clientX-cx)/innerWidth*2.4,-0.85,0.85);tx=THREE.MathUtils.clamp((e.clientY-cy)/innerHeight*1.2,-0.3,0.35);lastMove=performance.now()/1000},{passive:true});
-    const clock=new THREE.Clock();
-    (function loop(){requestAnimationFrame(loop);if(!visible)return;const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
-      if(!reduce&&performance.now()/1000-lastMove>2.5){ty=Math.sin(t*0.6)*0.5;tx=Math.sin(t*0.4)*0.1}
-      ry+=(ty-ry)*Math.min(1,dt*5);rx+=(tx-rx)*Math.min(1,dt*5);
-      g.rotation.y=ry;g.rotation.x=rx;g.position.y=reduce?0:Math.sin(t*1.8)*0.05;r.render(sc,cam)})();
-  }
-}
-</script>
 <script src="assets/agent.js?v=b3dbac414c63e322"></script>
 </body>
 </html>
