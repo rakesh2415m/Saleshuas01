@@ -828,62 +828,6 @@ footer .social-row a{display:inline;padding:0}
 .mock.m1{background:#ECEBFD}.mock.m2{background:#FDF1EA}.mock.m3{background:#1C1745}
 .acc .ac.on{background:#4F43DF}
 .askbar .bar{background:#fff;background-image:none;border:2px solid var(--vio)}
-
-/* ===== Hostinger-style hero, pricing cards and feature panels (Dec 2026) ===== */
-.hero.hz2 .wrap.hh-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(24px,4vw,64px);text-align:left;padding-block:clamp(48px,6vw,88px)}
-.hh-txt{display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0}
-.hh-ey{margin:0;color:#B7B0FF;font-size:clamp(22px,2.4vw,32px);font-weight:600;letter-spacing:-.02em}
-.hero.hz2 h1{font-size:clamp(38px,4.6vw,62px);line-height:1.05;font-weight:700;letter-spacing:-.035em;max-width:17ch;margin:-8px 0 0}
-.hh-ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;color:#DEDBF5;font-size:17px}
-.hh-ticks li{display:flex;gap:10px;align-items:flex-start}
-.hh-ticks li::before{content:"✓";color:#9C93FF;font-weight:800;flex:none}
-.hero.hz2 .offer{justify-content:flex-start;gap:10px;align-items:center}
-.hero.hz2 .offer .from{color:#C9C6E6;font-size:18px}
-.hero.hz2 .offer .was{font-size:18px}
-.hh-price{display:inline-flex;align-items:baseline;gap:2px;background:#FF5C7A;color:#fff;font-weight:800;font-size:22px;padding:6px 14px;border-radius:10px;letter-spacing:-.01em}
-.hh-price small{font-size:14px;font-weight:600}
-.hero.hz2 .hero-ctas{justify-content:flex-start}
-.hh-btn{background:#fff;color:var(--night);border:0;min-width:200px;font-weight:700}
-.hh-btn:hover{background:#EEEDFD;color:var(--night)}
-.hero.hz2 .hero-note{justify-content:flex-start}
-.hh-vis{position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:end;display:flex;align-items:flex-end;justify-content:center}
-.hh-star{position:absolute;inset:6%;background:#5B4FE9;clip-path:polygon(50.0% 0.0%,60.6% 10.4%,75.0% 6.7%,79.0% 21.0%,93.3% 25.0%,89.6% 39.4%,100.0% 50.0%,89.6% 60.6%,93.3% 75.0%,79.0% 79.0%,75.0% 93.3%,60.6% 89.6%,50.0% 100.0%,39.4% 89.6%,25.0% 93.3%,21.0% 79.0%,6.7% 75.0%,10.4% 60.6%,0.0% 50.0%,10.4% 39.4%,6.7% 25.0%,21.0% 21.0%,25.0% 6.7%,39.4% 10.4%)}
-.hh-vis .floaty{width:clamp(70px,8vw,120px);z-index:2}
-.hh-vis .peek-zone{position:relative;z-index:1;margin:0;height:62%;width:auto}
-.hh-vis .peek{width:clamp(240px,26vw,340px)}
-.hh-vis .peek .peek-img{transform:none;object-position:50% 0}
-@media (max-width:980px){
-  .hero.hz2 .wrap.hh-grid{grid-template-columns:minmax(0,1fr);padding-block:36px 0}
-  .hh-vis{max-width:420px;justify-self:center;margin-top:8px}
-}
-@media (max-width:760px){.hh-ey{font-size:20px}.hh-ticks{font-size:16px}.hh-price{font-size:19px}.hh-vis{max-width:340px}}
-
-/* pricing cards */
-.plan{background:#17142E;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px 24px;gap:12px}
-.plan .pi{display:none}
-.plan .off{background:#FF5C7A;color:#fff;border-radius:999px;font-weight:700;padding:5px 11px}
-.plan.pop .off{background:#FF5C7A}
-.plan h3{font-size:22px;font-weight:700;padding-right:110px}
-.plan .price{font-size:44px;font-weight:700}
-.plan .btn{border-radius:12px;min-height:50px;font-size:16px}
-.plan .btn-line{background:transparent;color:#fff;border:1.5px solid #fff}
-.plan .btn-line:hover{background:#fff;color:var(--night)}
-.plan ul{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;margin-top:8px}
-.plan li::before{color:#3DD68C}
-.plan.pop{background:#25204A;border:1px solid rgba(183,176,255,.45);transform:none}
-.plan .why{background:#1B1736}
-.plan:hover{transform:none}
-
-/* feature panels */
-.block{background:#F4F4F6;border-radius:24px;overflow:hidden;gap:0;padding-block:0;margin-block:28px;align-items:stretch}
-.block .mock{border-radius:0;min-height:460px;display:flex;align-items:center;justify-content:center}
-.mock.m1,.mock.m2{background:#5B4FE9}
-.mock.m3{background:#2A1F9A}
-.block .txt{padding:clamp(28px,4vw,56px);justify-content:center}
-.block h3{font-weight:600}
-.block li img{display:none}
-.block li::before{content:"✓";color:#16A34A;font-weight:800;flex:none}
-@media (max-width:860px){.block .mock{min-height:360px}}
 </style>
 <script>try{if(sessionStorage.sh_intro)document.documentElement.classList.add("no-intro");sessionStorage.sh_intro=1}catch(e){}</script>
 </head>
@@ -915,31 +859,21 @@ footer .social-row a{display:inline;padding:0}
 
 <main id="top">
 <!-- HERO -->
-<section class="hero hz2" aria-labelledby="hero-h">
-  <div class="wrap hh-grid">
-    <div class="hh-txt">
-      <a class="chip rv" href="#hausi"><img src="img/i3d-chat.webp" alt="">Meet Hausi, our new AI assistant<b>›</b></a>
-      <p class="hh-ey rv">Founding builder offer: 25% off</p>
-      <h1 id="hero-h" class="rv">Sell homes faster. <span class="grad">Hand over keys smoother.</span></h1>
-      <ul class="hh-ticks rv">
-        <li>Leads, site visits, inventory and bookings in one place</li>
-        <li>KYC, demand letters and handover for your CRM team</li>
-        <li>Hausi AI drafts messages and builds reports for you</li>
-      </ul>
-      <div class="offer rv"><span class="from">From</span><span class="was">₹1,999</span><span class="hh-price">₹1,499<small>/user/mo</small></span></div>
-      <div class="hero-ctas rv"><a class="btn hh-btn" href="demo.html">Book a free demo</a><a class="btn btn-ghost" href="#pricing">Compare plans</a></div>
-      <div class="hero-note rv"><span>Data stored in India</span><span>500 free Hausi AI credits</span><span>Unlimited partner logins</span></div>
-    </div>
-    <div class="hh-vis" aria-hidden="true">
-      <div class="hh-star"></div>
-      <div class="floaty" data-depth="22" style="left:2%;top:10%"><img src="img/i3d-key.webp" alt=""></div>
-      <div class="floaty" data-depth="-18" style="right:0;top:4%"><img src="img/i3d-coin.webp" alt="" style="animation-delay:-2s"></div>
-      <div class="floaty" data-depth="14" style="left:0;top:58%"><img src="img/i3d-calendar.webp" alt="" style="animation-delay:-1s"></div>
-      <div class="floaty" data-depth="-26" style="right:2%;top:56%"><img src="img/i3d-chat.webp" alt="" style="animation-delay:-3s"></div>
-      <div class="peek-zone">
-        <div class="peek" id="peek" role="img" aria-label="Hausi, the Saleshaus house mascot, peeking up and following your cursor">
-          <img class="peek-img" src="img/hausi-wave.webp" alt="">
-        </div>
+<section class="hero" aria-labelledby="hero-h">
+  <div class="floaty" data-depth="30" style="left:6%;top:16%"><img src="img/i3d-key.webp" alt=""></div>
+  <div class="floaty" data-depth="-24" style="right:7%;top:12%"><img src="img/i3d-coin.webp" alt="" style="animation-delay:-2s"></div>
+  <div class="floaty" data-depth="18" style="left:11%;top:58%;width:clamp(60px,7vw,110px)"><img src="img/i3d-calendar.webp" alt="" style="animation-delay:-1s"></div>
+  <div class="floaty" data-depth="-36" style="right:10%;top:56%"><img src="img/i3d-chat.webp" alt="" style="animation-delay:-3s"></div>
+  <div class="wrap">
+    <a class="chip rv" href="#hausi"><img src="img/i3d-chat.webp" alt="">Meet Hausi, our new AI assistant<b>›</b></a>
+    <h1 id="hero-h" class="rv">Sell homes faster. <span class="grad">Hand over keys smoother.</span></h1>
+    <p class="sub rv">The Sales and Post-Sales CRM made for Indian real estate builders. Leads, site visits, bookings, KYC, demands and handover, all in one place.</p>
+    <div class="offer rv"><span class="badge-off">−25%</span><span class="was">₹1,999</span><span class="now">₹1,499</span><span class="per">/ user / month</span></div>
+    <div class="hero-ctas rv"><a class="btn btn-vio" href="demo.html">Book a free demo</a><a class="btn btn-ghost" href="#pricing">Compare plans</a></div>
+    <div class="hero-note rv"><span>500 free Hausi AI credits</span><span>Data stored in India</span><span>Unlimited partner logins</span></div>
+    <div class="peek-zone">
+      <div class="peek" id="peek" role="img" aria-label="Hausi, the Saleshaus house mascot, peeking up and following your cursor">
+        <img class="peek-img" src="img/hausi-wave.webp" alt="">
       </div>
     </div>
   </div>
