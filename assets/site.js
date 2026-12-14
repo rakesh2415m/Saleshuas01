@@ -1,17 +1,18 @@
 /* Saleshaus website: shared script for the inner pages */
 (function () {
   /* ---- Settings: change these two lines when ready ---- */
-  var CONTACT_EMAIL = "[YOUR EMAIL]";      // where form details go when no form service is set
+  var CONTACT_EMAIL = "sales@saleshauscrm.com";                  // where form details go when no form service is set
   var FORM_ENDPOINT = "";                  // e.g. "https://formsubmit.co/ajax/you@yourdomain.com" to receive forms by email
 
   var PRICES = {
     founding: { close: 1499, keys: 1499, both: 2299, cp: 3499 },
     tiers: [
-      { min: 5, max: 19, close: 1999, keys: 1999, both: 2999 },
+      { min: 8, max: 19, close: 1999, keys: 1999, both: 2999 },
       { min: 20, max: 49, close: 1799, keys: 1799, both: 2699 },
       { min: 50, max: 1e9, close: 1599, keys: 1599, both: 2399 }
     ],
-    cp: 4999, onboarding: 24999, yearlyMonths: 10, quarterOff: 0.05, min: { close: 5, keys: 3, both: 5 }
+    cp: 4999, onboarding: 24999, yearlyMonths: 10, quarterOff: 0.05,
+    min: 8 // paid users in total, across Close, Keys and administrators in both
   };
 
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -54,7 +55,7 @@
   if (acs.length) openAc(0);
 
   /* ---- pricing: switches, plan cards and calculator ---- */
-  var state = { founding: true, cycle: "m", plan: "close", users: 15, cp: true };
+  var state = { founding: true, cycle: "m", plan: "close", users: 15, mix: { close: 10, keys: 4, both: 1 }, cp: true };
   // price per user-month after the billing discount, and months on one bill
   function eff(n) { return state.cycle === "y" ? n * PRICES.yearlyMonths / 12 : state.cycle === "q" ? n * (1 - PRICES.quarterOff) : n; }
   function months() { return state.cycle === "y" ? 12 : state.cycle === "q" ? 3 : 1; }
@@ -72,40 +73,50 @@
   function renderCards() {
     cards.forEach(function (c, i) {
       var k = ORDER[i]; if (!k) return;
-      var base = state.founding ? PRICES.founding[k] : PRICES.tiers[0][k];
+      // With both CRMs, people still pay for the one they use; only administrators pay the Close + Keys rate
+      var table = state.founding ? PRICES.founding : PRICES.tiers[0], base = k === "both" ? table.close : table[k];
+      var admin = $(".bill.both b", c); if (admin) admin.textContent = inr(eff(table.both));
       var shown = eff(base);
       var price = $(".price", c); if (price) price.firstChild.nodeValue = inr(shown);
       var was = $(".was", c); if (was) was.style.visibility = state.founding ? "visible" : "hidden";
       var off = $(".off", c); if (off) off.style.visibility = state.founding ? "visible" : "hidden";
-      var bill = $(".bill", c);
+      var bill = $(".bill:not(.both)", c);
       if (bill) bill.textContent = (state.cycle === "y" ? "Billed " + inr(base * PRICES.yearlyMonths) + " per user a year." : state.cycle === "q" ? "Billed " + inr(eff(base) * 3) + " per user every 3 months." : "Billed monthly.") +
-        (state.founding ? " Founding price, locked for 2 years." : " For 5–19 users; less for bigger teams.") + " Min " + PRICES.min[k] + " users.";
+        (state.founding ? " Founding price, locked for 2 years." : " For 8–19 users; less for bigger teams.") + " Min " + PRICES.min + " users" + (k === "both" ? " in all." : ".");
     });
   }
   var calc = $(".calc");
   var LABEL = { close: "Close", both: "Close + Keys", keys: "Keys" };
   function renderCalc() {
     if (!calc) return;
-    var min = PRICES.min[state.plan], billed = Math.max(state.users, min), t = tierFor(billed);
-    var per = state.founding ? PRICES.founding[state.plan] : t[state.plan];
-    var seats = billed * per, cp = state.cp ? (state.founding ? PRICES.founding.cp : PRICES.cp) : 0, monthly = seats + cp, mo = months();
-    var bill = eff(monthly) * mo, seatsBill = eff(seats) * mo, cpBill = eff(cp) * mo;
+    var both = state.plan === "both", s = { close: 0, keys: 0, both: 0 };
+    if (both) s = { close: state.mix.close, keys: state.mix.keys, both: state.mix.both }; else s[state.plan] = state.users;
+    // a team below the minimum pays for the missing users on the plan most of them use
+    var users = s.close + s.keys + s.both, added = Math.max(0, PRICES.min - users);
+    s[s.keys > s.close ? "keys" : "close"] += added;
+    var t = tierFor(users + added), table = state.founding ? PRICES.founding : t, seats = s.close * table.close + s.keys * table.keys + s.both * table.both, cp = state.cp ? (state.founding ? PRICES.founding.cp : PRICES.cp) : 0, monthly = seats + cp, mo = months();
+    var bill = eff(monthly) * mo, cpBill = eff(cp) * mo;
     var onb = state.founding || state.cycle === "y" ? 0 : PRICES.onboarding;
     var NAME = { m: "monthly", q: "quarterly", y: "yearly" }, PER = { m: "/month", q: "/quarter", y: "/year" };
     $$(".chips .chipbtn", calc).forEach(function (b, i) { var on = ["close", "both", "keys"][i] === state.plan; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    $("#calc-mix", calc).hidden = !both; $("#calc-one", calc).hidden = both;
+    ["close", "keys", "both"].forEach(function (k) { $('label[for="calc-' + k + '"] .mono', calc).textContent = state.mix[k]; });
     var lab = $('label[for="calc-users"] .mono', calc); if (lab) lab.textContent = state.users + " users";
     var out = $(".out", calc);
     $("span.mono", out).textContent = "Your " + NAME[state.cycle] + " bill · " + LABEL[state.plan];
     $(".total", out).innerHTML = inr(bill) + "<small> " + PER[state.cycle] + "</small>";
     $(".total + p", out).textContent = state.cycle === "y" ? "That is " + inr(bill / 12) + " a month, with 2 months free." : state.cycle === "q" ? "That is " + inr(bill / 3) + " a month, 5% off monthly billing." : "Billed every month. Quarterly saves 5%, yearly gets 2 months free.";
-    var lines = $$(".line", out);
-    lines[0].children[0].textContent = billed + " users × " + inr(per) + (state.cycle === "y" ? " × 10 months" : state.cycle === "q" ? " × 3 months, less 5%" : "");
-    lines[0].children[1].textContent = inr(seatsBill);
-    lines[1].children[1].textContent = state.cp ? inr(cpBill) : "Not added";
-    lines[2].children[1].textContent = onb ? inr(onb) : "Free";
-    var a = $("a.btn", out); if (a) a.setAttribute("href", "demo.html?plan=" + state.plan + "&users=" + state.users);
+    var NAMES = { close: "Close", keys: "Keys", both: "Administrators in both" };
+    $(".seats", out).innerHTML = ["close", "keys", "both"].filter(function (k) { return s[k]; }).map(function (k) {
+      return '<div class="line"><span>' + NAMES[k] + ": " + s[k] + " × " + inr(table[k]) + (state.cycle === "y" ? " × " + PRICES.yearlyMonths + " months" : state.cycle === "q" ? " × 3 months, less 5%" : "") +
+        "</span><b>" + inr(eff(s[k] * table[k]) * mo) + "</b></div>";
+    }).join("");
+    var lines = $$(".seats ~ .line", out);
+    lines[0].children[1].textContent = state.cp ? inr(cpBill) : "Not added";
+    lines[1].children[1].textContent = onb ? inr(onb) : "Free";
+    var a = $("a.btn", out); if (a) a.setAttribute("href", "demo.html?plan=" + state.plan + "&users=" + users);
     var note = $$("p", out).pop();
-    note.textContent = (state.founding ? "Founding price for any team size." : "Price for " + t.min + (t.max < 1e9 ? "–" + t.max : "+") + " users.") + (state.users < min ? " Minimum " + min + " users billed." : "") + " Hausi credits are bought separately.";
+    note.textContent = (state.founding ? "Founding price for any team size." : "Price for " + t.min + (t.max < 1e9 ? "–" + t.max : "+") + " users.") + (added ? " Minimum " + PRICES.min + " users billed, so " + added + (added === 1 ? " is" : " are") + " added." : "") + " Hausi credits are bought separately.";
   }
   function renderAll() { segs(); renderCards(); renderCalc(); }
   $$(".seg button").forEach(function (b) {
@@ -119,6 +130,7 @@
   if (calc) {
     $$(".chips .chipbtn", calc).forEach(function (b, i) { b.addEventListener("click", function () { state.plan = ["close", "both", "keys"][i]; renderCalc(); }); });
     var r = $("#calc-users", calc); r.addEventListener("input", function () { state.users = +r.value; renderCalc(); });
+    ["close", "keys", "both"].forEach(function (k) { $("#calc-" + k, calc).addEventListener("input", function () { state.mix[k] = +this.value; renderCalc(); }); });
     var cb = $('input[type="checkbox"]', calc); cb.addEventListener("change", function () { state.cp = cb.checked; renderCalc(); });
   }
   if (cards.length || calc) renderAll();
@@ -131,7 +143,7 @@
     var interest = plan && /^(close|keys|both)$/.test(plan) ? plan : (type === "broker_firm" || type === "agent") ? "partner" : null;
     if (interest) { var radio = $('input[name="interest"][value="' + interest + '"]', demoForm); if (radio) radio.checked = true; }
     if (type) { var ct = $("#customerType"); if (ct && $('option[value="' + type + '"]', ct)) ct.value = type; }
-    if (users) { var ts = $("#teamSize"); ts.value = users >= 100 ? "100+" : users >= 50 ? "50–99" : users >= 20 ? "20–49" : users >= 5 ? "5–19" : "1–4"; }
+    if (users) { var ts = $("#teamSize"); ts.value = users >= 100 ? "100+" : users >= 50 ? "50–99" : users >= 20 ? "20–49" : users >= 8 ? "8–19" : "1–7"; }
     // preferred day: next 10 working days
     var pd = $("#preferredDate");
     if (pd && pd.options.length <= 1) {
@@ -191,6 +203,9 @@
         fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(Object.assign({ _subject: subject, _template: "table" }, data)) })
           .then(function (res) { if (!res.ok) throw 0; done(isDemo ? "Thank you! Your demo request is in." : "Message sent. Thank you!", isDemo ? "We'll call you within one working day to fix a time." : "We reply within one working day."); })
           .catch(function () { btn.disabled = false; btn.textContent = isDemo ? "Book my free demo" : "Send message"; alert("We couldn't send this. Please try again."); });
+      } else if (!CONTACT_EMAIL) {
+        var no = $(".alert.err", form) || document.createElement("div"); no.className = "alert err full"; no.setAttribute("role", "alert");
+        no.textContent = "Sorry, we can't take requests on this page yet, so nothing was sent."; form.prepend(no); no.scrollIntoView({ block: "center" });
       } else {
         var body = Object.keys(data).map(function (k) { return k + ": " + data[k]; }).join("\n");
         var href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);

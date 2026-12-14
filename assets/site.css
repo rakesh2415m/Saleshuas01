@@ -518,7 +518,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
 .dd-menu b{display:block;font-size:15px}
 .dd-menu small{display:block;font-size:13px;color:var(--ink-2);font-weight:500}
 .nav>a.cur{color:#fff}
-@media (min-width:761px){header.top .nav{flex:1}}
+@media (min-width:760.02px){header.top .nav{flex:1}}
 @media (max-width:760px){
   .dd{width:100%;border-bottom:1px solid var(--night-line)}
   .dd>button{width:100%;justify-content:space-between;padding:14px 0;font-size:18px}
@@ -547,13 +547,13 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
 }
 .nav-m{display:none}
 header.top:has(.dd.open){z-index:100}
-@media (min-width:761px) and (max-width:1100px){
-  .hdr-cta .login{display:none}
+@media (min-width:760.02px) and (max-width:1100px){
+  .hdr-cta .login{padding:0 4px;white-space:nowrap}
   .ask-pill{font-size:0;gap:0;padding:0;width:40px;justify-content:center}
   .ask-pill .hz-mk{width:20px;height:20px}
   header.top .wrap{gap:14px}
 }
-@media (min-width:761px) and (max-width:900px){
+@media (min-width:760.02px) and (max-width:900px){
   .nav{gap:2px 14px!important;font-size:14px!important;flex-wrap:nowrap!important}
   .nav .dd>button,.nav>a{font-size:14px}
   .hdr-cta .btn{padding:0 14px;font-size:14px}
@@ -780,7 +780,7 @@ header.top .wrap{position:relative}
 @media (max-width:1000px){.igrid:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.igrid:has(>:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
-@media (min-width:761px) and (max-width:900px){.plans .plan{padding:20px}}
+@media (min-width:760.02px) and (max-width:900px){.plans .plan{padding:20px}}
 @media (max-width:560px){.pt-plan ul{grid-template-columns:minmax(0,1fr)}}
 footer .social-row{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer .social-row a{display:inline;padding:0}
@@ -813,7 +813,7 @@ footer .social-row a{display:inline;padding:0}
 .dd-menu b{display:block;font-size:15px}
 .dd-menu small{display:block;font-size:13px;color:var(--ink-2);font-weight:500}
 .nav>a.cur{color:#fff}
-@media (min-width:761px){header.top .nav{flex:1}}
+@media (min-width:760.02px){header.top .nav{flex:1}}
 @media (max-width:760px){
   .dd{width:100%;border-bottom:1px solid var(--night-line)}
   .dd>button{width:100%;justify-content:space-between;padding:14px 0;font-size:18px}
@@ -1090,13 +1090,13 @@ a.ask-pill{text-decoration:none}
 }
 .nav-m{display:none}
 header.top:has(.dd.open){z-index:100}
-@media (min-width:761px) and (max-width:1100px){
-  .hdr-cta .login{display:none}
+@media (min-width:760.02px) and (max-width:1100px){
+  .hdr-cta .login{padding:0 4px;white-space:nowrap}
   .ask-pill{font-size:0;gap:0;padding:0;width:40px;justify-content:center}
   .ask-pill .hz-mk{width:20px;height:20px}
   header.top .wrap{gap:14px}
 }
-@media (min-width:761px) and (max-width:900px){
+@media (min-width:760.02px) and (max-width:900px){
   .nav{gap:2px 14px!important;font-size:14px!important;flex-wrap:nowrap!important}
   .nav .dd>button,.nav>a{font-size:14px}
   .hdr-cta .btn{padding:0 14px;font-size:14px}
@@ -1323,7 +1323,7 @@ header.top .wrap{position:relative}
 @media (max-width:1000px){.igrid:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.igrid:has(>:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
-@media (min-width:761px) and (max-width:900px){.plans .plan{padding:20px}}
+@media (min-width:760.02px) and (max-width:900px){.plans .plan{padding:20px}}
 @media (max-width:560px){.pt-plan ul{grid-template-columns:minmax(0,1fr)}}
 footer .social-row{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer .social-row a{display:inline;padding:0}
@@ -1346,3 +1346,8 @@ footer .social-row a{display:inline;padding:0}
 
 /* final logo */
 .logo img.lg{width:auto;height:22px;display:block}@keyframes shkt{0%,10%{opacity:0;transform:translate(-8px,10px)}35%{opacity:1;transform:translate(-8px,4px)}48%{transform:translate(-8px,4px)}72%{transform:translate(1px,-.6px)}82%,100%{opacity:1;transform:translate(0,0)}}@keyframes shkb{0%{opacity:0;transform:translate(-12px,0)}25%,100%{opacity:1;transform:translate(0,0)}}@keyframes shkw{0%,55%{opacity:0;transform:translate(-14px,0)}90%,100%{opacity:1;transform:translate(0,0)}}.logo .shlt{animation:shkt 1.6s cubic-bezier(.2,.8,.2,1) 1 both}.logo .shlb{animation:shkb 1.6s cubic-bezier(.2,.8,.2,1) 1 both}.logo .shlw{animation:shkw 1.6s cubic-bezier(.2,.8,.2,1) 1 both}@media (prefers-reduced-motion: reduce){.logo .shlt,.logo .shlb,.logo .shlw{animation:none;opacity:1;transform:none}}.logo svg.lg{width:auto;height:22px;display:block;overflow:visible}.no-intro .logo .shlt,.no-intro .logo .shlb,.no-intro .logo .shlw{animation:none}.logo .shlt path{transition:transform .24s cubic-bezier(.2,.8,.2,1)}.logo:hover .shlt path{transform:translate(12px,-6px)}.mn-logo img.lg{width:auto;height:22px;display:block}.ft-logo{display:block;height:24px;width:auto;margin-bottom:12px}
+.calc .seats .line{border-bottom:1px solid rgba(255,255,255,.08)}
+
+@media (min-width:760.02px) and (max-width:840px){.hdr-cta .btn{display:none}.hdr-cta{gap:8px}}
+/* Very narrow phones: the Ask bar at the bottom of the screen does this job */
+@media (max-width:350px){.hdr-cta .ask-pill{display:none!important}}

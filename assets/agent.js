@@ -4,7 +4,7 @@
    The backend receives {message, history, page} as JSON and returns {reply: "text"}. Never put an API key here. */
 (function () {
   var AGENT_ENDPOINT = "";                 // e.g. "https://xxxx.lambda-url.ap-south-1.on.aws/" (leave empty to answer from the website)
-  var CONTACT_EMAIL = "[YOUR EMAIL]";      // same as assets/site.js
+  var CONTACT_EMAIL = "sales@saleshauscrm.com";                  // same as assets/site.js
   var FORM_ENDPOINT = "";                  // same as assets/site.js
   /* A page can override these with window.SH_CONFIG = { api, contactEmail, agentEndpoint, cleanUrls, pricing }.
      The Next.js site sets it so chat bookings go into the admin panel and prices follow Admin → Prices. */
@@ -30,11 +30,12 @@
   window.HAUSI_MARK = MARK; window.HAUSI_FACE = BIG;
 
   var P = {
-    tiers: [[5, 19, 1999, 2999], [20, 49, 1799, 2699], [50, 1e9, 1599, 2399]],
+    minUsers: 8, tiers: [[8, 19, 1999, 2999], [20, 49, 1799, 2699], [50, 1e9, 1599, 2399]],
     founding: { one: 1499, both: 2299, cp: 3499 }, cp: 4999, onboarding: 24999, broker: 999, agent: 799, qOff: 5, yMonths: 10
   };
   if (CFG.pricing && CFG.pricing.tiers) {
     var cp_ = CFG.pricing;
+    P.minUsers = cp_.minUsers || 8;
     P.tiers = cp_.tiers.map(function (t) { return [t.min, t.max == null ? 1e9 : t.max, t.close, t.both]; });
     P.founding = { one: cp_.founding.close, both: cp_.founding.both, cp: cp_.founding.channelPartners };
     P.cp = cp_.channelPartners; P.onboarding = cp_.onboarding; P.broker = cp_.broker.firmPerUser; P.agent = cp_.broker.agent;
@@ -53,10 +54,10 @@
   var KB = [
     { k: ["\\bhi\\b", "hello", "\\bhey\\b", "namaste", "good (morning|evening|afternoon)"], a: "Hi! I'm Hausi. I can explain plans and prices, help you pick the right one, or book a demo with your own project.", c: ["Help me pick a plan", "Book a demo", "What is the founding offer?"] },
     { k: ["thank", "\\bok\\b", "okay", "great", "cool", "perfect"], a: "Happy to help. Anything else about Saleshaus?", c: ["Book a demo", "See pricing"] },
-    { k: ["founding", "offer", "discount", "\\bdeal", "early bird", "launch"], a: "<b>Founding offer:</b> the first 10 builders pay <b>₹1,499 per user</b> for Sales CRM or Post-Sales CRM, or <b>₹2,299</b> for both, at any team size, <b>locked for 2 years</b>. Onboarding is free and Channel partners is ₹3,499 a month instead of ₹4,999.", c: ["Book a demo", "Help me pick a plan"] },
+    { k: ["founding", "offer", "discount", "\\bdeal", "early bird", "launch"], a: "<b>Founding offer:</b> the first 10 builders pay <b>₹1,499 per user</b> for Sales CRM or Post-Sales CRM, and <b>₹2,299</b> for an administrator who uses both, at any team size, <b>locked for 2 years</b>. Onboarding is free and Channel partners is ₹3,499 a month instead of ₹4,999.", c: ["Book a demo", "Help me pick a plan"] },
     { k: ["quarter", "yearly", "annual", "monthly", "billing", "pay (every|per)"], a: "You can pay <b>monthly</b>, <b>quarterly with 5% off</b>, or <b>yearly: pay for 10 months, get 12</b>. Yearly also makes onboarding and data import free.", c: ["Show me the prices", "Help me pick a plan"] },
-    { k: ["price", "pricing", "cost", "how much", "kitna", "\\bplans?\\b", "per user", "charges?", "\\bfees?\\b", "expensive", "cheap", "rate"], a: "Price per user per month, set by your team size:<table class=\"hz-t\"><tr><th>Team</th><th>Sales CRM</th><th>Both CRMs</th></tr><tr><td>5–19</td><td>₹1,999</td><td>₹2,999</td></tr><tr><td>20–49</td><td>₹1,799</td><td>₹2,699</td></tr><tr><td>50+</td><td>₹1,599</td><td>₹2,399</td></tr><tr><td><b>Founding</b></td><td><b>₹1,499</b></td><td><b>₹2,299</b></td></tr></table>Channel partners add-on ₹4,999 a month. Quarterly saves 5%, yearly gives 2 months free. Tell me your team size and I'll work out the total.", c: ["Price for 15 users", "Help me pick a plan", "Open the calculator"] },
-    { k: ["minimum", "min(imum)? users", "small team", "fewer", "only (2|3|4) "], a: "Sales CRM starts at <b>5 users</b> (pre-sales, sales and site visit staff). Post-Sales CRM starts at <b>3 users</b>. Admins are ordinary users, with no extra admin fee.", c: ["Show me the prices"] },
+    { k: ["price", "pricing", "cost", "how much", "kitna", "\\bplans?\\b", "per user", "charges?", "\\bfees?\\b", "expensive", "cheap", "rate"], a: "The Sales CRM and the Post-Sales CRM cost the same per user, set by your team size:<table class=\"hz-t\"><tr><th>Team</th><th>One CRM</th><th>Admins in both</th></tr><tr><td>8–19</td><td>₹1,999</td><td>₹2,999</td></tr><tr><td>20–49</td><td>₹1,799</td><td>₹2,699</td></tr><tr><td>50+</td><td>₹1,599</td><td>₹2,399</td></tr><tr><td><b>Founding</b></td><td><b>₹1,499</b></td><td><b>₹2,299</b></td></tr></table>Each person uses one CRM; only administrators can use both. Minimum 8 users in all. Channel partners add-on ₹4,999 a month. Quarterly saves 5%, yearly gives 2 months free. Tell me your team size and I'll work out the total.", c: ["Price for 15 users", "Help me pick a plan", "Open the calculator"] },
+    { k: ["minimum", "min(imum)? users", "small team", "fewer", "only (2|3|4) "], a: "A builder starts with <b>8 paid users in all</b>, counted across the Sales CRM and the Post-Sales CRM. A smaller team can start too: it pays for 8. Broker firms start at 3 users, and an individual agent can be on their own.", c: ["Show me the prices"] },
     { k: ["set ?up", "onboard", "implement", "training", "how long", "go live", "import", "excel", "migrat", "\\bcsv"], a: "Setup usually takes <b>2 to 3 weeks</b>: we import your projects, inventory and old leads (Excel, CSV or another CRM's export) and train your team. Onboarding is ₹24,999 once, and <b>free for founding builders and yearly plans</b>.", c: ["Book a demo"] },
     { k: ["99acres", "magic ?bricks", "housing", "facebook", "instagram", "google ads", "portal leads?", "lead sources?", "integrat", "website form", "walk.?in"], a: "Leads come in automatically from <b>99acres, MagicBricks, Housing.com</b>, Facebook and Instagram lead ads, Google Ads, your website forms, Saleshaus landing pages, walk-ins and channel partners, all in one list.", c: ["How fast do leads get assigned?", "Book a demo"] },
     { k: ["lakh", "100000", "1,00,000", "extra leads?", "leads? limit", "how many leads", "unlimited leads", "per lead"], a: "Your first <b>1,00,000 leads are included</b>. After that each new lead costs <b>₹0.25, charged once</b> (10,000 extra leads = ₹2,500 once). No monthly storage charge.", c: ["Show me the prices"] },
@@ -68,16 +69,17 @@
     { k: ["channel partner", "\\bcps?\\b", "partner portal", "commission", "brokerage"], a: "The <b>Channel partners</b> add-on gives your brokers their own portal: they register leads, you approve duplicates, set protection days, track commissions and partner invoices. <b>₹4,999 a month</b> (founding ₹3,499), unlimited partners and projects. Partner logins are free. " + L("channel-partners.html", "See how it works") + ".", c: ["Book a demo"] },
     { k: ["broker", "\\bagent", "realtor", "\\bfirm"], a: "For broker firms there is <b>Saleshaus Partner</b>: projects from many builders, commission rules, bills with or without GST, and TDS tracking. <b>₹999 per user a month</b> (minimum 3), or <b>₹799</b> for an individual agent. " + L("brokers.html", "See Saleshaus Partner") + ".", c: ["Book a demo"] },
     { k: ["customer portal", "buyer portal", "buyer app", "customers? log ?in"], a: "The <b>customer portal</b> lets your buyers see their unit, payment schedule, receipts, documents and construction progress, and raise service requests. It comes with the Post-Sales CRM. " + L("customer-portal.html", "See the portal") + ".", c: [] },
-    { k: ["post.?sales", "\\bkeys\\b", "collection", "demand letter", "payment schedule", "handover", "possession", "agreement", "e.?sign", "registration"], a: "<b>Saleshaus Keys</b> is the Post-Sales CRM: bookings, agreements and e-sign, stage-wise demand letters, collections, handover and the customer portal. It is <b>launching soon</b>; founding builders can lock ₹1,499 per user now. " + L("keys.html", "See Keys") + ".", c: ["Can I buy only Post-Sales?"] },
-    { k: ["only post", "buy only", "separately"], a: "Yes. Sales CRM and Post-Sales CRM are sold separately and you can add the other any time. A user who works in both pays the combined price.", c: [] },
+    { k: ["post.?sales", "\\bkeys\\b", "collection", "demand letter", "payment schedule", "handover", "possession", "agreement", "registration"], a: "<b>Saleshaus Keys</b> is the Post-Sales CRM: bookings, agreements, stage-wise demand letters, collections, handover and the customer portal. The first 10 builders pay <b>₹1,499 per user</b>, locked for 2 years. " + L("keys.html", "See Keys") + ".", c: ["Can I buy only Post-Sales?"] },
+    { k: ["\\be[- ]?sign(ing|ed|ature)?\\b", "digital sign", "sign online"], a: "E-sign is not part of Saleshaus yet. Keys makes the agreement from your own template, and you can send it and track it.", c: [] },
+    { k: ["only post", "buy only", "separately"], a: "Yes. Sales CRM and Post-Sales CRM are sold separately and you can add the other any time. Each person pays for the CRM they use. Only administrators can use both, at the Close + Keys rate.", c: [] },
     { k: ["\\bclose\\b", "sales crm", "pipeline", "site visit", "follow.?up", "lead management", "pre.?sales", "assign"], a: "<b>Saleshaus Close</b> is the Sales CRM: every lead in one list, assigned in seconds, follow-up reminders, site visit booking, and owner dashboards for bookings and team performance. " + L("close.html", "See Close") + ".", c: ["Which lead sources connect?", "Book a demo"] },
     { k: ["whatsapp", "\\bsms\\b"], a: "WhatsApp and SMS go through your own providers, so they cost nothing on Saleshaus. Hausi can draft messages in English, Hindi or Hinglish.", c: [] },
     { k: ["gst", "\\btax", "invoice"], a: "All prices on the website are <b>before GST</b>. Your invoice shows any tax that applies.", c: [] },
     { k: ["cancel", "refund", "lock.?in", "contract", "export"], a: "You can export all your data at any time. For the details, see the " + L("refunds.html", "refunds and cancellation policy") + ".", c: [] },
-    { k: ["sell\\.?do", "leadrat", "leadsquared", "zoho", "kylas", "salesforce", "compar", "better than", "difference", "why saleshaus"], a: "Saleshaus does what a builder sales CRM should, and adds what most don't: a <b>channel partner portal</b>, a <b>customer portal</b> for buyers, and <b>Hausi AI</b>, all in one place.", c: ["Book a demo", "Show me the prices"] },
+    { k: ["sell\\.?do", "leadrat", "leadsquared", "zoho", "kylas", "salesforce", "compar", "better than", "difference", "why saleshaus"], a: "Saleshaus does what a builder sales CRM should, and adds a <b>channel partner portal</b>, a <b>customer portal</b> for buyers, and <b>Hausi AI</b>, all in one place.", c: ["Book a demo", "Show me the prices"] },
     { k: ["job", "career", "hiring", "vacanc", "work (at|with) you"], a: "We're a Bengaluru team. See open roles on the " + L("careers.html", "careers page") + ".", c: [] },
     { k: ["who are you", "about (you|saleshaus)", "company", "founder", "where are you", "bengaluru", "located"], a: "Saleshaus is a Bengaluru company building one place for everything between a buyer's first enquiry and the keys. " + L("company-profile.html", "Company profile") + ".", c: [] },
-    { k: ["contact", "e.?mail (id|address)", "phone number", "call you", "address", "reach (you|the team)", "talk to (a )?human", "support"], a: "You can reach the team from the " + L("contact.html", "contact page") + ", or I can book a demo call for you right here.", c: ["Book a demo"] }
+    { k: ["contact", "e.?mail (id|address)", "phone number", "call you", "address", "reach (you|the team)", "talk to (a )?human", "support"], a: "Write to <b>sales@saleshauscrm.com</b> or use the " + L("contact.html", "contact page") + ", or I can book a demo call for you right here.", c: ["Book a demo"] }
   ];
 
   /* ---------- DOM ---------- */
@@ -249,14 +251,15 @@
   /* ---------- answering ---------- */
   function tierOf(u) { for (var i = 0; i < P.tiers.length; i++) if (u >= P.tiers[i][0] && u <= P.tiers[i][1]) return P.tiers[i]; return P.tiers[0]; }
   function quoteHtml(users, both, cp) {
-    var billed = Math.max(users, 5), t = tierOf(billed), per = both ? t[3] : t[2], fper = both ? P.founding.both : P.founding.one;
-    var m = billed * per + (cp ? P.cp : 0), fm = billed * fper + (cp ? P.founding.cp : 0);
+    var billed = Math.max(users, P.minUsers), t = tierOf(billed), per = both ? t[3] : t[2], fper = both ? P.founding.both : P.founding.one;
+    // Only administrators can use both CRMs: the estimate counts one of them, everyone else pays for the CRM they use
+    var m = (billed - 1) * t[2] + per + (cp ? P.cp : 0), fm = (billed - 1) * P.founding.one + fper + (cp ? P.founding.cp : 0);
     return '<div class="hz-res"><div class="pr">' + inr(m) + ' <small>a month, before GST</small></div>' +
-      "<ul><li>" + billed + " users × " + inr(per) + (both ? " (Sales + Post-Sales)" : " (Sales CRM)") + "</li>" +
+      "<ul>" + (both ? "<li>" + (billed - 1) + " users × " + inr(t[2]) + " (Sales or Post-Sales)</li><li>1 administrator in both × " + inr(per) + "</li>" : "<li>" + billed + " users × " + inr(per) + "</li>") +
       (cp ? "<li>Channel partners add-on " + inr(P.cp) + "</li>" : "") +
       "<li>Quarterly: " + inr(m * 3 * (1 - P.qOff / 100)) + " (" + P.qOff + "% off)</li><li>Yearly: " + inr(m * P.yMonths) + " (" + (12 - P.yMonths) + " months free, onboarding free)</li>" +
       "<li><b>Founding price: " + inr(fm) + " a month</b>, locked 2 years</li></ul></div>" +
-      (users < 5 ? "Sales CRM starts at 5 users, so this is priced for 5." : "");
+      (users < P.minUsers ? "Saleshaus starts at " + P.minUsers + " users, so this is priced for " + P.minUsers + "." : "");
   }
   function match(q) {
     var s = " " + q.toLowerCase() + " ", best = null, score = 0;
@@ -273,14 +276,14 @@
     var num = s.match(/(\d{1,4})\s*(users?|people|members?|staff|sales ?(people|team)?|seats?|logins?)/) || (/(price|cost|how much|quote|total)/.test(s) && s.match(/\b(\d{1,4})\b/));
     if (num) {
       var u = parseInt(num[1], 10), both = /(both|post.?sales|keys)/.test(s), cp = /(channel|partner|\bcp\b)/.test(s);
-      if (u > 0) { botSay("Here's the estimate for " + u + " users:" + quoteHtml(u, both, cp), ["Add channel partners", "Book a demo", "Open the calculator"]); lastUsers = u; return; }
+      if (u > 0) { botSay("Here's the estimate for " + u + " users:" + quoteHtml(u, both, cp), ["Add channel partners", "Book a demo", "Open the calculator"]); lastUsers = u; lastBoth = both; return; }
     }
-    if (/add channel partners/.test(s) && lastUsers) { botSay("With the Channel partners add-on:" + quoteHtml(lastUsers, false, true), ["Book a demo"]); return; }
+    if (/add channel partners/.test(s) && lastUsers) { botSay("With the Channel partners add-on:" + quoteHtml(lastUsers, lastBoth, true), ["Book a demo"]); return; }
     var e = match(q);
     if (e) botSay(e.a, e.c);
     else botSay("I don't have a sure answer for that yet. Our team can answer it on a short call, with your own project on screen.", ["Book a demo", "Show me the prices", "Help me pick a plan"]);
   }
-  var lastUsers = 0, lastTeam = "", lastType = "", lastInterest = "";
+  var lastUsers = 0, lastBoth = false, lastTeam = "", lastType = "", lastInterest = "";
 
   function ask(q) {
     q = String(q).trim(); if (!q) return;
@@ -305,7 +308,7 @@
   function quiz() {
     var Q = [
       { t: "What do you need Saleshaus for?", o: [["sales", "i3d-chart", "Selling units", "Leads, follow-ups, site visits"], ["post", "i3d-key", "After the booking", "Demands, collections, handover"], ["both", "i3d-house", "Both", "One place from enquiry to keys"], ["broker", "i3d-people", "I'm a broker", "Firm or individual agent"]] },
-      { t: "How many people will use it?", o: [["8", "i3d-people", "Up to 19 people", ""], ["30", "i3d-people", "20 to 49", ""], ["60", "i3d-people", "50 or more", ""]] },
+      { t: "How many people will use it?", o: [["8", "i3d-people", "Up to 19 people", "Minimum 8 users"], ["30", "i3d-people", "20 to 49", ""], ["60", "i3d-people", "50 or more", ""]] },
       { t: "Do you sell through channel partners?", o: [["y", "i3d-percent", "Yes, brokers bring us buyers", ""], ["n", "i3d-house", "No, mostly direct", ""]] }
     ];
     var ans = [], step = 0;
@@ -330,17 +333,17 @@
     });
     function finish() {
       if (ans[0] === "broker") {
-        var firm = ans[1] === "firm"; lastType = firm ? "broker_firm" : "agent"; lastInterest = "partner"; lastTeam = firm ? "5–19" : "1–4";
+        var firm = ans[1] === "firm"; lastType = firm ? "broker_firm" : "agent"; lastInterest = "partner"; lastTeam = firm ? "8–19" : "1–7";
         addMsg("u", firm ? "I'm a broker firm" : "I'm an individual agent");
         return botSay("<b>Saleshaus Partner</b> fits you." + '<div class="hz-res"><div class="pr">' + (firm ? inr(P.broker) + ' <small>per user a month (min 3)</small>' : inr(P.agent) + ' <small>a month</small>') + '</div><ul><li>Projects from many builders in one place</li><li>Commission rules and TDS tracking</li><li>Bills with or without GST</li></ul></div>' + L("brokers.html", "See Saleshaus Partner"), ["Book a demo"]);
       }
       var users = +ans[1], both = ans[0] === "both", cp = ans[2] === "y";
-      lastTeam = { 8: "5–19", 30: "20–49", 60: "50–99" }[ans[1]]; lastType = "builder"; lastInterest = { sales: "close", post: "keys", both: "both" }[ans[0]];
+      lastTeam = { 8: "8–19", 30: "20–49", 60: "50–99" }[ans[1]]; lastType = "builder"; lastInterest = { sales: "close", post: "keys", both: "both" }[ans[0]];
       var name = ans[0] === "post" ? "Saleshaus Keys (Post-Sales CRM)" : both ? "Close + Keys (Sales and Post-Sales)" : "Saleshaus Close (Sales CRM)";
       addMsg("u", { sales: "Selling units", post: "After the booking", both: "Both" }[ans[0]] + ", " + { 8: "up to 19", 30: "20–49", 60: "50+" }[ans[1]] + " people, " + (cp ? "with" : "no") + " channel partners");
-      lastUsers = users;
+      lastUsers = users; lastBoth = both;
       botSay("I'd suggest <b>" + name + "</b>" + (cp ? " with the <b>Channel partners</b> add-on" : "") + ". For about " + users + " users:" + quoteHtml(users, both, cp) +
-        (ans[0] === "post" ? "Keys is launching soon; founding builders can lock this price now. " : "") + "Change the numbers in the " + L("pricing.html#calculator", "calculator") + ".", ["Book a demo", "What is the founding offer?"]);
+        "Change the numbers in the " + L("pricing.html#calculator", "calculator") + ".", ["Book a demo", "What is the founding offer?"]);
     }
     draw();
   }
@@ -378,7 +381,7 @@
           var go = card.querySelector(".hz-go"); go.disabled = true; go.textContent = "Booking...";
           fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
             kind: "demo", name: v.name, phone: v.phone, email: v.email, company: v.company, city: v.city,
-            customerType: lastType || "builder", teamSize: lastTeam || "5–19", interest: lastInterest || "unsure",
+            customerType: lastType || "builder", teamSize: lastTeam || "8–19", interest: lastInterest || "unsure",
             preferredDate: day, preferredSlot: fmt(time) + " IST", consent: true, website: "",
             message: "Booked in the Hausi chat.", source: { via: "Hausi chat", page: location.pathname }
           }) })
@@ -403,6 +406,7 @@
     });
   }
   function mailFallback(data, when) {
+    if (!CONTACT_EMAIL) { botSay("Sorry, I couldn't send this request, so nothing has been booked. Please try again later.", ["Show me the prices"]); return; }
     var bodyTxt = Object.keys(data).map(function (k) { return k + ": " + data[k]; }).join("\n");
     var href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Demo request (Hausi chat): " + data.company) + "&body=" + encodeURIComponent(bodyTxt);
     botSay("Almost done. Your email app will open with the details for <b>" + esc(when) + "</b>; press send and we'll call <b>" + esc(data.phone) + "</b> to confirm. " +
