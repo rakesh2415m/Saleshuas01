@@ -318,6 +318,7 @@ header.top{border-color:transparent!important;transition:border-color .2s}header
 .hb-s>div{flex:none;width:94px;max-width:none}.hb-d{justify-content:space-between;grid-template-columns:repeat(5,minmax(0,56px))}
 @media (max-width:760px){.hb-s>div{width:72px;gap:4px 6px}.hb-d{grid-template-columns:repeat(5,minmax(0,44px))}}
 @media (max-width:760px){.promo-x{background:#15121F!important;opacity:1!important}}
+.ca-l label small{font-size:14.5px;font-weight:500;color:#A9A5BC;margin-left:8px;white-space:nowrap}
 </style>
 
 </head>
@@ -425,6 +426,6 @@ import {toCreasedNormals,mergeGeometries} from 'three/addons/utils/BufferGeometr
  const loop=k=>{if(!on)return;const dt=Math.min((k-last)/1000,.05);last=k;t+=dt;draw(dt);requestAnimationFrame(loop)};
  if(!still)new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(loop)}else if(!v)on=false}).observe(box)}}
 </script>
-<script src="assets/agent.js?v=8cb88fef8ff48b03"></script>
+<script src="assets/agent.js?v=60395be956955dd1"></script>
 </body>
 </html>
