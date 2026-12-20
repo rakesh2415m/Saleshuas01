@@ -321,6 +321,55 @@ header.top{border-color:transparent!important;transition:border-color .2s}header
 .ca-l label small{font-size:14.5px;font-weight:500;color:#A9A5BC;margin-left:8px;white-space:nowrap}
 </style>
 
+<style>/* phone layout only: app bar at the bottom, cards that swipe, folded footer. Added to every page by mobile.py */
+.apb,.lfd{display:none}
+@media (max-width:760px){
+:root{--bar:calc(64px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:var(--bar)}html{scroll-padding-top:76px}
+/* header: logo and the demo button, always in reach */
+.hdr-cta .ask-pill,.hdr-cta .menu-btn,.hdr-cta .login{display:none!important}
+.hdr-cta .btn{display:inline-flex!important;align-items:center;min-height:44px;padding:0 18px!important;font-size:15.5px!important;border-radius:99px;white-space:nowrap}
+/* app bar */
+.apb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:80;height:var(--bar);padding:0 6px env(safe-area-inset-bottom,0px);background:#15121F;border-top:1px solid #2E2A3D;font-family:'DM Sans',system-ui,sans-serif}
+.apb>*{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:64px;padding:0 0 10px;border:0;background:none;font:600 13px/1 'DM Sans',system-ui,sans-serif;color:#A9A5BC;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.apb svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.apb .cur{color:#fff}.apb .cur::before{content:"";position:absolute;top:-1px;width:26px;height:5px;background:#9A90FF;border-radius:0 0 6px 6px}
+.apb .hs{color:#fff}.apb .hs span{position:absolute;top:5px;width:36px;height:36px;border-radius:50%;background:#0C0A12;border:1.5px solid #9A90FF;display:grid;place-items:center;transition:transform .2s}.apb .hs svg{width:23px;height:23px}.apb>*:active .i,.apb .hs:active span{transform:scale(.92)}
+.apb>*:focus-visible{outline:2px solid #B7B0FF;outline-offset:-4px;border-radius:12px}
+body.hz-open .apb,body.typing .apb{display:none}body.typing{padding-bottom:0}html.menu-open .apb{z-index:130}
+html.menu-open .mnav{bottom:var(--bar)}
+/* menu: big rows with arrows */
+.mn-hd{min-height:64px}.mnav .hpr:not(.sub),.mn-row{position:relative;padding-right:34px!important}.mnav .hpr:not(.sub)::after,.mn-row::after{content:"";position:absolute;right:8px;top:50%;width:8px;height:8px;margin-top:-5px;border:solid #77738C;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.mn-cta .mn-ask{display:none}.mn-cta{grid-template-columns:1fr 1fr}.mn-cta .btn{font-size:16px;padding-inline:8px}.mn-cta .mn-login{display:grid;place-items:center}
+/* headings line up on the left, like an app */
+.nx .src h2,.nx .two h2,.nx .path h2,.nx .tl h2,.nx .px h2,.nx .px .lead2{text-align:left!important;margin-inline:0!important}.nx .px .sg{margin-inline:0!important}
+.pp h2,.nx h2.mid,.nx .pgh h1,.nx .pgh p{text-align:left!important;margin-inline:0!important}
+.nx .src ul{justify-content:start!important;grid-template-columns:1fr 1fr!important;gap:18px 12px!important}
+/* cards that swipe */
+.nx .sw{display:flex!important;align-items:stretch;gap:12px!important;max-width:none!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--gx)*-1)!important;padding:2px var(--gx)!important;scroll-padding-inline:var(--gx)}.sw::-webkit-scrollbar{display:none}
+.nx .sw>*{flex:0 0 min(84%,340px);min-width:0;scroll-snap-align:start;margin:0!important}
+.nx .sw:focus-visible{outline:2px solid #9A90FF;outline-offset:2px}
+.lfd{display:flex;gap:2px;margin:12px 0 0 -8px}.lfd button{width:40px;height:32px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}.lfd svg{width:24px;height:12.3px;fill:#3A3450;transition:fill .25s}.lfd .on svg{fill:#9A90FF}
+.nx .pc .mk{display:none!important}.nx .pc h3{margin-top:0}
+/* examples fit the narrower cards */
+.nx .sw .mi{padding:14px}.nx .sw .mi>*{min-width:0;max-width:100%;width:100%}.nx .sw .m-rep,.nx .sw .m-doc{padding:16px 14px}.nx .bars{gap:6px!important}.nx .bars span{min-width:0;font-size:10.5px!important;letter-spacing:-.03em}
+/* steps: closer together */
+.nx .rd li{min-height:84px}.nx .rd li:first-child,.nx .rd li:nth-child(6){min-height:126px}
+/* Hausi: he stays on top, his four jobs become small tiles */
+.nx .ai .hbg{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:330px;gap:10px}.hbg .hb-0{grid-column:1/-1!important}.nx .hbc:not(.hb-0){padding:16px 15px 15px}.nx .hbg .hbc h3{font-size:18px;line-height:1.2}.nx .hbg .hbc:not(.hb-0) p{font-size:15px;line-height:1.35}
+.hbg .hb-w,.hbg .hb-s,.hbg .hb-d,.hbg .hb-l{height:64px;margin-bottom:14px}.hb-w i:nth-child(n+11){display:none}.hbg .hb-d{gap:5px;padding:0}.hbg .hb-d span{gap:2px}.hbg .hb-l b{font-size:24px}.hbg .hb-s{gap:8px}.hbg .hb-s b{font-size:46px}.hbg .hb-s b small{font-size:17px}.hbg .hb-s>div{width:48px;gap:3px 4px}
+.nx .ai{margin-bottom:84px}.nx .tl{padding-top:56px}.nx .ai .hb{padding-bottom:40px}
+/* add-ons as one list */
+.nx .a3{gap:0!important;border:1px solid #2E2A3D;border-radius:24px;overflow:hidden;background:#15121F}.nx .a3 .ad{border:0!important;border-radius:0!important;background:none!important;padding:18px 20px!important}.nx .a3 .ad+.ad{border-top:1px solid #2E2A3D!important}
+/* footer folds */
+footer .fold>b{margin:0!important}footer .fold{border-top:1px solid #2E2A3D}footer .fold>b button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:54px;border:0;background:none;padding:0 4px 0 0;font:600 17px/1 'DM Sans',system-ui,sans-serif;color:#fff;text-align:left;cursor:pointer}
+footer .fold>b button::after{content:"";width:8px;height:8px;margin-right:4px;border:solid #A9A5BC;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}footer .fold.open>b button::after{transform:translateY(2px) rotate(225deg)}
+footer .fold:not(.open)>a{display:none!important}footer .fold>a{display:block;padding:9px 0;font-size:16px}footer .fold.open{padding-bottom:12px}footer>.wrap{grid-template-columns:minmax(0,1fr)!important;gap:0!important}footer>.wrap>div:first-child{padding-bottom:24px}footer .legal{margin-top:0!important}
+}
+@media (max-width:360px){.nx .bars{grid-auto-flow:column!important;grid-template-columns:none!important;grid-auto-columns:minmax(0,1fr)!important;gap:4px!important}.nx .bars span{font-size:10px!important;letter-spacing:-.045em}.nx .t3 .mi{padding:10px!important}.nx .m-rep>*{min-width:0}}
+@media (max-width:360px){.hdr-cta .btn{padding:0 13px!important;font-size:14.5px!important}header.top .logo svg{height:20px;width:auto}.nx .bars:has(span:nth-child(5)) span:nth-child(4){display:none}.nx .m-rep{padding:14px 10px!important}.nx .hbg .hbc h3{font-size:16.5px}.nx .hbc:not(.hb-0){padding:14px 12px}.hbg .hb-l b{font-size:21px}.apb>*{font-size:12.5px}}
+@media (max-height:420px) and (max-width:760px){.apb{display:none}body{padding-bottom:0}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -364,6 +413,8 @@ header.top{border-color:transparent!important;transition:border-color .2s}header
   <div><b>Trust</b><a href="security.html">Security</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="refunds.html">Refunds and cancellation</a><a href="cookies.html">Cookie policy</a></div>
   <div class="legal"><span>© 2026 Saleshaus</span><span>All prices in Indian rupees.</span></div>
 </div></footer>
+<nav class="apb" aria-label="Quick links"><a href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</a><a href="index.html#two-h"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Products</a><button type="button" class="hs" data-open-ask aria-expanded="false" aria-label="Ask Hausi"><span><svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -9C1 -2.5 2.5 -1 9 0C2.5 1 1 2.5 0 9C-1 2.5 -2.5 1 -9 0C-2.5 -1 -1 -2.5 0 -9Z" fill="#F5B53F" transform="translate(-1 1) scale(.85)"/></svg></span>Hausi</button><a href="pricing.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10M7 9h10M8 5h2.500a4 4 0 0 1 0 8H7l7 7"/></svg>Pricing</a><button type="button" id="tabMenu" aria-expanded="false" aria-controls="mNav"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></nav>
+
 
 <button class="ask-fab" id="askFab" type="button" aria-label="Ask Hausi a question" aria-expanded="false"><span class="hz-mk"><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#0B0920"/><g transform="translate(24 24) scale(1.45)"><path d="M0 -9C1 -2.5 2.5 -1 9 0C2.5 1 1 2.5 0 9C-1 2.5 -2.5 1 -9 0C-2.5 -1 -1 -2.5 0 -9Z" fill="#F5B53F"/></g></svg></span></button>
 <script src="assets/nav.js?v=2eea8f4410f34b33"></script>
@@ -376,5 +427,24 @@ stars();new MutationObserver(stars).observe(document.body,{childList:true,subtre
 if(!reduce){const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('low');o.unobserve(x.target)}}),{threshold:.35});document.querySelectorAll('.mi').forEach(x=>{x.classList.add('low');o.observe(x)})}
 </script>
 <script src="assets/agent.js?v=60395be956955dd1"></script>
+<script>
+/* phone layout: swipe rows with leaf markers, folded footer, bottom bar */
+(function(){var ph=matchMedia('(max-width:760px)'),L='<svg viewBox="0 0 74 38" aria-hidden="true"><path d="M74 0H22C9 0 0 9 0 19C0 30 9 38 20 38H34C58 38 72 24 74 0Z"/></svg>',done=false;
+var soft=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+function set(){if(!ph.matches||done)return;done=true;
+ document.querySelectorAll('.nx .two-g,#tools .t3,.nx .p3').forEach(function(r){var k=[].slice.call(r.children);if(k.length<2)return;
+  var g=r.parentNode.getBoundingClientRect(),cs=getComputedStyle(r.parentNode);r.style.setProperty('--gx',(g.left+parseFloat(cs.paddingLeft))+'px');r.classList.add('sw');
+  var d=document.createElement('div');d.className='lfd';d.innerHTML=k.map(function(c,i){var h=c.querySelector('h3');return '<button type="button" aria-label="Show '+(h?h.textContent.trim():'card '+(i+1))+'">'+L+'</button>'}).join('');r.after(d);
+  var b=[].slice.call(d.children),x=function(i){return k[i].offsetLeft-k[0].offsetLeft},q=0;
+  var mark=function(){q=0;var m=r.scrollWidth-r.clientWidth,n=0;k.forEach(function(c,i){if(Math.abs(Math.min(x(i),m)-r.scrollLeft)<=Math.abs(Math.min(x(n),m)-r.scrollLeft)-1)n=i});b.forEach(function(e,i){e.classList.toggle('on',i===n);e.setAttribute('aria-current',i===n)})};
+  b.forEach(function(e,i){e.addEventListener('click',function(){r.scrollTo({left:x(i),behavior:soft})})});r.addEventListener('scroll',function(){q||(q=requestAnimationFrame(mark))},{passive:true});mark()});
+ document.querySelectorAll('footer .wrap>div').forEach(function(c){var h=c.querySelector(':scope>b');if(!h||!c.querySelector(':scope>a'))return;c.classList.add('fold');h.innerHTML='<button type="button" aria-expanded="false">'+h.textContent+'</button>';h.firstChild.addEventListener('click',function(){if(ph.matches)this.setAttribute('aria-expanded',c.classList.toggle('open'))})})}
+set();ph.addEventListener('change',set);
+var m=document.getElementById('tabMenu'),btn=document.getElementById('menuBtn'),html=document.documentElement;
+m.addEventListener('click',function(){var x=document.querySelector('#mNav .mn-x');if(html.classList.contains('menu-open')&&x)x.click();else btn.click()});
+new MutationObserver(function(){m.setAttribute('aria-expanded',html.classList.contains('menu-open'))}).observe(html,{attributes:true,attributeFilter:['class']});
+var f=function(e){return e.target.matches&&e.target.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select')};
+addEventListener('focusin',function(e){if(f(e))document.body.classList.add('typing')});addEventListener('focusout',function(e){if(f(e))document.body.classList.remove('typing')})})();
+</script>
 </body>
 </html>
