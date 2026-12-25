@@ -320,12 +320,16 @@ header.top{border-color:transparent!important;transition:border-color .2s}header
 @media (max-width:760px){.promo-x{background:#15121F!important;opacity:1!important}}
 .ca-l label small{font-size:14.5px;font-weight:500;color:#A9A5BC;margin-left:8px;white-space:nowrap}
 
-/* staff avatars from the CRM (photos/av-*.svg, drawn by apps/web/src/lib/avatarArt.ts); customers always keep initials */
-.tms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}.tms>div{background:#15121F;border:1px solid #2E2A3D;border-radius:24px;padding:28px 26px;scroll-margin-top:110px}.tms img{display:block;width:112px;height:112px;border-radius:50%}.nx .tms h3{font-size:22px;margin:24px 0 0}.nx .tms p{margin:8px 0 0;font-size:17px;line-height:1.5;color:#CFCCDA}
+/* our own line-art people: photos/art-*.webp on the cards, face-*.webp under the leaf columns */
+.tms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}.tms>div{background:#15121F;border:1px solid #2E2A3D;border-radius:24px;padding:12px 12px 28px;scroll-margin-top:110px}.tms img{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:14px;background:#E8E6FE}.tms>div>div{padding:0 12px}.nx .tms h3{font-size:22px;margin:22px 0 0}.nx .tms p{margin:8px 0 0;font-size:17px;line-height:1.5;color:#CFCCDA}
 @media (max-width:1100px){.tms{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.tms{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:28px}.tms>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;padding:18px}.tms img{width:72px;height:72px}.nx .tms h3{font-size:19px;margin:0}.nx .tms p{font-size:16px;margin-top:4px;line-height:1.4}}
+@media (max-width:760px){.tms{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:28px}.tms>div{padding:10px 10px 20px}.nx .tms h3{font-size:20px;margin-top:16px}.nx .tms p{font-size:16px;margin-top:4px;line-height:1.45}}
 .hb-d img{display:block;width:100%;max-width:40px;height:auto;aspect-ratio:1;border-radius:50%;margin:3px auto 0}.nx .hbg .hb-d{height:150px;grid-template-columns:repeat(5,minmax(0,42px))}
 @media (max-width:760px){.nx .hbg .hb-d{height:88px;grid-template-columns:repeat(5,minmax(0,1fr))}.hb-d img{max-width:26px;margin-top:2px}}
+
+/* home page product cards: our own line-art people (art-close, art-keys); the whole scene always shows, standing on the bottom edge */
+.two .pic{background:#E8E6FE}.two .pic img{object-fit:contain;object-position:50% 100%;transform-origin:50% 100%}
+@media (max-width:1160px){.two .pic{height:auto;aspect-ratio:3/2}}
 </style>
 
 <style>/* phone layout only: app bar at the bottom, cards that swipe, folded footer. Added to every page by mobile.py */
