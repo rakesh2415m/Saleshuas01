@@ -299,8 +299,8 @@ header.top{border-color:transparent!important;transition:border-color .2s}header
 .hbg{--e:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:296px 296px;gap:16px;margin-top:46px;text-align:left}
 .hbc{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:28px;padding:26px 28px 24px;min-width:0;overflow:hidden}.hbc.dk{background:#14101F}.nx .hbc h3{font-size:25px;margin:auto 0 0;color:#14101F}.nx .hbc p{margin:5px 0 0;font-size:17.5px;line-height:1.4;color:#4E4B6B}.nx .hbc.dk h3{color:#fff}.nx .hbc.dk p{color:#CFCCDA}
 .hb-0{grid-area:1/2/3/3;z-index:2;background:#EDEBFF;align-items:center;padding:28px 22px}.hb-1{grid-area:1/1}.hb-2{grid-area:1/3}.hb-3{grid-area:2/1}.hb-4{grid-area:2/3}
-.ai .hb-0 .hausi3d{grid-area:auto;flex:1;height:auto;min-height:0;width:100%!important;max-width:none!important;margin:6px 0 14px;position:relative}.ai .hb-0 .hausi3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
-.hb-b{display:grid;justify-items:center;width:100%}.hb-b span{grid-area:1/1;background:#14101F;color:#fff;border-radius:20px 20px 20px 4px;padding:12px 18px 13px;font-size:18px;font-weight:600;line-height:1.25;letter-spacing:-.01em;opacity:0;transform:translateY(10px) scale(.92);transition:opacity .25s,transform .45s cubic-bezier(.2,1.3,.4,1)}.hb-b span.on{opacity:1;transform:none}
+.ai .hb-0 .hausi3d{grid-area:auto;flex:1;height:auto;min-height:0;align-self:stretch;width:auto!important;max-width:none!important;margin:8px -22px 20px;position:relative}.ai .hb-0 .hausi3d::before{content:'';position:absolute;left:50%;bottom:3%;width:calc(var(--pw,240px)*.8);height:7%;translate:-50% 0;border-radius:50%;background:#D3CCFF}.ai .hb-0 .hausi3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.hb-b{display:grid;justify-items:center;align-items:end;width:100%}.hb-b span{grid-area:1/1;background:#14101F;color:#fff;border-radius:20px 20px 20px 4px;padding:12px 18px 13px;font-size:18px;font-weight:600;line-height:1.25;letter-spacing:-.01em;opacity:0;transform:translateY(10px) scale(.92);transition:opacity .25s,transform .45s cubic-bezier(.2,1.3,.4,1)}.hb-b span.on{opacity:1;transform:none}
 .hb-w{display:flex;align-items:center;gap:3.2%;height:132px}.hb-w i{flex:1;height:var(--h);border-radius:99px;background:#9A90FF;transform:scaleY(.42)}.hb-w i:nth-child(5n){background:#FF5C7A}.hb-w i:nth-child(4n+2){background:#fff}
 .hb-s{display:flex;align-items:center;gap:20px;height:132px}.hb-s b{font-size:92px;font-weight:700;letter-spacing:-.06em;line-height:1;color:#14101F}.hb-s b small{font-size:26px;letter-spacing:-.02em;color:#77738C;font-weight:600}.hb-s>div{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;max-width:130px;margin-left:auto}.nx .hbc svg{width:100%;height:auto;display:block;fill:#9A90FF;stroke:none}.nx .hb-s .no{fill:#E4E1F3}
 .hb-d{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;height:132px}.hb-d span{display:grid;gap:5px}.nx .hb-d span:last-child svg{fill:#FF5C7A}
@@ -330,6 +330,10 @@ header.top{border-color:transparent!important;transition:border-color .2s}header
 /* home page product cards: our own line-art people (art-close, art-keys); the whole scene always shows, standing on the bottom edge */
 .two .pic{background:#E8E6FE}.two .pic img{object-fit:contain;object-position:50% 100%;transform-origin:50% 100%}
 @media (max-width:1160px){.two .pic{height:auto;aspect-ratio:3/2}}
+/* the message sits close to Hausi in the tall card */
+@media (min-width:1001px){.hb-0 .hb-b{margin-top:44px}.ai .hb-0 .hausi3d{margin-top:0}}
+@media (min-width:1001px) and (max-width:1200px){.hb-0 .hb-b{margin-top:78px}}
+@media (max-width:360px){.nx .hb-b span{font-size:15px;padding:10px 14px 11px}}
 </style>
 
 <style>/* phone layout only: app bar at the bottom, cards that swipe, folded footer. Added to every page by mobile.py */
