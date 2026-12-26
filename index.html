@@ -1242,7 +1242,7 @@ footer .fold:not(.open)>a{display:none!important}footer .fold>a{display:block;pa
       <p class="sub">The Sales and Post-Sales CRM made for Indian real estate builders.</p>
       <p class="offer2"><em>−20%</em><s>₹2,399</s><b>₹1,899</b><span>per user a month, locked for 2 years</span></p>
       <div class="row"><a class="btn go" href="demo.html">Book a free demo</a><a class="btn ol" href="#pricing">Compare plans</a></div>
-  <div class="pz"><div class="bl mo" data-depth="14" style="left:0;bottom:14px"><img src="img/i3d-key.webp" alt="Keys handed over"></div><div class="bl mo sv" data-depth="-14" style="right:0;bottom:18px"><img src="img/i3d-coin.webp" alt="Payments and collections"></div><div class="pk" role="img" aria-label="Hausi, the Saleshaus house mascot, peeking up and following your cursor"></div></div>
+  <div class="pz"><div class="bl mo" data-depth="14" style="left:0;bottom:14px"><img src="img/i3d-key.webp" alt="Keys handed over"></div><div class="bl mo sv" data-depth="-14" style="right:0;bottom:18px"><img src="img/i3d-coin.webp" alt="Payments and collections"></div><div class="pk" role="img" aria-label="Hausi, a soft lilac pebble with two small eyes, peeking up and following your cursor"></div></div>
   <div class="lap"><div class="lid"><img src="photos/crm-overview-2.webp" alt="Saleshaus CRM sales overview with the navigation bar, leads, calls, site visits, bookings and pipeline. Sample data." width="2880" height="1800" fetchpriority="high"></div><div class="base" aria-hidden="true"></div></div>
   </div>
 </section>
@@ -1469,12 +1469,21 @@ import {toCreasedNormals,mergeGeometries} from 'three/addons/utils/BufferGeometr
 <script type="module">
 /* Hausi in 3D: peeking in the top section, and standing in the Hausi AI section */
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,C=THREE.MathUtils.clamp;
-const model=(async()=>{const s=atob((await (await fetch('hausi-model.txt')).text()).trim()),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
- const g=(await new Promise((a,b)=>new GLTFLoader().parse(u.buffer,'',a,b))).scene;g.traverse(o=>{if(o.isMesh&&o.material&&o.material.color){const c=o.material.color;if(c.r>.9&&c.g<.45&&c.b<.35)o.visible=false}});return g})().catch(e=>{console.warn('Hausi not loaded',e)});
-const rend=el=>{const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;el.appendChild(r.domElement);return r};
+/* the pebble: Hausi's own outline (a few waves around a centre) turned into a soft body, with two small eyes. Drawn here, so there is no model to download */
+const model=(async()=>{const W=[.045,.0708,.0943,.0632,-.0516,-.0791,.0031,-.0264,.0067,-.0061,-.009,-.0012,.0017,.0031,.0015,.0008,-.0003,.0017],M=.8988,D=.66;
+ const R=t=>{let r=M;for(let k=0;k<9;k++)r+=W[2*k]*Math.cos((k+1)*t)+W[2*k+1]*Math.sin((k+1)*t);return r};
+ const at=(t,f,v)=>{const s=Math.sin(f),r=s*(M+(R(t)-M)*s);return v.set(r*Math.cos(t),r*Math.sin(t),D*Math.cos(f))};
+ const NT=192,NF=96,P=[],N=[],I=[],v=new THREE.Vector3(),q=new THREE.Vector3(),w=new THREE.Vector3(),e=.004;
+ for(let j=0;j<=NF;j++)for(let i=0;i<=NT;i++){const t=i/NT*Math.PI*2,f=j/NF*Math.PI;at(t,f,v);P.push(v.x,v.y,v.z);if(j===0||j===NF)N.push(0,0,j?-1:1);else{at(t+e,f,q).sub(at(t-e,f,w));const x=q.x,y=q.y,z=q.z;at(t,f+e,q).sub(at(t,f-e,w));w.set(x,y,z);q.cross(w).normalize();N.push(q.x,q.y,q.z)}
+  if(j<NF&&i<NT){const a=j*(NT+1)+i,b=a+NT+1;I.push(a,b,a+1,b,b+1,a+1)}}
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));G.setIndex(I);
+ const g=new THREE.Group();g.add(new THREE.Mesh(G,new THREE.MeshStandardMaterial({color:'#9A90FF',roughness:.85,envMapIntensity:.45,emissive:'#6A5CF0',emissiveIntensity:.22})));
+ const E=new THREE.SphereGeometry(1,32,24),K=new THREE.MeshStandardMaterial({color:'#14122B',roughness:.22});
+ for(const x of [.1214,.4325]){const y=.334,t=Math.atan2(y,x),d=Math.hypot(x,y);let f=0;while(at(t,f,v)&&Math.hypot(v.x,v.y)<d)f+=.002;const o=new THREE.Mesh(E,K);o.scale.set(.0723,.1115,.05);o.position.set(x,y,v.z-.012);at(t,f+e,q).sub(at(t,f-e,w));const fx=q.x,fy=q.y,fz=q.z;at(t+e,f,q).sub(at(t-e,f,w));w.set(fx,fy,fz).cross(q).normalize();o.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),w);g.add(o)}
+ g.scale.setScalar(.49);const h=new THREE.Group();h.add(g);return h})().catch(e=>{console.warn('Hausi not loaded',e)});
+const rend=el=>{const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.NoToneMapping;el.appendChild(r.domElement);return r};
 const env=(r,sc,k)=>{sc.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;if(k)sc.traverse(o=>o.material&&(o.material.envMapIntensity=k))};
 const run=(el,f)=>{let on=false,last=0,t=0;const go=n=>{if(!on)return;const dt=Math.min((n-last)/1000,.05);last=n;t+=dt;f(dt,t);requestAnimationFrame(go)};new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(go)}else if(!v)on=false}).observe(el)};
 const look=el=>{const a={x:0,y:0,at:-9};addEventListener('pointermove',e=>{const b=el.getBoundingClientRect();a.y=C((e.clientX-b.left-b.width/2)/innerWidth*2.2,-.95,.95);a.x=C((e.clientY-b.top-b.height*.35)/innerHeight*1.1,-.3,.4);a.at=performance.now()/1e3},{passive:true});return a};
@@ -1482,7 +1491,7 @@ const idle=(a,t)=>{if(!still&&performance.now()/1e3-a.at>3){a.y=Math.sin(t*.7)*.
 
 /* Hausi peeks up in the top section, looks at the cursor and walks along with it */
 for(const box of document.querySelectorAll('.pk'))try{const r=rend(box),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(24,1,.1,50),pv=new THREE.Group(),hold=new THREE.Group();r.toneMappingExposure=.9;sc.add(hold);hold.add(pv);const d=new THREE.DirectionalLight('#fff',1.4);d.position.set(2,4,3);sc.add(d,new THREE.HemisphereLight('#fff','#a79fff',.5));env(r,sc);
- model.then(m=>{if(!m)return;const k=m.clone(true);k.position.set(.1,0,0);pv.add(k)});
+ model.then(m=>{if(!m)return;const k=m.clone(true);k.position.set(0,.6,0);pv.add(k)});
  const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w)return;r.setSize(w,h,false);cam.aspect=w/h;const dz=.5/Math.tan(THREE.MathUtils.degToRad(12));cam.position.set(0,.74,dz);cam.lookAt(0,.74,0);cam.updateProjectionMatrix()};new ResizeObserver(size).observe(box);size();
  const a=look(box),zone=box.parentNode,sec=box.closest('section');let ry=0,rx=0,up=still?1:0,to=0,x=0;
  if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){sec.addEventListener('pointermove',e=>{const b=zone.getBoundingClientRect(),lid=sec.querySelector('.lid'),m=Math.max(0,((lid?lid.offsetWidth-120:b.width)-box.offsetWidth)/2);to=C(e.clientX-b.left-b.width/2,-m,m)},{passive:true});sec.addEventListener('pointerleave',()=>to=0)}
